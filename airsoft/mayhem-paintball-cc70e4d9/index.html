@@ -2141,7 +2141,7 @@ html.mhlock{overflow:hidden}
         </div>
         <div class="stick">
           
-          <p class="note"><b>Why</b><span>Read from your Google Business Profile on 10 Dec 2026 20:21. The number is real; your site does not currently show it anywhere.</span></p>
+          <p class="note"><b>Why</b><span>Read from your Google Business Profile on 10 Dec 2026 20:32. The number is real; your site does not currently show it anywhere.</span></p>
         </div>
       </div>
     </div>
@@ -2673,7 +2673,7 @@ html.mhlock{overflow:hidden}
     </div>
     <p style="margin-top:18px;font-family:var(--mono);font-size:13px"><a href="aoc/index.html" target="_blank" rel="noopener">Console: owners sign in</a></p>
     <div class="legal">
-      <span data-ph-kind="copy">Design proposal by ThinkWork for discussion with you at Mayhem Paintball. Prices, times, opening pattern, facilities, age rules, address, phone number and colours are your own, taken from mayhempaintball.co.uk on 10 Dec 2026 20:21. Everything flagged in the toolbar's placeholder mode is sample content awaiting your real figures. Not the live site. No live payments.</span>
+      <span data-ph-kind="copy">Design proposal by ThinkWork for discussion with you at Mayhem Paintball. Prices, times, opening pattern, facilities, age rules, address, phone number and colours are your own, taken from mayhempaintball.co.uk on 10 Dec 2026 20:32. Everything flagged in the toolbar's placeholder mode is sample content awaiting your real figures. Not the live site. No live payments.</span>
       <span class="mono">thinkwork.info</span>
     </div>
   </div>
@@ -3095,8 +3095,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-go]"); if(
    on screen (share it and it opens there). go() and setWorld() push; the popstate handler replays without pushing.
    15 Oct 2026, the brief: "the back button on the browser doesn't do anything... makes it a bit difficult to demo a mock". */
 let navving=false,booted=false,leaving=false;   /* leaving: the page is on its way to another world's domain, so nothing more is routed or pushed here */
-/* the default world is the bare address: predator-combat.com, not predator-combat.com/?world=airsoft (the owner's ask, 11 Nov). On a live site served
-   from its own domain the other worlds are a path, predator-combat.com/adventure, with no ? and no = in it (the owner's ask, 12 Nov: a printed address
+/* the default world is the bare address: their-site.com, not their-site.com/?world=airsoft (the owner's ask, 11 Nov). On a live site served
+   from its own domain the other worlds are a path, their-site.com/adventure, with no ? and no = in it (the owner's ask, 12 Nov: a printed address
    with ?world= in it is "not client facing friendly"); a proposal, or a live site viewed under a folder, keeps ?world=, which its deep links rely on.
    An old ?world=<name> link still opens its world and then reads clean, and so does ?world=<default>. */
 function defaultWorld(){const b=document.querySelector("[data-world-go]");return b?b.dataset.worldGo:null;}

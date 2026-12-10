@@ -2141,7 +2141,7 @@ html.mhlock{overflow:hidden}
         </div>
         <div class="stick">
           
-          <p class="note"><b>Why</b><span>Read from your Google Business Profile on 10 Dec 2026 20:05. The number is real; your site does not currently show it anywhere.</span></p>
+          <p class="note"><b>Why</b><span>Read from your Google Business Profile on 10 Dec 2026 20:21. The number is real; your site does not currently show it anywhere.</span></p>
         </div>
       </div>
     </div>
@@ -2673,7 +2673,7 @@ html.mhlock{overflow:hidden}
     </div>
     <p style="margin-top:18px;font-family:var(--mono);font-size:13px"><a href="aoc/index.html" target="_blank" rel="noopener">Console: owners sign in</a></p>
     <div class="legal">
-      <span data-ph-kind="copy">Design proposal by ThinkWork for discussion with you at Mayhem Paintball. Prices, times, opening pattern, facilities, age rules, address, phone number and colours are your own, taken from mayhempaintball.co.uk on 10 Dec 2026 20:05. Everything flagged in the toolbar's placeholder mode is sample content awaiting your real figures. Not the live site. No live payments.</span>
+      <span data-ph-kind="copy">Design proposal by ThinkWork for discussion with you at Mayhem Paintball. Prices, times, opening pattern, facilities, age rules, address, phone number and colours are your own, taken from mayhempaintball.co.uk on 10 Dec 2026 20:21. Everything flagged in the toolbar's placeholder mode is sample content awaiting your real figures. Not the live site. No live payments.</span>
       <span class="mono">thinkwork.info</span>
     </div>
   </div>
@@ -5319,7 +5319,7 @@ CONFIG.events.forEach(e=>{
       body.innerHTML='<h3>Check and pay</h3><div class="mhbill"><div><span>'+esc(a.name)+'</span><b>'+dLong(dOf(st.day))+'</b></div>'+(st.slot!=null?'<div><span>Session</span><b>'+esc(a.slots[st.slot])+'</b></div>':'')
         +'<div><span>'+st.n+' × '+esc(tName())+'</span><b>'+money(Math.round(t.p*st.n*100)/100)+'</b></div>'+(a.extras||[]).map((x,i)=>st.x[i]?'<div><span>'+st.x[i]+' × '+esc(x.n)+'</span><b>'+money(Math.round(x.p*st.x[i]*100)/100)+'</b></div>':'').join("")
         +'<div class="tot"><span>Total</span><b>'+money(total())+'</b></div></div><p class="mhnote">No booking fee. This is a prototype: no card is taken and nothing is charged.</p>';}
-    if(k==="done")body.innerHTML='<div class="mhdone"><p class="mhlabel">Booked</p><h3>'+esc(st.ref)+'</h3><p>'+esc(st.act.name)+', '+dLong(dOf(st.day))+'. '+st.n+' × '+esc(tName())+'.</p><canvas id="mhQr" width="33" height="33" aria-label="Entry pass"></canvas><p class="mhnote">This pass is scanned at the gate. The booking is in the console now.</p></div>';
+    if(k==="done")body.innerHTML='<div class="mhdone"><p class="mhlabel">Booked</p><h3>'+esc(st.ref)+'</h3><p>'+esc(st.act.name)+', '+dLong(dOf(st.day))+'. '+st.n+' × '+esc(tName())+'.</p><canvas id="mhQr" width="33" height="33" aria-label="Entry pass"></canvas><p class="mhnote">This pass is scanned at the gate. The booking is in the console now, under Manage.</p></div>';
     const sum=$("#mhSum");
     sum.innerHTML=st.act&&k!=="activity"&&k!=="done"?'<span>'+(st.day?dShort(dOf(st.day)):"No day yet")+' · '+st.n+' × '+esc(tName())+'</span><b>'+money(total())+'</b>':'';
     const next=$("#mhNext"), back=$("#mhBack");
@@ -5344,7 +5344,7 @@ CONFIG.events.forEach(e=>{
   $("#mhNext").addEventListener("click",()=>{const k=stepKey();
     if(k==="done"){shut();return;}
     if(k==="pay"){st.ref=(CONFIG.ref||"BK")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();st.done=true;
-      if(typeof storeAdd==="function")try{const t=ticket(),d=dOf(st.day);storeAdd("bookings",{ref:st.ref,iso:st.day,when:fmtLong(d),what:st.n+" × "+st.act.name+", "+tName(),sess:st.slot!=null?st.act.slots[st.slot]:t.n,players:t.team?st.n*t.team:st.n,walkon:0,hire:t.team?st.n*t.team:st.n,paid:total(),at:new Date().toISOString(),name:st.who.name||"Demo booking"});}catch(e){}
+      if(typeof storeAdd==="function")try{const t=ticket(),d=dOf(st.day);storeAdd("bookings",{ref:st.ref,iso:st.day,when:fmtLong(d),what:st.n+" × "+st.act.name,sess:st.slot!=null?st.act.slots[st.slot]+", "+tName():tName(),players:t.team?st.n*t.team:st.n,walkon:0,hire:t.team?st.n*t.team:st.n,paid:total(),at:new Date().toISOString(),name:st.who.name||"Demo booking"});}catch(e){}
       draw();body.scrollTop=0;return;}
     st.step=Math.min(steps().length-1,st.step+1);draw();body.scrollTop=0;body.focus();});
   $("#mhBack").addEventListener("click",()=>{st.step=Math.max(0,st.step-1);draw();body.scrollTop=0;});

@@ -1623,6 +1623,185 @@ h2,h2 .lean{color:var(--mayhem-yellow)}
 .band.spray::before{background:url("assets/splat-yellow-left.svg") center/contain no-repeat;mix-blend-mode:normal;opacity:1;right:auto;left:-14%;top:auto;bottom:-60px;width:min(34%,420px);transform:none}
 .groupsband .splatwrap{position:relative;isolation:isolate;justify-self:end;width:100%;max-width:min(420px,100%)}
 .groupsband .splatwrap::before{content:"";position:absolute;inset:-12% -22% -12% -22%;background:url("assets/splat-yellow-right.svg") center/contain no-repeat;z-index:-1;pointer-events:none}
+/* @@MH-CSS-START */
+/* ---- Mayhem, louder: red is the ground, yellow is the voice, black is the contrast ---- */
+#head{border-bottom:4px solid var(--mayhem-yellow)}
+.hero{border-bottom:6px solid var(--mayhem-yellow)}
+.hero .wrap>div:first-child{position:relative;isolation:isolate}
+.hero .wrap>div:first-child::before{content:"";position:absolute;z-index:-1;left:-26%;top:-22%;width:150%;height:140%;background:var(--mayhem-red);-webkit-mask:url("assets/splat-yellow-left.svg") center/contain no-repeat;mask:url("assets/splat-yellow-left.svg") center/contain no-repeat;opacity:.92;pointer-events:none}
+.band.yellow{--bg:var(--mayhem-yellow);--surface:#141312;--surface-2:#1D1D1B;--sunk:#0E0D0C;--line:rgba(0,0,0,.28);--line-soft:rgba(0,0,0,.2);--text:#141312;--text-2:#141312;--text-3:#2B2620;background:var(--mayhem-yellow);color:#141312}
+.band.yellow h2,.band.yellow h2 .lean{color:#141312;text-shadow:none}
+.band.yellow .eyebrow,.band.yellow .eyebrow.red{color:#7A0F16}
+.band.yellow .btn.primary{background:#141312;color:#F4C705;border-color:#141312;box-shadow:0 4px 0 var(--mayhem-red)}
+.band.yellow .mhpop .btn.primary,.band.yellow .mhact .btn.primary{background:#F4C705;color:#141312;border-color:#F4C705;box-shadow:0 4px 0 rgba(0,0,0,.45)}
+.band.yellow .lede{color:#141312}
+.band.yellow .btn.ghost{color:#141312;border-color:#141312}
+.band.yellow .card,.band.yellow .enamel,.band.yellow .mhpop,.band.yellow .mhact,.band.yellow blockquote{--text:#FFFFFF;--text-2:#F1EEE8;--text-3:#D9D3C8;--line:rgba(255,255,255,.18);color:#FFFFFF}
+.band.yellow .split:has(.quotes){display:block}
+.band.yellow .quotes{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.band.yellow .quotes blockquote{background:#141312;border:0;border-left:6px solid var(--mayhem-red);border-radius:0;box-shadow:8px 8px 0 var(--mayhem-red)}
+.band.yellow .quotes blockquote footer,.band.yellow .quotes blockquote p::before{color:var(--mayhem-yellow)}
+@container page (max-width:820px){.band.yellow .quotes{grid-template-columns:minmax(0,1fr)}}
+.band.red h2,.band.red h2 .lean{text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.band.red .btn.ghost{color:#FFFFFF;border-color:#FFFFFF}
+.tagband{background:var(--mayhem-yellow);border-block:0}
+.tagband p>span,.tagband p>em{color:#141312;text-shadow:none}
+.tagband p>em{color:#A01D24}
+footer.site,#foot{border-top:6px solid var(--mayhem-yellow)}
+.btn.primary{box-shadow:0 4px 0 rgba(0,0,0,.45)}
+.btn.primary:hover{transform:translateY(-1px)}
+
+/* the tiles under the opening screen: their own row of doors, every one a way in */
+.mhrail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:8px}
+.mhtile{position:relative;display:block;aspect-ratio:4/5;border:3px solid var(--mayhem-yellow);background:#141312;overflow:hidden;cursor:pointer;padding:0;text-align:left;color:#FFFFFF;font:inherit;border-radius:0}
+.mhtile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.mhtile img.contain{object-fit:contain}
+.mhtile:hover img,.mhtile:focus-visible img{transform:scale(1.07)}
+.mhtile:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px}
+.mhtile .lab{position:absolute;left:0;right:0;bottom:0;padding:54px 12px 12px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.9) 58%)}
+.mhtile .lab b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(17px,1.75cqi,24px);line-height:1;text-transform:uppercase;color:var(--mayhem-yellow)}
+.mhtile .lab small{display:block;margin-top:6px;font-size:13px;line-height:1.3;color:#FFFFFF}
+.mhnopic{position:absolute;inset:0;background:var(--mayhem-red) url("assets/splat-yellow-right.svg") center/70% no-repeat}
+.mhrailcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+
+/* the six prices the home page leads with */
+.mhpops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mhpop{background:#141312;color:#FFFFFF;border:3px solid #141312;padding:20px 20px 22px;display:flex;flex-direction:column;gap:6px;box-shadow:8px 8px 0 var(--mayhem-red)}
+.band .mhpop .eyebrow,.band.yellow .mhpop .eyebrow{color:var(--mayhem-yellow)}
+.mhpop h3{font-size:20px;line-height:1.05;color:#FFFFFF;margin:0}
+.mhpop .price{font-family:var(--display);font-size:44px;line-height:1;color:var(--mayhem-yellow);margin:6px 0 2px}
+.mhpop .price small{font-family:var(--ui);font-size:14px;color:#FFFFFF}
+.mhpop .tiny{color:#E9E4DA;margin:0 0 10px;flex:1}
+.mhpop .btn{align-self:flex-start}
+
+/* the Activities screen */
+.mhgroupnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.mhacts{display:grid;gap:22px}
+.mhact{background:#141312;color:#FFFFFF;border:3px solid var(--mayhem-yellow);display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);scroll-margin-top:96px}
+.band.yellow .mhact{border-color:#141312;box-shadow:8px 8px 0 var(--mayhem-red)}
+.mhact-pic{position:relative;margin:0;min-height:300px;background:#0E0D0C;overflow:hidden}
+.mhact-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 30px;align-items:start}
+.mhact-cols>div{display:grid;gap:12px;align-content:start}
+.mhask{margin:0;color:#F1EEE8}
+.mhact-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mhact-pic img.contain{object-fit:contain}
+.mhact-pic .age{position:absolute;left:0;top:14px;background:var(--mayhem-yellow);color:#141312;font-family:var(--display);font-size:15px;text-transform:uppercase;padding:6px 12px 5px;line-height:1}
+.mhact-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.mhact-body h3{font-size:clamp(24px,2.3cqi,32px);line-height:1;color:var(--mayhem-yellow);margin:0}
+.mhact-body .blurb{margin:0;color:#F1EEE8;line-height:1.55}
+.mhact-body dl{margin:0;display:grid;gap:6px}
+.mhact-body dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;font-size:14.5px;line-height:1.45}
+.mhact-body dt{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mayhem-yellow);padding-top:3px}
+.mhact-body dd{margin:0;color:#FFFFFF}
+.mhprices{width:100%;border-collapse:collapse;font-size:15px;background:transparent;border:0;border-radius:0;margin:0}
+.mhprices tbody,.mhprices tr,.mhprices th,.mhprices td{background:transparent}
+.mhprices caption{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mayhem-yellow);padding:6px 0}
+.mhprices th,.mhprices td{padding:9px 0;border-top:1px solid rgba(255,255,255,.16);vertical-align:top;text-align:left;font-weight:500;color:#FFFFFF}
+.mhprices th small,.mhprices td small{display:block;font-weight:400;font-size:13px;color:#D9D3C8;line-height:1.4;margin-top:2px}
+.mhprices td{text-align:right;white-space:nowrap;padding-left:14px}
+.mhprices td b{font-family:var(--display);font-weight:400;font-size:22px;color:var(--mayhem-yellow);line-height:1}
+.mhprices td s{display:block;color:#D9D3C8;font-size:13px;line-height:1.2}
+.mhact-cta{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;justify-content:space-between}
+.mhact-cta .btn{white-space:normal;max-width:100%;text-align:center}
+.mhsrc{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#D9D3C8;text-decoration:underline;text-underline-offset:3px}
+
+/* the price board */
+.mhboards{columns:2;column-gap:22px}
+.mhboard{background:#141312;border:3px solid var(--mayhem-yellow);padding:18px 22px 10px;break-inside:avoid;margin:0 0 22px}
+.mhboard h3{color:var(--mayhem-yellow);font-size:26px;line-height:1;margin:0 0 6px}
+.mhprices.mhb tr.act th{padding-top:16px;border-top:2px solid var(--mayhem-yellow);font-family:var(--display);font-weight:400;font-size:18px;text-transform:uppercase;color:#FFFFFF}
+.mhprices.mhb tbody:first-child tr.act th{border-top:0}
+.mhprices.mhb tr.act th small{font-family:var(--ui);text-transform:none;font-size:13px}
+section[data-screen="members"] .tiers,.band.spray .pricecards{display:none}
+
+@container page (max-width:1020px){.mhrail{grid-template-columns:repeat(3,minmax(0,1fr))}.mhpops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container page (max-width:980px){.mhact-cols{grid-template-columns:minmax(0,1fr)}}
+@container page (max-width:820px){.mhboards{columns:1}.mhact{grid-template-columns:minmax(0,1fr)}.mhact-pic{min-height:0;aspect-ratio:var(--ar,16/9)}}
+@container page (max-width:620px){.mhrail{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mhpops{grid-template-columns:minmax(0,1fr)}.mhact-body dl div{grid-template-columns:minmax(0,1fr);gap:0}.mhact-body{padding:16px}.mhboard{padding:14px 14px 6px}}
+
+/* ---- the booking sheet: a drawer on a desktop, the whole screen on a phone ---- */
+html.mhlock{overflow:hidden}
+#mhScrim{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:opacity .25s;z-index:2000}
+#mhScrim.open{opacity:1}
+#mhSheet{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:#141312;color:#FFFFFF;z-index:2001;display:flex;flex-direction:column;border-left:4px solid #F4C705;box-shadow:-24px 0 70px rgba(0,0,0,.55);transform:translateX(104%);transition:transform .28s cubic-bezier(.2,.7,.2,1);font-family:var(--ui,Karla,system-ui,sans-serif);font-size:16px;line-height:1.45}
+#mhSheet.open{transform:none}
+#mhSheet[hidden],#mhScrim[hidden]{display:none}
+#mhSheet>header{position:relative;padding:14px 64px 12px 20px;background:#B02229;border-bottom:4px solid #F4C705}
+#mhSheet .mhhead small{display:block;font-family:var(--mono,monospace);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFFFFF}
+#mhSheet .mhhead b{display:block;font-family:var(--display);font-weight:400;font-size:28px;line-height:1.05;text-transform:uppercase;color:#F4C705}
+#mhClose{position:absolute;right:12px;top:12px;width:44px;height:44px;background:#141312;color:#FFFFFF;border:2px solid #F4C705;font-size:26px;line-height:1;cursor:pointer;border-radius:0}
+.mhprog{display:flex;gap:6px;margin-top:10px}
+.mhprog span{flex:1;height:5px;background:rgba(0,0,0,.35)}
+.mhprog span.on{background:#F4C705}
+.mhbody{flex:1;overflow-y:auto;padding:18px 20px 24px;outline:0;overscroll-behavior:contain}
+.mhbody h3{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.05;text-transform:uppercase;color:#F4C705;margin:22px 0 10px}
+.mhbody h3:first-child{margin-top:0}
+.mhwhat{margin:0 0 16px;padding:10px 12px;background:#1D1D1B;border-left:4px solid #F4C705}
+.mhlink{background:none;border:0;color:#F4C705;text-decoration:underline;text-underline-offset:3px;font:inherit;cursor:pointer;padding:6px 4px;min-height:32px}
+.mhlabel{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#F4C705;margin:18px 0 8px}
+.mhnote{margin:12px 0 0;font-size:14.5px;color:#E9E4DA}
+.mhchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mhchips button{min-height:54px;padding:8px 6px;background:#1D1D1B;color:#FFFFFF;border:2px solid rgba(255,255,255,.28);cursor:pointer;font:inherit;border-radius:0;text-align:center}
+.mhchips button b{display:block;font-weight:700;font-size:15px}
+.mhchips button small{display:block;font-size:12px;color:#E9E4DA;line-height:1.25;margin-top:2px}
+.mhchips button.on,.mhopts button.on,.mhgrid button.on{background:#F4C705;color:#141312;border-color:#F4C705}
+.mhchips button.on small{color:#141312}
+.mhcal{margin-top:14px;border:2px solid rgba(255,255,255,.2);padding:10px}
+.mhcalhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.mhcalhead b{font-family:var(--display);font-weight:400;font-size:18px;text-transform:uppercase}
+.mhcalhead button{width:44px;height:44px;background:#1D1D1B;color:#FFFFFF;border:2px solid rgba(255,255,255,.28);font-size:22px;cursor:pointer;border-radius:0}
+.mhgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mhgrid i{font-style:normal;font-family:var(--mono,monospace);font-size:11px;text-transform:uppercase;text-align:center;color:#D9D3C8;padding:4px 0}
+.mhgrid button{aspect-ratio:1;min-height:40px;background:#1D1D1B;color:#FFFFFF;border:2px solid rgba(255,255,255,.22);font:inherit;font-weight:700;cursor:pointer;border-radius:0}
+.mhgrid button:disabled{background:transparent;border-color:transparent;color:#8F897E;cursor:default;font-weight:400}
+.mhopts{display:flex;flex-wrap:wrap;gap:8px}
+.mhopts button{min-height:46px;padding:8px 14px;background:#1D1D1B;color:#FFFFFF;border:2px solid rgba(255,255,255,.28);font:inherit;font-weight:700;cursor:pointer;border-radius:0}
+.mhlist{display:grid;gap:8px}
+.mhrow{display:flex;align-items:center;gap:12px;justify-content:space-between;width:100%;min-height:56px;padding:10px 12px;background:#1D1D1B;color:#FFFFFF;border:2px solid rgba(255,255,255,.22);font:inherit;text-align:left;cursor:pointer;border-radius:0}
+.mhrow.static{cursor:default;flex-wrap:wrap}
+.mhrow span{flex:1;min-width:0}
+.mhrow b{display:block;font-weight:700}
+.mhrow small{display:block;font-size:13px;color:#D9D3C8;line-height:1.35;margin-top:2px}
+.mhrow em{font-style:normal;font-family:var(--display);font-size:20px;color:#F4C705;white-space:nowrap;text-align:right}
+.mhrow em s{font-family:var(--ui,Karla,sans-serif);font-size:12px;color:#D9D3C8}
+.mhrow em small{font-family:var(--ui,Karla,sans-serif)}
+.mhrow.on{border-color:#F4C705;box-shadow:inset 4px 0 0 #F4C705;background:#2A2412}
+.mhqty{display:flex;align-items:center;gap:0}
+.mhqty button{width:48px;height:48px;background:#1D1D1B;color:#FFFFFF;border:2px solid rgba(255,255,255,.28);font-size:22px;cursor:pointer;border-radius:0}
+.mhqty b{min-width:56px;text-align:center;font-family:var(--display);font-weight:400;font-size:26px}
+.mhqty span{margin-left:14px;font-size:14px;color:#E9E4DA}
+.mhqty.sm button{width:44px;height:44px}
+.mhqty.sm b{min-width:40px;font-size:20px}
+.mhfield{display:block;margin:0 0 12px}
+.mhfield span{display:block;font-family:var(--mono,monospace);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#F4C705;margin-bottom:6px}
+.mhfield input{width:100%;min-height:48px;padding:10px 12px;background:#FFFFFF;color:#141312;border:2px solid #FFFFFF;font:inherit;font-size:16px;border-radius:0}
+.mhfield input:focus{outline:3px solid #F4C705;outline-offset:1px}
+.mhtick{display:flex;gap:12px;align-items:flex-start;margin-top:14px;cursor:pointer}
+.mhtick input{width:24px;height:24px;flex:none;margin-top:1px;accent-color:#F4C705}
+.mhbill{border:2px solid rgba(255,255,255,.22)}
+.mhbill div{display:flex;justify-content:space-between;gap:14px;padding:11px 14px;border-top:1px solid rgba(255,255,255,.16)}
+.mhbill div:first-child{border-top:0}
+.mhbill span{color:#E9E4DA}
+.mhbill b{text-align:right}
+.mhbill .tot{background:#B02229}
+.mhbill .tot span{color:#FFFFFF;font-family:var(--mono,monospace);font-size:12px;letter-spacing:.12em;text-transform:uppercase;align-self:center}
+.mhbill .tot b{font-family:var(--display);font-weight:400;font-size:30px;color:#F4C705;line-height:1}
+.mhdone{text-align:center;padding-top:10px}
+.mhdone h3{font-size:40px;margin:4px 0 10px}
+.mhdone canvas{margin:16px auto 0;display:block;width:148px;height:148px;image-rendering:pixelated;background:#FFFFFF;padding:8px;border:3px solid #F4C705;box-sizing:content-box}
+#mhSheet>footer{border-top:2px solid rgba(255,255,255,.2);background:#0E0D0C;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px))}
+.mhsum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:24px;margin-bottom:10px;font-size:14.5px;color:#E9E4DA}
+.mhsum b{font-family:var(--display);font-weight:400;font-size:24px;color:#F4C705}
+.mhsum:empty{display:none}
+.mhnav{display:flex;gap:10px}
+.mhbtn{flex:1;min-height:52px;background:#F4C705;color:#141312;border:2px solid #F4C705;font-family:var(--display);font-weight:400;font-size:19px;text-transform:uppercase;letter-spacing:.02em;cursor:pointer;border-radius:0}
+.mhbtn.ghost{flex:0 0 auto;padding:0 20px;background:transparent;color:#FFFFFF;border-color:rgba(255,255,255,.5)}
+.mhbtn:disabled{background:#5B5546;border-color:#5B5546;color:#141312;cursor:not-allowed}
+.mhbtn[hidden]{display:none}
+#mhSheet button:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px}
+@media (max-width:700px){#mhSheet{width:100%;border-left:0}.mhchips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){#mhSheet,#mhScrim{transition:none}.mhtile img{transition:none}}
+/* @@MH-CSS-END */
 
 .photoband .sechead .lede{color:var(--text)}
 .photoband .sechead .lede,.photoband .sechead .lede .ph{text-shadow:0 0 3px rgba(0,0,0,.95),0 1px 18px rgba(0,0,0,.9)}
@@ -1717,6 +1896,8 @@ h2,h2 .lean{color:var(--mayhem-yellow)}
       <span class="wordmark">Mayhem Paintball<small>Abridge</small></span>
     </a>
     <nav class="main" id="nav">
+      <!-- @@MH-HTML -->
+      <button data-go="activities">Activities</button>
       <button data-go="days">Game days</button>
       <!-- @@NAV-EVENTS -->
       <button data-go="events">Events</button>
@@ -1767,6 +1948,14 @@ h2,h2 .lean{color:var(--mayhem-yellow)}
         Nothing on it is ours: the next date and the price come from your booking platform the day the site is live.</span></p>
     </div>
   </div>
+  <!-- every activity, one tile each: the row their own home page opens on, with every one a way in -->
+  <div class="band tight red mhrailband">
+    <div class="wrap">
+      <div class="sechead"><div><p class="eyebrow">Paintball, airsoft, laser tag and more</p><h2><span class="lean">Pick your Mayhem.</span></h2></div><p class="lede">Every activity has its own sessions and its own price. Pick one to see them, then book it in the same place.</p></div>
+      <div class="mhrail" id="mhRail"></div>
+      <div class="mhrailcta"><button class="btn primary" data-go="activities">Every activity</button><button class="btn ghost" data-go="members">Every price</button></div>
+    </div>
+  </div>
   <div class="band tight sessions">
     <div class="wrap">
       <div class="sechead"><div><p class="eyebrow">The next game days</p><h2>Book a place</h2></div><p class="lede">Missions on a different field each pair of games, about 15 minutes a game</p></div>
@@ -1798,9 +1987,11 @@ h2,h2 .lean{color:var(--mayhem-yellow)}
   </div>
 
   <!-- fares: three cards across, the board and the lever folded under them -->
-  <div class="band spray">
+  <div class="band spray yellow">
     <div class="wrap">
-      <div class="sechead"><div><p class="eyebrow">Prices</p><h2><span class="lean">Paint in the price, or entry only</span></h2></div><p class="lede">Every paint package includes entry, goggles, freshly laundered overalls, a paintball marker and unlimited air refills. Take your paint in the package, or come in on entry only and buy it on the day.</p></div>
+      <div class="sechead"><div><p class="eyebrow">Prices</p><h2><span class="lean">The headline prices</span></h2></div><p class="lede">Six sessions, each with the kit in the price. Every other session, team price and add-on is on the price board.</p></div>
+      <div class="mhpops" id="mhPopular"></div>
+      <div class="mhrailcta"><button class="btn primary" data-go="members">The full price board</button><button class="btn ghost" data-go="activities">Every activity</button></div>
       <div class="pricecards">
         <article class="pricecard">
           <div class="top"><p class="eyebrow">Paint included</p><h3>Full day</h3><p class="price" data-fare="walkon.full"><span class="flap">&pound;75</span><s></s><small>a game day</small></p></div>
@@ -1936,7 +2127,7 @@ h2,h2 .lean{color:var(--mayhem-yellow)}
   </div>
 
   <!-- reviews -->
-  <div class="band tight">
+  <div class="band tight yellow">
     <div class="wrap">
       <div class="sechead"><div><p class="eyebrow">What players say</p><h2>In their words</h2></div><p class="lede">Your reviews, exactly as they were written.</p></div>
       <div class="split">
@@ -1950,7 +2141,7 @@ h2,h2 .lean{color:var(--mayhem-yellow)}
         </div>
         <div class="stick">
           
-          <p class="note"><b>Why</b><span>Read from your Google Business Profile on 10 Dec 2026 18:20. The number is real; your site does not currently show it anywhere.</span></p>
+          <p class="note"><b>Why</b><span>Read from your Google Business Profile on 10 Dec 2026 20:05. The number is real; your site does not currently show it anywhere.</span></p>
         </div>
       </div>
     </div>
@@ -1959,7 +2150,7 @@ h2,h2 .lean{color:var(--mayhem-yellow)}
   <!-- FAQ -->
   <div class="band sunk red">
     <div class="wrap">
-      <div class="sechead"><div><p class="eyebrow">Straight answers</p><h2>Questions people type into a search box</h2></div><p class="lede">Each one answered in its first sentence, the way an assistant quotes it.</p></div>
+      <div class="sechead"><div><p class="eyebrow">Straight answers</p><h2>Before you book</h2></div><p class="lede">The questions players ask most, each answered in its first sentence.</p></div>
       <div class="faq" id="faq">
         <details open><summary>How old do you have to be to play at Mayhem Paintball?</summary>
           <div class="ans">12 and over for paintball. </div></details>
@@ -1980,6 +2171,30 @@ h2,h2 .lean{color:var(--mayhem-yellow)}
       </div>
       <p class="note"><b>AI</b><span>Each question is phrased the way people type it, answered in the first sentence, and published as FAQPage structured data.
         Only the verified answers go into the structured data; the proposed parts are kept out of it so nothing an assistant quotes is invented.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACTIVITIES: everything Mayhem runs, each with its sessions and prices ============ -->
+<section data-screen="activities" hidden>
+  <div class="band tight red">
+    <div class="wrap">
+      <div class="sechead"><div><p class="eyebrow">Activities</p><h2>Everything at Mayhem</h2></div><p class="lede">40 acres. Paintball, airsoft, speedsoft, laser tag, gel blasters and the inflatables, each with its sessions, what is included and what it costs.</p></div>
+      <div class="mhgroupnav" id="mhGroupNav"></div>
+    </div>
+  </div>
+  <div id="mhActs"></div>
+  <div class="band tight red">
+    <div class="wrap">
+      <div class="split" style="align-items:center">
+        <div>
+          <p class="eyebrow">Parties, stag and hen, corporate, schools</p>
+          <h2 style="margin:10px 0 14px">Bringing a group?</h2>
+          <p class="lede">Birthday parties, stag and hen groups, corporate days and schools. Anything from 1 to 450 people; a private match needs 18 or more.</p>
+          <button class="btn primary" style="margin-top:22px" data-go="parties">Parties and groups</button>
+        </div>
+        <figure class="tile" style="aspect-ratio:16/9;width:100%"><img src="assets/act-squad.jpg" alt="Players kitting up" width="1600" height="1066" loading="lazy" decoding="async"></figure>
+      </div>
     </div>
   </div>
 </section>
@@ -2103,7 +2318,7 @@ h2,h2 .lean{color:var(--mayhem-yellow)}
 </section>
 
 <!-- ============ BOOKING ============ -->
-<section data-screen="book" hidden>
+<section data-standin="book" hidden>
   <div class="band tight">
     <div class="wrap">
       <div class="sechead"><div><p class="eyebrow">Booking</p><h2>Book a game day</h2></div><p class="lede">Our own checkout: no booking fee, one account for the booking and the waiver.</p></div>
@@ -2233,9 +2448,10 @@ h2,h2 .lean{color:var(--mayhem-yellow)}
 
 <!-- ============ FARES & MEMBERSHIP ============ -->
 <section data-screen="members" hidden>
-  <div class="band tight">
+  <div class="band tight red">
     <div class="wrap">
-      <div class="sechead"><div><p class="eyebrow">Prices</p><h2>Every package, one price</h2></div><p class="lede">Every paint package includes entry, goggles, freshly laundered overalls, a paintball marker and unlimited air refills.</p></div>
+      <div class="sechead"><div><p class="eyebrow">Prices</p><h2>Every session, every price</h2></div><p class="lede">Each price is a player unless it says a team. Every paint package includes entry, goggles, freshly laundered overalls, a paintball marker and unlimited air refills.</p></div>
+      <div class="mhboards" id="mhBoard"></div>
       <div class="tiers">
         <div class="enamel tier"><div class="pad">
           <div class="row" style="justify-content:space-between"><p class="eyebrow">Paint included</p><span class="pill ok">Yours</span></div>
@@ -2457,7 +2673,7 @@ h2,h2 .lean{color:var(--mayhem-yellow)}
     </div>
     <p style="margin-top:18px;font-family:var(--mono);font-size:13px"><a href="aoc/index.html" target="_blank" rel="noopener">Console: owners sign in</a></p>
     <div class="legal">
-      <span data-ph-kind="copy">Design proposal by ThinkWork for discussion with you at Mayhem Paintball. Prices, times, opening pattern, facilities, age rules, address, phone number and colours are your own, taken from mayhempaintball.co.uk on 10 Dec 2026 18:20. Everything flagged in the toolbar's placeholder mode is sample content awaiting your real figures. Not the live site. No live payments.</span>
+      <span data-ph-kind="copy">Design proposal by ThinkWork for discussion with you at Mayhem Paintball. Prices, times, opening pattern, facilities, age rules, address, phone number and colours are your own, taken from mayhempaintball.co.uk on 10 Dec 2026 20:05. Everything flagged in the toolbar's placeholder mode is sample content awaiting your real figures. Not the live site. No live payments.</span>
       <span class="mono">thinkwork.info</span>
     </div>
   </div>
@@ -2491,7 +2707,7 @@ h2,h2 .lean{color:var(--mayhem-yellow)}
 /* One object, written by engine/build.mjs out of businesses/<slug>.json. Every
    engine part reads its business-specific values from here, so no part carries
    a client's name, price, date, copy or file name. */
-const CONFIG = {"slug":"mayhem-paintball","layout":"mayhem-paintball","business":{"name":"Mayhem Paintball","short":"Mayhem","legalName":"Mayhem Paintball","kind":"Paintball and airsoft site","site":"https://www.mayhempaintball.co.uk","domain":"mayhempaintball.co.uk","phone":"01708 688517","phoneE164":"+441708688517","street":"Pryors Farm, Patch Park","town":"Abridge","county":"Essex","postcode":"RM4 1AA","address":"Pryors Farm, Patch Park, Abridge, Essex, RM4 1AA","address_short":"Pryors Farm, Patch Park &middot; Abridge &middot; RM4 1AA","address_lines":"Pryors Farm, Patch Park<br>Abridge<br>Essex<br>RM4 1AA","place":"Pryors Farm, Patch Park, Abridge","facebook":"https://www.facebook.com/#!/pages/Mayhem-Paintball-Games/89668905839","email":"bookings@mayhem-paintball.co.uk","rating":"","reviews":"","geo":{"lat":"51.6515","lng":"0.1445"},"addressLine":"Pryors Farm, Patch Park, Abridge, Essex, RM4 1AA","postcodeUrl":"RM4+1AA"},"design":{"hero":"a moving stage of your own photographs: the smoke, the tank, the mask","accent":"#F4C705","accent2":"#B02229","map":{"spots":{"gate":{"x":46,"y":82},"safe":{"x":38,"y":64},"field":{"x":30,"y":44},"wood":{"x":56,"y":32},"trench":{"x":70,"y":58},"village":{"x":20,"y":50},"street":{"x":52,"y":46},"unit":{"x":50,"y":50}}},"notes":"Their own brand, read off mayhempaintball.co.uk on 10 Dec: Shortcut capitals in yellow, red #B02229 sections over their splat pattern, black #1D1D1B bands, yellow-bordered photographs.","tokens":{"--brand-on":"#141312"},"fontFaces":[{"family":"Shortcut","asset":"shortcut-webfont.woff"}]},"brand":{"palette":{"paper":"#1D1D1B","ink":"#FFFFFF","accent":"#F4C705","accent_ink":"#F4C705","muted":"#CFC7BC"},"type":{"body":"Karla","source":"https://www.mayhempaintball.co.uk/"},"mark":"img-1.png","tone":"loud, playful, paint everywhere","made_by":null,"source":"https://www.mayhempaintball.co.uk/","image":{"treatment":"as shot","grade":"colour","scrim":"left","source":"https://www.mayhempaintball.co.uk/"},"shape":{"buttons":"square","source":"https://www.mayhempaintball.co.uk/"},"icons":"solid"},"assets":{"logo":"assets/img-1.png","hero-1":"assets/img-2.jpg","photo-7":"assets/img-7.jpg","photo-6":"assets/img-8.jpg","hero-3":"assets/img-9.jpg","photo-4":"assets/img-9.jpg","photo-1":"assets/img-13.jpg","hero-4":"assets/img-17.jpg","hero-2":"assets/img-18.jpg","photo-2":"assets/img-18.jpg","poster-1":"assets/img-19.jpg","photo-3":"assets/img-20.jpg","photo-5":"assets/img-21.jpg","img-1":"assets/img-1.png","img-1.png":"assets/img-1.png","img-2":"assets/img-2.jpg","img-2.jpg":"assets/img-2.jpg","img-3":"assets/img-3.jpg","img-3.jpg":"assets/img-3.jpg","img-4":"assets/img-4.jpg","img-4.jpg":"assets/img-4.jpg","img-5":"assets/img-5.jpg","img-5.jpg":"assets/img-5.jpg","img-6":"assets/img-6.jpg","img-6.jpg":"assets/img-6.jpg","img-7":"assets/img-7.jpg","img-7.jpg":"assets/img-7.jpg","img-8":"assets/img-8.jpg","img-8.jpg":"assets/img-8.jpg","img-9":"assets/img-9.jpg","img-9.jpg":"assets/img-9.jpg","img-10":"assets/img-10.png","img-10.png":"assets/img-10.png","img-11":"assets/img-11.png","img-11.png":"assets/img-11.png","img-12":"assets/img-12.png","img-12.png":"assets/img-12.png","img-13":"assets/img-13.jpg","img-13.jpg":"assets/img-13.jpg","img-14":"assets/img-14.jpg","img-14.jpg":"assets/img-14.jpg","img-15":"assets/img-15.jpg","img-15.jpg":"assets/img-15.jpg","img-16":"assets/img-16.jpg","img-16.jpg":"assets/img-16.jpg","img-17":"assets/img-17.jpg","img-17.jpg":"assets/img-17.jpg","img-18":"assets/img-18.jpg","img-18.jpg":"assets/img-18.jpg","img-19":"assets/img-19.jpg","img-19.jpg":"assets/img-19.jpg","img-20":"assets/img-20.jpg","img-20.jpg":"assets/img-20.jpg","img-21":"assets/img-21.jpg","img-21.jpg":"assets/img-21.jpg","shortcut-webfont":"assets/shortcut-webfont.woff","shortcut-webfont.woff":"assets/shortcut-webfont.woff","splat-red":"assets/splat-red.svg","splat-red.svg":"assets/splat-red.svg","splat-yellow-left":"assets/splat-yellow-left.svg","splat-yellow-left.svg":"assets/splat-yellow-left.svg","splat-yellow-right":"assets/splat-yellow-right.svg","splat-yellow-right.svg":"assets/splat-yellow-right.svg","texture-1":"assets/texture-1.jpg","texture-1.jpg":"assets/texture-1.jpg","texture-2":"assets/texture-2.jpg","texture-2.jpg":"assets/texture-2.jpg","texture-3":"assets/texture-3.jpg","texture-3.jpg":"assets/texture-3.jpg"},"siteUrl":"https://thinkwork.info/airsoft/mayhem-paintball-cc70e4d9/","aocUrl":"aoc/index.html","consoleUrl":"aoc/index.html","fares":{"walkon":{"full":{"n":75,"m":75},"half":{"n":44.99,"m":75}},"hire":{"full":{"n":12.5,"m":12.5},"half":{"n":12.5,"m":12.5}}},"membership":{"hidden":true,"price":0,"year":"","yearEnd":"","renewMonth":1,"note":"You sell no membership online today, so none is shown."},"schedule":{"times":["08:40","09:00","16:00"],"lunch":"","regular":{"day":6,"dayName":"Saturday","label":"Saturday sessions","detail":"Morning 9:00 to 12:00, afternoon 13:00 to 16:00, full day 9:00 to 14:00.","count":12},"extra":{"day":0,"dayName":"Sunday","label":"Sunday sessions","detail":"Morning 9:00 to 12:00, afternoon 13:00 to 16:00, full day 9:00 to 14:00.","weekly":true},"sessions":{"full":{"label":"Full day","arrive":"08:40","start":"09:00","end":"14:00","tier":"full"},"morning":{"label":"Morning","arrive":"08:40","start":"09:00","end":"12:00","tier":"half"},"afternoon":{"label":"Afternoon","arrive":"12:40","start":"13:00","end":"16:00","tier":"half"}},"cap":120,"closed":["12-19","01-03","01-10","01-23","02-20","08-29"]},"events":[{"key":"speedsoft-texas","name":"2v2 Texas Shootout","short":"Texas Shootout","iso":"2026-12-19","dayName":"Saturday","detail":"Speedsoft on the indoor Turf Field, two against two. £35 a player.","times":[""],"sample":false,"confirmed":true,"srcLabel":"From your booking page","source":"https://www.mayhempaintball.co.uk/book/category/47","price":35,"tag":"Two a side. No hiding.","prices":{"walkon":35,"per":"player"}},{"key":"turkey-airsoft","name":"Airsoft Turkey Buster walk-on","short":"Turkey Buster","iso":"2026-12-28","dayName":"Monday","detail":"The Christmas airsoft walk-on: £29.99 entry with your own kit, or add the rental ticket (overalls, gun, goggles, battle vest and 2500 BBs) for £30.","times":[""],"sample":false,"confirmed":true,"srcLabel":"From your booking page","source":"https://www.mayhempaintball.co.uk/book/category/24","price":29.99,"tag":"Walk it off.","prices":{"walkon":29.99,"hire":30}},{"key":"speedsoft-fightclub","name":"Speedsoft Fight Club","short":"Fight Club","iso":"2027-01-03","dayName":"Sunday","detail":"Speedsoft open day on the indoor Turf Field: £35 entry, air included. Paintball goggles worn throughout; clean trainers or astro boots only.","times":[""],"sample":false,"confirmed":true,"srcLabel":"From your booking page","source":"https://www.mayhempaintball.co.uk/book/category/47","price":35,"tag":"Turf. Masks. Go.","prices":{"walkon":35}},{"key":"airsoft-walkon-jan","name":"Airsoft walk-on","short":"Walk-on","iso":"2027-01-10","dayName":"Sunday","detail":"Airsoft walk-on: £29.99 entry with your own kit, or add the rental ticket for £30.","times":[""],"sample":false,"confirmed":true,"srcLabel":"From your booking page","source":"https://www.mayhempaintball.co.uk/book/category/24","price":29.99,"prices":{"walkon":29.99,"hire":30}},{"key":"pulse-5v5","name":"5v5 Pulse","short":"5v5 Pulse","iso":"2027-01-23","dayName":"Saturday","detail":"A one-day 5v5 speedsoft competition. £300 a team, roster up to 8: a £100 team deposit holds your place, £200 on the day.","times":[""],"sample":false,"confirmed":true,"srcLabel":"From your booking page","source":"https://www.mayhempaintball.co.uk/book/category/47","price":300,"deposit":100,"tag":"Five a side. One winner.","prices":{"walkon":300,"team":300,"size":5}},{"key":"nxl-5v5","name":"5v5 Speed NXL","short":"Speed NXL","iso":"2027-02-20","dayName":"Saturday","detail":"A one-day 5v5 Speed NXL competition. £300 a team, roster up to 8: a £100 team deposit holds your place, £200 on the day.","times":[""],"sample":false,"confirmed":true,"srcLabel":"From your booking page","source":"https://www.mayhempaintball.co.uk/book/category/47","price":300,"deposit":100,"tag":"Five a side.","prices":{"walkon":300,"team":300,"size":5}},{"key":"big-game","name":"Mayhem Big Game","short":"Big Game","iso":"2027-08-29","dayName":"Sunday","detail":"Three days of paintball, Friday to Sunday, 27 to 29 August, with a box of paint in the ticket. £119.99.","times":[""],"sample":false,"confirmed":true,"srcLabel":"From your booking page","source":"https://www.mayhempaintball.co.uk/book/category/21","price":119.99,"tag":"Your annual paintball holiday.","prices":{"walkon":119.99,"per":"player"}}],"mode":"proposal","ref":"MAY","copy":{"todayTake":"your own booking pages","breakEven":"Sample: what a Saturday takes once the bookings are in.","renewToast":"Every package and price, on one page.","sumOwn":"Paint included","lineOwn":"500 paintballs for a half day, 1000 for the full day.","sumMember":"Paint included","lineMember":"The same price for everyone.","fareboard":{"sumOwn":"Paint included","lineOwn":"Entry, goggles, overalls, marker, air and your paint.","sumMember":"Entry only","lineMember":"Buy your paint on the day."},"band1":"Open since 1987.","band2":"Sixteen playing areas, real tanks and planes.","band3":"Five minutes from the M11 and M25.","shop_title":"Upgrades, online","shop_line":"The gun upgrade, gloves, the super upgrade and the grenade package, added when you book."},"sample":{"spaces":[],"fares":{"price_nonmember_walkon_full":25,"price_member_walkon_full":20,"price_nonmember_hire_full":45,"price_member_hire_full":40,"price_nonmember_walkon_half":15,"price_member_walkon_half":12,"price_nonmember_hire_half":30,"price_member_hire_half":25,"price_walkon_full":25,"price_walkon_day":25,"price_hire":20,"price_rental_full":45,"price_rental_day":45,"price_nerf":15,"price_taster":20},"addons":[{"id":"gun","n":"Gun upgrade","s":"Shoots further and more accurately","p":10,"per":true,"on":false},{"id":"gloves","n":"Gun upgrade and gloves","s":"One gun upgrade, full-fingered gloves","p":15,"per":true,"on":false},{"id":"super","n":"Super upgrade package","s":"Emek competition gun, electric loader, gloves, 500 extra competition paintballs","p":60,"per":true,"on":false},{"id":"grenade","n":"Grenade package","s":"Over 18s: 2 smoke grenades, 1 bang grenade","p":10,"per":false,"on":false}],"block":{"price":600,"days":1,"dayRate":600,"label":"Private game, your group only","note":"Sample private game price: a private match needs 18 or more players."},"products":[["1kg bag of BBs, 0.20g",10,"Airsoft"],["Barrel sock",3.5,"Airsoft"],["Gun upgrade",10,"Paintball"],["Grenade package (over 18s)",10,"Paintball"]],"model":{"days":52,"addAvg":4,"groupAvg":450,"foodPer":6,"depositPct":0.2},"live":{"time":"10:30","day":"Saturday","game":3,"of":8,"next":"10:45","onSite":64,"inGate":6,"closed":""},"backend":{"names":["Alex Sample","Sam Sample","Jo Sample","Chris Sample","Pat Sample","Robin Sample","Ash Sample","Lee Sample"],"mix":[["walkon","half",false,6],["walkon","full",false,4],["hire","half",false,2]],"noWaiver":[2],"under18":[5],"pinName":"GATE-01","pre":{"gun":{"n":8,"p":10,"label":"Gun upgrade"},"super":{"n":2,"p":60,"label":"Super upgrade package"},"grenade":{"n":3,"p":10,"label":"Grenade package"}},"joinedToday":2,"lastYear":48,"lastYearPlayers":34,"walkups":3,"cardFees":1.5,"chronoTime":"09:15","bracketSize":8,"membersCount":60,"bookings":[],"members":[],"entrants":[],"moneyLines":[["Paint included x24","£1,280"],["Entry only x6","£75"],["Upgrades x13","£270"]],"payouts":[],"annPost":"Sample: posted after each session."}},"content":{"labels":{"walkon":"Paint included","hire":"Entry only","half":"Half day"},"jsonld":{"description":"Mayhem Paintball, Abridge, Essex: traditional .68 calibre paintball, airsoft and indoor speedsoft across 16 playing areas with real tanks, helicopters and planes, five minutes from the M11 and M25.","fareLabels":{"walkon":"Paint included","hire":"Entry only"}}},"cesiumToken":""};
+const CONFIG = {"slug":"mayhem-paintball","layout":"mayhem-paintball","business":{"name":"Mayhem Paintball","short":"Mayhem","legalName":"Mayhem Paintball","kind":"Paintball and airsoft site","site":"https://www.mayhempaintball.co.uk","domain":"mayhempaintball.co.uk","phone":"01708 688517","phoneE164":"+441708688517","street":"Pryors Farm, Patch Park","town":"Abridge","county":"Essex","postcode":"RM4 1AA","address":"Pryors Farm, Patch Park, Abridge, Essex, RM4 1AA","address_short":"Pryors Farm, Patch Park &middot; Abridge &middot; RM4 1AA","address_lines":"Pryors Farm, Patch Park<br>Abridge<br>Essex<br>RM4 1AA","place":"Pryors Farm, Patch Park, Abridge","facebook":"https://www.facebook.com/#!/pages/Mayhem-Paintball-Games/89668905839","email":"bookings@mayhem-paintball.co.uk","rating":"","reviews":"","geo":{"lat":"51.6515","lng":"0.1445"},"addressLine":"Pryors Farm, Patch Park, Abridge, Essex, RM4 1AA","postcodeUrl":"RM4+1AA"},"design":{"hero":"a moving stage of your own photographs: the smoke, the tank, the mask","accent":"#F4C705","accent2":"#B02229","map":{"spots":{"gate":{"x":46,"y":82},"safe":{"x":38,"y":64},"field":{"x":30,"y":44},"wood":{"x":56,"y":32},"trench":{"x":70,"y":58},"village":{"x":20,"y":50},"street":{"x":52,"y":46},"unit":{"x":50,"y":50}}},"notes":"Their own brand, read off mayhempaintball.co.uk on 10 Dec: Shortcut capitals in yellow, red #B02229 sections over their splat pattern, black #1D1D1B bands, yellow-bordered photographs.","tokens":{"--brand-on":"#141312"},"fontFaces":[{"family":"Shortcut","asset":"shortcut-webfont.woff"}]},"brand":{"palette":{"paper":"#1D1D1B","ink":"#FFFFFF","accent":"#F4C705","accent_ink":"#F4C705","muted":"#CFC7BC"},"type":{"body":"Karla","source":"https://www.mayhempaintball.co.uk/"},"mark":"img-1.png","tone":"loud, playful, paint everywhere","made_by":null,"source":"https://www.mayhempaintball.co.uk/","image":{"treatment":"as shot","grade":"colour","scrim":"left","source":"https://www.mayhempaintball.co.uk/"},"shape":{"buttons":"square","source":"https://www.mayhempaintball.co.uk/"},"icons":"solid"},"assets":{"logo":"assets/img-1.png","hero-1":"assets/img-2.jpg","photo-7":"assets/img-7.jpg","photo-6":"assets/img-8.jpg","hero-3":"assets/img-9.jpg","photo-4":"assets/img-9.jpg","photo-1":"assets/img-13.jpg","hero-4":"assets/img-17.jpg","hero-2":"assets/img-18.jpg","photo-2":"assets/img-18.jpg","poster-1":"assets/img-19.jpg","photo-3":"assets/img-20.jpg","photo-5":"assets/img-21.jpg","img-1":"assets/img-1.png","img-1.png":"assets/img-1.png","img-2":"assets/img-2.jpg","img-2.jpg":"assets/img-2.jpg","img-3":"assets/img-3.jpg","img-3.jpg":"assets/img-3.jpg","img-4":"assets/img-4.jpg","img-4.jpg":"assets/img-4.jpg","img-5":"assets/img-5.jpg","img-5.jpg":"assets/img-5.jpg","img-6":"assets/img-6.jpg","img-6.jpg":"assets/img-6.jpg","img-7":"assets/img-7.jpg","img-7.jpg":"assets/img-7.jpg","img-8":"assets/img-8.jpg","img-8.jpg":"assets/img-8.jpg","img-9":"assets/img-9.jpg","img-9.jpg":"assets/img-9.jpg","img-10":"assets/img-10.png","img-10.png":"assets/img-10.png","img-11":"assets/img-11.png","img-11.png":"assets/img-11.png","img-12":"assets/img-12.png","img-12.png":"assets/img-12.png","img-13":"assets/img-13.jpg","img-13.jpg":"assets/img-13.jpg","img-14":"assets/img-14.jpg","img-14.jpg":"assets/img-14.jpg","img-15":"assets/img-15.jpg","img-15.jpg":"assets/img-15.jpg","img-16":"assets/img-16.jpg","img-16.jpg":"assets/img-16.jpg","img-17":"assets/img-17.jpg","img-17.jpg":"assets/img-17.jpg","img-18":"assets/img-18.jpg","img-18.jpg":"assets/img-18.jpg","img-19":"assets/img-19.jpg","img-19.jpg":"assets/img-19.jpg","img-20":"assets/img-20.jpg","img-20.jpg":"assets/img-20.jpg","img-21":"assets/img-21.jpg","img-21.jpg":"assets/img-21.jpg","shortcut-webfont":"assets/shortcut-webfont.woff","shortcut-webfont.woff":"assets/shortcut-webfont.woff","act-paintball":"assets/act-paintball.jpg","act-paintball.jpg":"assets/act-paintball.jpg","act-lowimpact":"assets/act-lowimpact.jpg","act-lowimpact.jpg":"assets/act-lowimpact.jpg","act-mini":"assets/act-mini.jpg","act-mini.jpg":"assets/act-mini.jpg","act-airsoft":"assets/act-airsoft.jpg","act-airsoft.jpg":"assets/act-airsoft.jpg","act-cod":"assets/act-cod.jpg","act-cod.jpg":"assets/act-cod.jpg","act-airsoft-walkon":"assets/act-airsoft-walkon.jpg","act-airsoft-walkon.jpg":"assets/act-airsoft-walkon.jpg","act-private":"assets/act-private.jpg","act-private.jpg":"assets/act-private.jpg","act-speedops":"assets/act-speedops.jpg","act-speedops.jpg":"assets/act-speedops.jpg","act-killhouse":"assets/act-killhouse.jpg","act-killhouse.jpg":"assets/act-killhouse.jpg","act-laser":"assets/act-laser.jpg","act-laser.jpg":"assets/act-laser.jpg","act-laser-heli":"assets/act-laser-heli.jpg","act-laser-heli.jpg":"assets/act-laser-heli.jpg","act-gel":"assets/act-gel.jpg","act-gel.jpg":"assets/act-gel.jpg","act-knockout":"assets/act-knockout.jpg","act-knockout.jpg":"assets/act-knockout.jpg","act-walkon":"assets/act-walkon.jpg","act-walkon.jpg":"assets/act-walkon.jpg","act-fightclub":"assets/act-fightclub.jpg","act-fightclub.jpg":"assets/act-fightclub.jpg","act-magfed":"assets/act-magfed.jpg","act-magfed.jpg":"assets/act-magfed.jpg","act-supair":"assets/act-supair.jpg","act-supair.jpg":"assets/act-supair.jpg","act-holidays":"assets/act-holidays.jpg","act-holidays.jpg":"assets/act-holidays.jpg","act-basecamp":"assets/act-basecamp.jpg","act-basecamp.jpg":"assets/act-basecamp.jpg","act-squad":"assets/act-squad.jpg","act-squad.jpg":"assets/act-squad.jpg","splat-red":"assets/splat-red.svg","splat-red.svg":"assets/splat-red.svg","splat-yellow-left":"assets/splat-yellow-left.svg","splat-yellow-left.svg":"assets/splat-yellow-left.svg","splat-yellow-right":"assets/splat-yellow-right.svg","splat-yellow-right.svg":"assets/splat-yellow-right.svg","texture-1":"assets/texture-1.jpg","texture-1.jpg":"assets/texture-1.jpg","texture-2":"assets/texture-2.jpg","texture-2.jpg":"assets/texture-2.jpg","texture-3":"assets/texture-3.jpg","texture-3.jpg":"assets/texture-3.jpg"},"siteUrl":"https://thinkwork.info/airsoft/mayhem-paintball-cc70e4d9/","aocUrl":"aoc/index.html","consoleUrl":"aoc/index.html","fares":{"walkon":{"full":{"n":75,"m":75},"half":{"n":44.99,"m":75}},"hire":{"full":{"n":12.5,"m":12.5},"half":{"n":12.5,"m":12.5}}},"membership":{"hidden":true,"price":0,"year":"","yearEnd":"","renewMonth":1,"note":"You sell no membership online today, so none is shown."},"schedule":{"times":["08:40","09:00","16:00"],"lunch":"","regular":{"day":6,"dayName":"Saturday","label":"Saturday sessions","detail":"Morning 9:00 to 12:00, afternoon 13:00 to 16:00, full day 9:00 to 14:00.","count":12},"extra":{"day":0,"dayName":"Sunday","label":"Sunday sessions","detail":"Morning 9:00 to 12:00, afternoon 13:00 to 16:00, full day 9:00 to 14:00.","weekly":true},"sessions":{"full":{"label":"Full day","arrive":"08:40","start":"09:00","end":"14:00","tier":"full"},"morning":{"label":"Morning","arrive":"08:40","start":"09:00","end":"12:00","tier":"half"},"afternoon":{"label":"Afternoon","arrive":"12:40","start":"13:00","end":"16:00","tier":"half"}},"cap":120,"closed":["12-19","01-03","01-10","01-23","02-20","08-29"]},"events":[{"key":"speedsoft-texas","name":"2v2 Texas Shootout","short":"Texas Shootout","iso":"2026-12-19","dayName":"Saturday","detail":"Speedsoft on the indoor Turf Field, two against two. £35 a player.","times":[""],"sample":false,"confirmed":true,"srcLabel":"From your booking page","source":"https://www.mayhempaintball.co.uk/book/category/47","price":35,"tag":"Two a side. No hiding.","prices":{"walkon":35,"per":"player"}},{"key":"turkey-airsoft","name":"Airsoft Turkey Buster walk-on","short":"Turkey Buster","iso":"2026-12-28","dayName":"Monday","detail":"The Christmas airsoft walk-on: £29.99 entry with your own kit, or add the rental ticket (overalls, gun, goggles, battle vest and 2500 BBs) for £30.","times":[""],"sample":false,"confirmed":true,"srcLabel":"From your booking page","source":"https://www.mayhempaintball.co.uk/book/category/24","price":29.99,"tag":"Walk it off.","prices":{"walkon":29.99,"hire":30}},{"key":"speedsoft-fightclub","name":"Speedsoft Fight Club","short":"Fight Club","iso":"2027-01-03","dayName":"Sunday","detail":"Speedsoft open day on the indoor Turf Field: £35 entry, air included. Paintball goggles worn throughout; clean trainers or astro boots only.","times":[""],"sample":false,"confirmed":true,"srcLabel":"From your booking page","source":"https://www.mayhempaintball.co.uk/book/category/47","price":35,"tag":"Turf. Masks. Go.","prices":{"walkon":35}},{"key":"airsoft-walkon-jan","name":"Airsoft walk-on","short":"Walk-on","iso":"2027-01-10","dayName":"Sunday","detail":"Airsoft walk-on: £29.99 entry with your own kit, or add the rental ticket for £30.","times":[""],"sample":false,"confirmed":true,"srcLabel":"From your booking page","source":"https://www.mayhempaintball.co.uk/book/category/24","price":29.99,"prices":{"walkon":29.99,"hire":30}},{"key":"pulse-5v5","name":"5v5 Pulse","short":"5v5 Pulse","iso":"2027-01-23","dayName":"Saturday","detail":"A one-day 5v5 speedsoft competition. £300 a team, roster up to 8: a £100 team deposit holds your place, £200 on the day.","times":[""],"sample":false,"confirmed":true,"srcLabel":"From your booking page","source":"https://www.mayhempaintball.co.uk/book/category/47","price":300,"deposit":100,"tag":"Five a side. One winner.","prices":{"walkon":300,"team":300,"size":5}},{"key":"nxl-5v5","name":"5v5 Speed NXL","short":"Speed NXL","iso":"2027-02-20","dayName":"Saturday","detail":"A one-day 5v5 Speed NXL competition. £300 a team, roster up to 8: a £100 team deposit holds your place, £200 on the day.","times":[""],"sample":false,"confirmed":true,"srcLabel":"From your booking page","source":"https://www.mayhempaintball.co.uk/book/category/47","price":300,"deposit":100,"tag":"Five a side.","prices":{"walkon":300,"team":300,"size":5}},{"key":"big-game","name":"Mayhem Big Game","short":"Big Game","iso":"2027-08-29","dayName":"Sunday","detail":"Three days of paintball, Friday to Sunday, 27 to 29 August, with a box of paint in the ticket. £119.99.","times":[""],"sample":false,"confirmed":true,"srcLabel":"From your booking page","source":"https://www.mayhempaintball.co.uk/book/category/21","price":119.99,"tag":"Your annual paintball holiday.","prices":{"walkon":119.99,"per":"player"}}],"mode":"proposal","ref":"MAY","copy":{"todayTake":"your own booking pages","breakEven":"Sample: what a Saturday takes once the bookings are in.","renewToast":"Every package and price, on one page.","sumOwn":"Paint included","lineOwn":"500 paintballs for a half day, 1000 for the full day.","sumMember":"Paint included","lineMember":"The same price for everyone.","fareboard":{"sumOwn":"Paint included","lineOwn":"Entry, goggles, overalls, marker, air and your paint.","sumMember":"Entry only","lineMember":"Buy your paint on the day."},"band1":"Open since 1987.","band2":"Sixteen playing areas, real tanks and planes.","band3":"Five minutes from the M11 and M25.","shop_title":"Upgrades, online","shop_line":"The gun upgrade, gloves, the super upgrade and the grenade package, added when you book."},"sample":{"spaces":[],"fares":{"price_nonmember_walkon_full":25,"price_member_walkon_full":20,"price_nonmember_hire_full":45,"price_member_hire_full":40,"price_nonmember_walkon_half":15,"price_member_walkon_half":12,"price_nonmember_hire_half":30,"price_member_hire_half":25,"price_walkon_full":25,"price_walkon_day":25,"price_hire":20,"price_rental_full":45,"price_rental_day":45,"price_nerf":15,"price_taster":20},"addons":[{"id":"gun","n":"Gun upgrade","s":"Shoots further and more accurately","p":10,"per":true,"on":false},{"id":"gloves","n":"Gun upgrade and gloves","s":"One gun upgrade, full-fingered gloves","p":15,"per":true,"on":false},{"id":"super","n":"Super upgrade package","s":"Emek competition gun, electric loader, gloves, 500 extra competition paintballs","p":60,"per":true,"on":false},{"id":"grenade","n":"Grenade package","s":"Over 18s: 2 smoke grenades, 1 bang grenade","p":10,"per":false,"on":false}],"block":{"price":600,"days":1,"dayRate":600,"label":"Private game, your group only","note":"Sample private game price: a private match needs 18 or more players."},"products":[["1kg bag of BBs, 0.20g",10,"Airsoft"],["Barrel sock",3.5,"Airsoft"],["Gun upgrade",10,"Paintball"],["Grenade package (over 18s)",10,"Paintball"]],"model":{"days":52,"addAvg":4,"groupAvg":450,"foodPer":6,"depositPct":0.2},"live":{"time":"10:30","day":"Saturday","game":3,"of":8,"next":"10:45","onSite":64,"inGate":6,"closed":""},"backend":{"names":["Alex Sample","Sam Sample","Jo Sample","Chris Sample","Pat Sample","Robin Sample","Ash Sample","Lee Sample"],"mix":[["walkon","half",false,6],["walkon","full",false,4],["hire","half",false,2]],"noWaiver":[2],"under18":[5],"pinName":"GATE-01","pre":{"gun":{"n":8,"p":10,"label":"Gun upgrade"},"super":{"n":2,"p":60,"label":"Super upgrade package"},"grenade":{"n":3,"p":10,"label":"Grenade package"}},"joinedToday":2,"lastYear":48,"lastYearPlayers":34,"walkups":3,"cardFees":1.5,"chronoTime":"09:15","bracketSize":8,"membersCount":60,"bookings":[],"members":[],"entrants":[],"moneyLines":[["Paint included x24","£1,280"],["Entry only x6","£75"],["Upgrades x13","£270"]],"payouts":[],"annPost":"Sample: posted after each session."}},"content":{"labels":{"walkon":"Paint included","hire":"Entry only","half":"Half day"},"jsonld":{"description":"Mayhem Paintball, Abridge, Essex: traditional .68 calibre paintball, airsoft and indoor speedsoft across 16 playing areas with real tanks, helicopters and planes, five minutes from the M11 and M25.","fareLabels":{"walkon":"Paint included","hire":"Entry only"}},"activityGroups":[{"key":"paintball","name":"Paintball","line":"Classic .68 calibre, low-impact and mini: three ways to get paint flying."},{"key":"airsoft","name":"Airsoft and speedsoft","line":"First-timers, Call of Duty maps, Sunday walk-ons and the indoor Turf Field."},{"key":"laser","name":"Laser tag, gel blasters and more","line":"From six years old, outdoors among the tanks or indoors on the new field."},{"key":"regulars","name":"Regular players","line":"Walk-ons, Magfed, Sup Air, Fight Club and the Big Game."},{"key":"holidays","name":"School holidays","line":"Holiday sessions and the kids club, drop off at 9am."}],"activities":[{"key":"paintball","privateAt":20,"group":"paintball","name":"Paintball","tile":"Paintball","age":"12 and over","img":"act-paintball.jpg","src":"https://www.mayhempaintball.co.uk/book/category/15","blurb":"The classic, full-on game on .68 calibre paint: Mayhem is the last venue in southern England still running it. Structured missions across the game zones, with all safety equipment provided.","includes":"Entry, goggles, freshly laundered overalls, a paintball marker and unlimited air refills","arrive":"Arrive 20 to 30 minutes before the session starts","slots":["Full day, 9am to 2pm","Morning, 9am to 12pm","Afternoon, 1pm to 4pm"],"tickets":[{"n":"Package B: 500 paintballs","p":44.99,"was":50},{"n":"Package C: 1,000 paintballs","p":75,"was":90},{"n":"Super saver: 300 paintballs","p":29.99},{"n":"Package A: entry only","p":12.5,"note":"Paintballs are bought on site"}],"extras":[{"n":"Gun upgrade","p":10,"note":"Shoots further and more accurately"},{"n":"Gun upgrade and gloves","p":15,"was":18},{"n":"Super upgrade package","p":60,"was":95,"note":"Emek competition marker, electric loader, gloves and 500 extra paintballs"},{"n":"Grenade package","p":10,"was":15,"note":"Over 18s: two smoke grenades and one bang grenade"}]},{"key":"lowimpact","group":"paintball","name":"Low-impact paintball","tile":"Low-impact paintball","age":"12 and over","img":"act-lowimpact.jpg","src":"https://www.mayhempaintball.co.uk/book/category/31","min":6,"blurb":"Smaller paintballs travelling at a slower speed: the fun stays and most of the sting goes. Played on the same outdoor areas as the full game.","includes":"Entry, equipment hire and 500 paintballs","tickets":[{"n":"Morning, 10am to 12:30pm","p":37.5,"note":"Arrive 9:30am to be booked in and kitted up"},{"n":"Afternoon, 2pm to 4:30pm","p":37.5,"note":"Arrive 1:30pm to be booked in and kitted up"}]},{"key":"mini","group":"paintball","name":"Mini paintball","tile":"Mini paintball","age":"8 to 13 only","img":"act-mini.jpg","src":"https://www.mayhempaintball.co.uk/book/category/22","blurb":"The introduction to paintball for 8 to 13 year olds: smaller paintballs, more protection and two hours of play.","includes":"Two hours of play with all equipment and paint for the whole session","tickets":[{"n":"Morning, 10:30 to 12:30","p":29.99},{"n":"Afternoon, 13:30 to 15:30","p":29.99}]},{"key":"airsoft","group":"airsoft","name":"Airsoft experience","tile":"Airsoft","age":"12 and over","img":"act-airsoft.jpg","src":"https://www.mayhempaintball.co.uk/book/category/19","blurb":"Tactical game modes on multiple maps, with ex-military vehicles, tanks and helicopters. Fully guided by the marshals, so a first-timer is up to speed quickly.","includes":"An M4-style airsoft rifle, 2,500 BBs, a tactical vest, clean overalls and full face protection","tickets":[{"n":"Morning, 10am to 12pm","p":44.99},{"n":"Afternoon, 2pm to 4pm","p":44.99,"note":"Arrive 1:30pm"},{"n":"Late session, 4pm to 6pm","p":44.99,"was":60,"note":"Arrive 3:30pm; book two days ahead"}]},{"key":"cod","group":"airsoft","name":"Call of Duty experience","tile":"Call of Duty airsoft","age":"12 and over","img":"act-cod.jpg","src":"https://www.mayhempaintball.co.uk/book/category/54","blurb":"Two hours of airsoft on maps inspired by the game, Nuke Town and Shipment among them, with replica weapons such as the M4.","includes":"All equipment, a range of airsoft maps, ammo and a mix of guns in the session","slots":["10am to 12pm","2pm to 4pm"],"tickets":[{"n":"Call of Duty experience","p":49.99,"was":55},{"n":"Full day: airsoft, then paintball","p":80,"was":85,"note":"Airsoft 10am to 12pm with 2,500 BBs, paintball 1pm to 4pm with 500 paintballs"}]},{"key":"airsoft-walkon","group":"airsoft","name":"Airsoft walk-ons and CQB","tile":"Airsoft walk-ons","age":"Regular and new players","img":"act-airsoft-walkon.jpg","src":"https://www.mayhempaintball.co.uk/book/category/24","blurb":"Game days for regular airsofters, and for new players getting into it. Rental is an add-on to the entry ticket.","when":"CQB days on the 1st and 3rd Sundays, walk-ons on the 2nd and 4th","tickets":[{"n":"Game day entry","p":29.99}],"extras":[{"n":"Rental ticket","p":30,"note":"Overalls, gun, goggles, battle vest and 2,500 BBs"},{"n":"Barrel sock","p":3.5,"note":"Every player needs one when off the game zone"},{"n":"1kg bag of BBs","p":10,"note":"0.2g; other weights on site"}],"dates":[{"iso":"2026-12-28","n":"Turkey Buster walk-on"},{"iso":"2027-01-10","n":"Airsoft walk-on"}]},{"key":"private-airsoft","group":"airsoft","name":"Private airsoft games","tile":"Private airsoft","img":"act-private.jpg","src":"https://www.mayhempaintball.co.uk/book/category/57","blurb":"A private session across the game maps for one group, with no other players.","slots":["9am to 2pm","12:30pm to 4:30pm","3:30pm to 6:30pm"],"tickets":[{"n":"Playing ticket","p":29.99},{"n":"Private session","p":60}]},{"key":"speedsoft","group":"airsoft","name":"Speedsoft","tile":"Speedsoft","img":"act-speedops.jpg","fit":"contain","ar":"2/3","src":"https://www.mayhempaintball.co.uk/book/category/47","blurb":"Indoor speedsoft on the Turf Field. Every replica is chronoed before play: 1.1 joule maximum, BBs up to 0.25g, clean trainers or astro boots only.","tickets":[{"n":"Open day entry","p":35,"note":"Air included"},{"n":"Speed Ops","p":35,"note":"One against one, three-minute heats, semi-auto and tracer BBs only; arrive 9am"},{"n":"Shuffle event","p":39.99,"note":"4 against 4, round robin, 9am to 3pm"},{"n":"5v5 team, Pulse or Speed NXL","p":300,"team":5,"note":"A £100 team deposit holds the spot, £200 on the day; roster up to 8"}],"dates":[{"iso":"2026-12-13","n":"Speed Ops","t":1},{"iso":"2026-12-19","n":"2v2 Texas Shootout","t":0,"own":1},{"iso":"2027-01-03","n":"Speedsoft Fight Club","t":0},{"iso":"2027-01-17","n":"Fight Club, new layout","t":0},{"iso":"2027-01-23","n":"5v5 Pulse","t":3},{"iso":"2027-01-31","n":"Speedsoft Fight Club","t":0},{"iso":"2027-02-14","n":"Fight Club, new layout","t":0},{"iso":"2027-02-20","n":"5v5 Speed NXL","t":3}]},{"key":"glow","group":"airsoft","name":"Glow airsoft, indoors","tile":"Glow airsoft","img":"act-killhouse.jpg","fit":"contain","ar":"940/788","src":"https://www.mayhempaintball.co.uk/book/category/66","min":8,"blurb":"Glow-in-the-dark airsoft indoors: tracer rounds, so every shot leaves a visible trail.","includes":"An M4-style rifle, a tracer unit with glowing BBs, two 140-round magazines and full safety gear","slots":["3pm","4pm","5pm","6pm"],"tickets":[{"n":"1 hour","p":30,"was":59.99},{"n":"2 hours","p":49.99,"was":80}]},{"key":"laser","group":"laser","name":"Laser tag","tile":"Laser tag","age":"6 and over","img":"act-laser.jpg","src":"https://www.mayhempaintball.co.uk/book/category/44","blurb":"Two hours, 8 to 10 missions across themed battlefields with tanks, planes and helicopters. Afterwards the heated party room is free to use: bring food or order pizzas on arrival.","includes":"All gear and camouflage overalls, with orange juice in the party room","tickets":[{"n":"Morning, 11:30 to 13:30","p":25.99},{"n":"Afternoon, 14:00 to 16:00","p":25.99},{"n":"Adult laser tag, 2 hours","p":29.99},{"n":"Hyper-Shock laser tag, 1.5 hours","p":39.99,"note":"18 and over"}]},{"key":"laser-club","dow":6,"group":"laser","name":"Laser tag club","tile":"Laser tag club","age":"6 and over","img":"act-laser-heli.jpg","src":"https://www.mayhempaintball.co.uk/book/category/73","blurb":"An hour of outdoor laser tag every Saturday: team missions, outside and active.","when":"Saturdays, 11:30am to 12:30pm","tickets":[{"n":"1 hour","p":12.5}]},{"key":"laser-indoor","group":"laser","name":"Indoor laser tag","tile":"Indoor laser tag","img":"act-laser.jpg","src":"https://www.mayhempaintball.co.uk/book/category/79","min":8,"blurb":"Laser tag on the new indoor field, with 30 minutes in the party room afterwards. Book at least 3 days ahead.","slots":["10am","11am","3pm","4pm"],"tickets":[{"n":"1 hour","p":19.99,"was":40},{"n":"2 hours","p":30,"was":60}]},{"key":"gel","group":"laser","name":"Gel blasters","tile":"Gel blasters","img":"act-gel.jpg","src":"https://www.mayhempaintball.co.uk/book/category/75","min":8,"blurb":"Fast-paced gel blaster battles, firing with less impact than paintball or airsoft.","tickets":[{"n":"Morning session, 1 hour","p":29.99},{"n":"Afternoon, 1:30pm to 2:30pm","p":29.99,"note":"Arrive 30 minutes before the session starts"},{"n":"Indoor session, 4pm to 5pm","p":29.99}]},{"key":"knockout","group":"laser","name":"It's a Knockout","tile":"It's a Knockout","img":"act-knockout.jpg","src":"https://www.mayhempaintball.co.uk/events/its-a-knockout","min":8,"blurb":"Teams of 8 to 12 on inflatables, water and foam. One paid place secures the booking; numbers and the balance can change up to 14 days before.","tickets":[{"n":"A player","p":45}]},{"key":"archery","group":"laser","name":"Archery tag","tile":"Archery tag","src":"https://www.mayhempaintball.co.uk/archery-tag","enquire":true,"blurb":"Bows and foam-tipped arrows: tag the other team out, or knock the five discs out of their target. Teams are normally 5-a-side."},{"key":"pb-walkon","group":"regulars","name":"Paintball walk-on","tile":"Regular walk-on","img":"act-walkon.jpg","src":"https://www.mayhempaintball.co.uk/book/category/51","blurb":"Scenario games across 16 playing fields for regular players, new and old. Free equipment hire for anyone bringing a friend.","when":"The 3rd Sunday of the month","tickets":[{"n":"Walk-on ticket","p":59.99}],"dates":[{"iso":"2026-12-13","n":"Christmas walk-on"},{"iso":"2026-12-28","n":"Turkey Buster walk-on"},{"iso":"2027-01-17","n":"Walk-on"},{"iso":"2027-02-21","n":"Walk-on"}]},{"key":"fightclub","group":"regulars","name":"Fight Club","tile":"Fight Club","img":"act-fightclub.jpg","src":"https://www.mayhempaintball.co.uk/events/walk-on","enquire":true,"blurb":"Competition and fun on the Hyperball field, one of only two in the UK. Guns are limited to 5.5 balls a second or a mechanical trigger, and teams are capped at 10 a side.","when":"The 1st Sunday of the month","dates":[{"iso":"2027-03-07","n":"Fight Club"}]},{"key":"magfed","nthSunday":1,"group":"regulars","name":"Magfed","tile":"Magfed","img":"act-magfed.jpg","src":"https://www.mayhempaintball.co.uk/book/category/29","blurb":"Magazine-fed paintball: fewer shots, each one counted. Players carry 4 to 6 mags of around 20 shots.","when":"The 1st Sunday of the month","tickets":[{"n":"Magfed ticket","p":25.99,"note":"Equipment not included"}],"extras":[{"n":"Magfed equipment hire","p":15,"note":"Magfed gun and 2 mags, battle vest, overalls and goggles"}]},{"key":"supair","enquire":true,"group":"regulars","name":"Sup Air","tile":"Sup Air","img":"act-supair.jpg","src":"https://www.mayhempaintball.co.uk/book/category/52","blurb":"Sup Air days for players who want the competitive game.","tickets":[{"n":"Sup Air","p":55,"note":"Includes a box of paint"}]},{"key":"biggame","group":"regulars","name":"Mayhem Big Game","tile":"Big Game","img":"img-2.jpg","src":"https://www.mayhempaintball.co.uk/book/category/21","blurb":"Three days of paintball, Friday to Sunday, with camping, the bar open every night and the big game itself on the Sunday.","when":"27 to 29 August 2027","tickets":[{"n":"Weekend ticket","p":119.99,"note":"Three days of paintball with a box of paint"},{"n":"One day ticket","p":85,"note":"Camping not included"}],"extras":[{"n":"Camping ticket","p":20,"note":"For anyone 18 or over who is camping and not playing"},{"n":"Box of paint","p":31,"was":34}],"dates":[{"iso":"2027-08-29","n":"Mayhem Big Game"}]},{"key":"hol-cod","enquire":true,"when":"Every school holiday","group":"holidays","name":"Call of Duty airsoft","tile":"Holiday airsoft","age":"12 and over","img":"act-cod.jpg","src":"https://www.mayhempaintball.co.uk/book/category/58","blurb":"Holiday airsoft on Call of Duty inspired maps, with all equipment and ammo included.","tickets":[{"n":"Full day, 9am to 3:30pm","p":59.99,"was":75,"note":"Includes 5,000 BBs"},{"n":"Morning, 9:30am to 12:30pm","p":39.99,"was":49.99},{"n":"Afternoon, 1pm to 4pm","p":39.99,"was":49.99},{"n":"Own equipment, 9am to 4pm","p":26.99,"note":"No ammo or equipment hire"}]},{"key":"hol-laser","enquire":true,"when":"Every school holiday","group":"holidays","name":"Fortnite laser tag","tile":"Holiday laser tag","age":"7 and over","img":"act-laser-heli.jpg","src":"https://www.mayhempaintball.co.uk/book/category/63","blurb":"Holiday laser tag across the arenas, with a full safety briefing and games guided by the marshals.","slots":["11am to 1pm","2pm to 4pm"],"tickets":[{"n":"Holiday laser tag","p":25.99,"was":30}]},{"key":"hol-kids","enquire":true,"when":"Every school holiday","group":"holidays","name":"Kids club, full day","tile":"Kids club","age":"8 to 13","img":"act-holidays.jpg","fit":"contain","ar":"1/1","src":"https://www.mayhempaintball.co.uk/book/category/76","blurb":"Drop off at 9am, pick up at 4pm: laser tag in the morning and mini paintball in the afternoon.","tickets":[{"n":"Full day, 9am to 4pm","p":39.99,"was":60}]},{"key":"hol-low","enquire":true,"when":"Every school holiday","group":"holidays","name":"Kids club low-impact paintball","tile":"Holiday paintball","age":"10 to 18","img":"act-lowimpact.jpg","src":"https://www.mayhempaintball.co.uk/book/category/27","blurb":"Low-impact paintball with equipment and paintballs included.","tickets":[{"n":"Full day, 9am to 4pm","p":59.99,"was":75,"note":"1,500 paintballs for the day"},{"n":"Morning, 9:30am to 12:30pm","p":39.99,"note":"750 paintballs"},{"n":"Afternoon, 1pm to 4pm","p":39.99,"note":"750 paintballs"}]}],"activityRail":["paintball","lowimpact","mini","airsoft","speedsoft","laser","gel","knockout","pb-walkon","biggame"],"popular":[["paintball",0],["paintball",1],["lowimpact",0],["mini",0],["airsoft",0],["laser",0]],"vouchers":[{"n":"Paintball e-voucher","p":49.99,"was":73,"note":"12 and over: entry, equipment, 600 paintballs and a super upgrade"},{"n":"Airsoft Call of Duty e-voucher","p":37.5,"was":49.99,"note":"Two hours of airsoft with all ammo and equipment"},{"n":"Fortnite laser tag","p":19.99,"was":25.99,"note":"Two hours of laser tag; book the date afterwards"}],"activitiesSource":{"feed":"https://www.mayhempaintball.co.uk/book","read":"2026-12-10"}},"cesiumToken":""};
 /* ---- part: store.js ----
    The demo's shared state. The site and its console are the same origin, so one localStorage record carries what the
    owner changes and what a visitor books between them: book on the site and it is in the console; publish an event or
@@ -4989,6 +5205,171 @@ CONFIG.events.forEach(e=>{
   /* a name fitted before its face loaded is fitted again as the window changes */
   addEventListener("resize",()=>{if(shown&&shown.nodes[0].classList.contains("off-takeover")&&!shown.fitting){shown.fitting=1;requestAnimationFrame(()=>{if(shown){fitName(shown.nodes[0]);shown.fitting=0;}});}});
 })();
+/* @@MH-JS-START */
+/* ---- Mayhem: every activity, every price, and the booking sheet ----
+   CONFIG.content.activities is Mayhem's own catalogue (their booking page's packages, sessions and prices). This draws
+   the row of tiles under the opening screen, the Activities screen, the price board, and the booking sheet: a drawer on
+   a desktop, full screen on a phone, over the page the visitor was on. No payment is taken. */
+(function(){
+  const CT=CONFIG.content||{}, ACTS=CT.activities||[], GROUPS=CT.activityGroups||[];
+  if(!ACTS.length)return;
+  const byKey=Object.fromEntries(ACTS.map(a=>[a.key,a]));
+  const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+  const money=n=>"£"+(Number.isInteger(n)?n:Number(n).toFixed(2));
+  const lcfirst=s=>/^(It's|Mayhem|Call|Fortnite|Sup|Magfed|Fight)/.test(s)?s:s.charAt(0).toLowerCase()+s.slice(1);
+  const fromPrice=a=>{const l=(a.tickets||[]).filter(t=>!t.team).map(t=>t.p);return l.length?Math.min.apply(null,l):null;};
+  const isoOfD=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const dOf=iso=>{const p=iso.split("-").map(Number);return new Date(p[0],p[1]-1,p[2]);};
+  const TODAY=new Date();TODAY.setHours(0,0,0,0);
+  const dShort=d=>d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+  const dLong=d=>d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const img=(a,w,h)=>a.img?'<img src="assets/'+esc(a.img)+'" alt="" width="'+w+'" height="'+h+'" loading="lazy" decoding="async"'+(a.fit==="contain"?' class="contain"':'')+'>':'<span class="mhnopic" aria-hidden="true"></span>';
+
+  /* ---------- the tiles under the opening screen ---------- */
+  const rail=$("#mhRail");
+  if(rail)rail.innerHTML=(CT.activityRail||[]).map(k=>byKey[k]).filter(Boolean).map(a=>{const f=fromPrice(a);
+    return '<button type="button" class="mhtile" data-mh-act="'+a.key+'">'+img(a,400,500)+'<span class="lab"><b>'+esc(a.tile||a.name)+'</b><small>'+esc([a.age,f!=null?"from "+money(f):null].filter(Boolean).join(" · "))+'</small></span></button>';}).join("");
+
+  /* ---------- the prices the home page leads with ---------- */
+  const pop=$("#mhPopular");
+  if(pop)pop.innerHTML=(CT.popular||[]).map(pk=>{const a=byKey[pk[0]],t=a&&a.tickets&&a.tickets[pk[1]];if(!t)return "";
+    return '<div class="mhpop"><p class="eyebrow">'+esc(a.name)+'</p><h3>'+esc(t.n)+'</h3><p class="price">'+money(t.p)+'<small> a player</small></p><p class="tiny">'+esc([a.age,a.includes].filter(Boolean).join(". "))+'.</p><button type="button" class="btn primary sm" data-mh-book="'+a.key+'" data-mh-ticket="'+pk[1]+'">Book</button></div>';}).join("");
+
+  /* ---------- the Activities screen: one card each, with its sessions and prices ---------- */
+  const rows=l=>l.map(t=>'<tr><th scope="row">'+esc(t.n)+(t.note?'<small>'+esc(t.note)+'</small>':'')+'</th><td>'+(t.was?'<s>'+money(t.was)+'</s> ':'')+'<b>'+money(t.p)+'</b>'+(t.team?'<small>a team of '+t.team+'</small>':'')+'</td></tr>').join("");
+  function card(a){
+    const meta=[];
+    if(a.includes)meta.push(["Included",a.includes]);
+    if(a.slots)meta.push(["Sessions",a.slots.join(" · ")]);
+    if(a.when)meta.push(["When",a.when]);
+    const up=(a.dates||[]).filter(d=>dOf(d.iso)>=TODAY).slice(0,4);
+    if(up.length)meta.push(["Next dates",up.map(d=>dShort(dOf(d.iso))+(d.n?", "+d.n:"")).join(" · ")]);
+    if(a.min)meta.push(["Minimum",a.min+" players"]);
+    if(a.privateAt)meta.push(["Groups",a.privateAt+" players or more get a private game"]);
+    if(a.arrive)meta.push(["Arrive",a.arrive.replace(/^Arrive /,"")]);
+    return '<article class="mhact" id="act-'+a.key+'"><figure class="mhact-pic"'+(a.ar?' style="--ar:'+a.ar+'"':'')+'>'+img(a,800,500)+(a.age?'<span class="age">'+esc(a.age)+'</span>':'')+'</figure><div class="mhact-body"><h3>'+esc(a.name)+'</h3><div class="mhact-cols"><div><p class="blurb">'+esc(a.blurb)+'</p>'
+      +(meta.length?'<dl>'+meta.map(m=>'<div><dt>'+m[0]+'</dt><dd>'+esc(m[1])+'</dd></div>').join("")+'</dl>':'')
+      +'</div><div>'+(a.tickets?'<table class="mhprices"><caption>Sessions and prices</caption><tbody>'+rows(a.tickets)+'</tbody></table>':'')
+      +(a.extras?'<table class="mhprices extras"><caption>Add to it</caption><tbody>'+rows(a.extras)+'</tbody></table>':'')
+      +(a.tickets?'':'<p class="mhask">Dates and prices for this one are on request.</p>')+'</div></div><div class="mhact-cta">'+(a.enquire?'<button type="button" class="btn primary" data-go="parties">Ask about '+esc(lcfirst(a.tile||a.name))+'</button>':'<button type="button" class="btn primary" data-mh-book="'+a.key+'">Book '+esc(lcfirst(a.name))+'</button>')
+      +'<a class="mhsrc" href="'+esc(a.src)+'" target="_blank" rel="noopener nofollow">Source: mayhempaintball.co.uk</a></div></div></article>';
+  }
+  const actsEl=$("#mhActs"), gnav=$("#mhGroupNav");
+  const TONE=["","red","","yellow",""];
+  if(actsEl)actsEl.innerHTML=GROUPS.map((g,i)=>'<div class="band tight '+TONE[i%TONE.length]+'" id="grp-'+g.key+'"><div class="wrap"><div class="sechead"><div><p class="eyebrow">'+(i+1)+" of "+GROUPS.length+'</p><h2>'+esc(g.name)+'</h2></div><p class="lede">'+esc(g.line)+'</p></div><div class="mhacts">'+ACTS.filter(a=>a.group===g.key).map(card).join("")+'</div></div></div>').join("");
+  if(gnav)gnav.innerHTML=GROUPS.map(g=>'<button type="button" class="btn ghost sm" data-mh-grp="'+g.key+'">'+esc(g.name)+'</button>').join("");
+
+  /* ---------- the price board: every line, one table a group ---------- */
+  const board=$("#mhBoard");
+  if(board)board.innerHTML=GROUPS.map(g=>'<div class="mhboard"><h3>'+esc(g.name)+'</h3><table class="mhprices mhb">'+ACTS.filter(a=>a.group===g.key&&a.tickets).map(a=>'<tbody><tr class="act"><th scope="rowgroup" colspan="2">'+esc(a.name)+'<small>'+esc([a.age,a.min?"minimum "+a.min+" players":null,a.when].filter(Boolean).join(" · "))+'</small></th></tr>'+rows(a.tickets)+(a.extras?rows(a.extras.map(x=>Object.assign({},x,{n:"Add: "+x.n}))):"")+'</tbody>').join("")+'</table></div>').join("")
+    +(CT.vouchers?'<div class="mhboard"><h3>E-vouchers</h3><table class="mhprices mhb"><tbody>'+rows(CT.vouchers)+'</tbody></table></div>':'');
+
+  function showAct(key){go("activities");const el=document.getElementById(key);if(el)requestAnimationFrame(()=>el.scrollIntoView({block:"start",behavior:reduce?"auto":"smooth"}));}
+
+  /* ---------- the booking sheet ---------- */
+  const scrim=document.createElement("div");scrim.id="mhScrim";scrim.hidden=true;
+  const sheet=document.createElement("aside");sheet.id="mhSheet";sheet.hidden=true;sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");sheet.setAttribute("aria-label","Book at "+CONFIG.business.name);
+  sheet.innerHTML='<header><div class="mhhead"><small>'+esc(CONFIG.business.name)+'</small><b id="mhStepName">Book</b></div><button type="button" id="mhClose" aria-label="Close the booking">&times;</button><div class="mhprog" id="mhProg"></div></header><div class="mhbody" id="mhBody" tabindex="-1"></div><footer><div class="mhsum" id="mhSum"></div><div class="mhnav"><button type="button" class="mhbtn ghost" id="mhBack">Back</button><button type="button" class="mhbtn" id="mhNext">Continue</button></div></footer>';
+  document.body.appendChild(scrim);document.body.appendChild(sheet);
+  const body=$("#mhBody"), NAMES={activity:"Choose",day:"Day and session",extras:"Extras",details:"Your details",pay:"Pay",done:"Booked"};
+  let st=null, opener=null;
+  const bookable=ACTS.filter(a=>!a.enquire&&a.tickets);
+  const allowed=(a,d)=>{if(d<=TODAY)return false;if(a.dates)return a.dates.some(x=>x.iso===isoOfD(d));if(a.dow!=null)return d.getDay()===a.dow;if(a.nthSunday)return d.getDay()===0&&Math.ceil(d.getDate()/7)===a.nthSunday;return true;};
+  function nextDays(a,n){const out=[];const d=new Date(TODAY);for(let i=0;i<500&&out.length<n;i++){d.setDate(d.getDate()+1);if(allowed(a,d))out.push(new Date(d));}return out;}
+  const ticket=()=>st.act.tickets[st.ticket]||st.act.tickets[0];
+  const evName=()=>{const d=(st.act.dates||[]).find(x=>x.iso===st.day);return d&&d.n&&d.own?d.n:null;};
+  const tName=()=>evName()||ticket().n;
+  const total=()=>{const t=ticket();let s=t.team?t.p*st.n:t.p*st.n;(st.act.extras||[]).forEach((x,i)=>{s+=(st.x[i]||0)*x.p;});return Math.round(s*100)/100;};
+  function steps(){return (st.picked?["activity"]:[]).concat(st.act?["day",st.act.extras?"extras":null,"details","pay"]:[]).filter(Boolean);}
+  function setAct(a,ticketIdx,iso){st.act=a;st.ticket=Math.min(ticketIdx||0,a.tickets.length-1);st.slot=a.slots?0:null;st.x={};
+    const t=ticket();st.n=t.team?1:Math.max(a.min||1,st.n||1);
+    const days=nextDays(a,1);st.day=iso&&allowed(a,dOf(iso))?iso:(days[0]?isoOfD(days[0]):null);
+    const dd=(a.dates||[]).find(x=>x.iso===st.day);if(dd&&dd.t!=null&&ticketIdx==null){st.ticket=dd.t;st.n=ticket().team?1:Math.max(a.min||1,1);}
+    st.month=st.day?new Date(dOf(st.day).getFullYear(),dOf(st.day).getMonth(),1):new Date(TODAY.getFullYear(),TODAY.getMonth(),1);}
+  function open(o){o=o||{};opener=document.activeElement;st={picked:!o.act,act:null,step:0,n:1,x:{},who:{name:"",email:"",phone:"",ok:false}};
+    if(o.act&&byKey[o.act]&&!byKey[o.act].enquire)setAct(byKey[o.act],o.ticket,o.iso);else{st.picked=true;st.iso=o.iso||null;}
+    scrim.hidden=false;sheet.hidden=false;document.documentElement.classList.add("mhlock");requestAnimationFrame(()=>{scrim.classList.add("open");sheet.classList.add("open");});
+    try{history.pushState(Object.assign({},history.state||{},{mhSheet:true}),"");}catch(e){}
+    draw();$("#mhClose").focus();}
+  function shut(viaBack){if(sheet.hidden)return;scrim.classList.remove("open");sheet.classList.remove("open");document.documentElement.classList.remove("mhlock");
+    setTimeout(()=>{scrim.hidden=true;sheet.hidden=true;},reduce?0:260);
+    if(!viaBack&&history.state&&history.state.mhSheet){try{history.back();}catch(e){}}
+    if(opener&&opener.focus)try{opener.focus();}catch(e){}}
+  const stepKey=()=>st.done?"done":steps()[st.step];
+  function draw(){
+    const S=steps(), k=stepKey();
+    $("#mhStepName").textContent=NAMES[k]||"Book";
+    $("#mhProg").innerHTML=(S.length?S:["activity","day","details","pay"]).map((s,i)=>'<span class="'+(st.done||i<=st.step?"on":"")+'"></span>').join("");
+    if(k==="activity")body.innerHTML='<h3>What would you like to play?</h3>'+GROUPS.map(g=>{const l=bookable.filter(a=>a.group===g.key);return l.length?'<p class="mhlabel">'+esc(g.name)+'</p><div class="mhlist">'+l.map(a=>{const f=fromPrice(a);return '<button type="button" class="mhrow'+(st.act===a?" on":"")+'" data-pick="'+a.key+'"><span><b>'+esc(a.name)+'</b><small>'+esc([a.age,a.min?"minimum "+a.min:null].filter(Boolean).join(" · ")||"All welcome")+'</small></span><em>'+(f!=null?"from "+money(f):"")+'</em></button>';}).join("")+'</div>':"";}).join("");
+    if(k==="day"){const a=st.act, chips=nextDays(a,6), m=st.month, first=new Date(m.getFullYear(),m.getMonth(),1), lead=(first.getDay()+6)%7, dim=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+      let cells="";for(let i=0;i<lead;i++)cells+='<span></span>';
+      for(let d=1;d<=dim;d++){const dt=new Date(m.getFullYear(),m.getMonth(),d),iso=isoOfD(dt),ok=allowed(a,dt);cells+='<button type="button" '+(ok?'data-day="'+iso+'"':'disabled')+' class="'+(iso===st.day?"on":"")+'" aria-label="'+dLong(dt)+'">'+d+'</button>';}
+      const t=ticket();
+      body.innerHTML='<p class="mhwhat"><b>'+esc(a.name)+'</b>'+(a.age?' · '+esc(a.age):'')+(st.picked?'':' <button type="button" class="mhlink" data-change>Change</button>')+'</p>'
+        +'<h3>Pick a day</h3>'+(chips.length?'<div class="mhchips">'+chips.map(d=>{const iso=isoOfD(d),ev=(a.dates||[]).find(x=>x.iso===iso);return '<button type="button" data-day="'+iso+'" class="'+(iso===st.day?"on":"")+'"><b>'+dShort(d)+'</b>'+(ev&&ev.n?'<small>'+esc(ev.n)+'</small>':'')+'</button>';}).join("")+'</div>':'<p class="mhnote">No date is in the diary yet.</p>')
+        +'<div class="mhcal"><div class="mhcalhead"><button type="button" data-month="-1" aria-label="Previous month">&lsaquo;</button><b>'+m.toLocaleDateString("en-GB",{month:"long",year:"numeric"})+'</b><button type="button" data-month="1" aria-label="Next month">&rsaquo;</button></div><div class="mhgrid"><i>Mon</i><i>Tue</i><i>Wed</i><i>Thu</i><i>Fri</i><i>Sat</i><i>Sun</i>'+cells+'</div></div>'
+        +(a.slots?'<h3>Session</h3><div class="mhopts">'+a.slots.map((s,i)=>'<button type="button" data-slot="'+i+'" class="'+(i===st.slot?"on":"")+'">'+esc(s)+'</button>').join("")+'</div>':'')
+        +'<h3>'+(a.slots?"Package":"Session and price")+'</h3><div class="mhlist">'+a.tickets.map((x,i)=>'<button type="button" class="mhrow'+(i===st.ticket?" on":"")+'" data-ticket="'+i+'"><span><b>'+esc(i===st.ticket&&evName()?evName():x.n)+'</b>'+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</span><em>'+(x.was?'<s>'+money(x.was)+'</s> ':'')+money(x.p)+(x.team?'<small>a team</small>':'')+'</em></button>').join("")+'</div>'
+        +'<h3>'+(t.team?"Teams":"Players")+'</h3><div class="mhqty"><button type="button" data-n="-1" aria-label="Fewer">&minus;</button><b>'+st.n+'</b><button type="button" data-n="1" aria-label="More">+</button><span>'+(t.team?"Up to 8 on a roster":a.min?"Minimum "+a.min+" players":a.privateAt&&st.n>=a.privateAt?"A private game: "+a.privateAt+" players or more":a.privateAt?a.privateAt+" or more players get a private game":"")+'</span></div>'
+        +(a.includes?'<p class="mhnote"><b>Included:</b> '+esc(a.includes)+'.</p>':'')+(a.arrive?'<p class="mhnote">'+esc(a.arrive)+'.</p>':'');}
+    if(k==="extras")body.innerHTML='<h3>Add to it</h3><p class="mhnote">Optional, and added to the same booking.</p><div class="mhlist">'+st.act.extras.map((x,i)=>'<div class="mhrow static"><span><b>'+esc(x.n)+'</b>'+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</span><em>'+(x.was?'<s>'+money(x.was)+'</s> ':'')+money(x.p)+'</em><div class="mhqty sm"><button type="button" data-x="'+i+'" data-d="-1" aria-label="Fewer '+esc(x.n)+'">&minus;</button><b>'+(st.x[i]||0)+'</b><button type="button" data-x="'+i+'" data-d="1" aria-label="More '+esc(x.n)+'">+</button></div></div>').join("")+'</div>';
+    if(k==="details")body.innerHTML='<h3>Who is booking?</h3><label class="mhfield"><span>Name</span><input id="mhName" autocomplete="name" value="'+esc(st.who.name)+'"></label><label class="mhfield"><span>Email</span><input id="mhEmail" type="email" autocomplete="email" inputmode="email" value="'+esc(st.who.email)+'"></label><label class="mhfield"><span>Mobile</span><input id="mhPhone" type="tel" autocomplete="tel" inputmode="tel" value="'+esc(st.who.phone)+'"></label>'
+      +'<h3>Players and the disclaimer</h3><p class="mhnote">Each player gets a link to add their own name and sign the disclaimer before the day. One booking, one link to share.</p><label class="mhtick"><input type="checkbox" id="mhOk"'+(st.who.ok?" checked":"")+'><span>I have read the disclaimer and will share the link with every player.</span></label>';
+    if(k==="pay"){const a=st.act,t=ticket();
+      body.innerHTML='<h3>Check and pay</h3><div class="mhbill"><div><span>'+esc(a.name)+'</span><b>'+dLong(dOf(st.day))+'</b></div>'+(st.slot!=null?'<div><span>Session</span><b>'+esc(a.slots[st.slot])+'</b></div>':'')
+        +'<div><span>'+st.n+' × '+esc(tName())+'</span><b>'+money(Math.round(t.p*st.n*100)/100)+'</b></div>'+(a.extras||[]).map((x,i)=>st.x[i]?'<div><span>'+st.x[i]+' × '+esc(x.n)+'</span><b>'+money(Math.round(x.p*st.x[i]*100)/100)+'</b></div>':'').join("")
+        +'<div class="tot"><span>Total</span><b>'+money(total())+'</b></div></div><p class="mhnote">No booking fee. This is a prototype: no card is taken and nothing is charged.</p>';}
+    if(k==="done")body.innerHTML='<div class="mhdone"><p class="mhlabel">Booked</p><h3>'+esc(st.ref)+'</h3><p>'+esc(st.act.name)+', '+dLong(dOf(st.day))+'. '+st.n+' × '+esc(tName())+'.</p><canvas id="mhQr" width="33" height="33" aria-label="Entry pass"></canvas><p class="mhnote">This pass is scanned at the gate. The booking is in the console now.</p></div>';
+    const sum=$("#mhSum");
+    sum.innerHTML=st.act&&k!=="activity"&&k!=="done"?'<span>'+(st.day?dShort(dOf(st.day)):"No day yet")+' · '+st.n+' × '+esc(tName())+'</span><b>'+money(total())+'</b>':'';
+    const next=$("#mhNext"), back=$("#mhBack");
+    back.hidden=st.done||st.step===0;
+    next.textContent=k==="done"?"Close":k==="pay"?"Pay "+money(total()):"Continue";
+    next.hidden=k==="activity";next.disabled=(k==="day"&&!st.day)||(k==="details"&&!valid());
+    if(k==="done"&&typeof drawQR==="function")try{drawQR("#mhQr",st.ref);}catch(e){}
+  }
+  const valid=()=>st.who.name.trim().length>1&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.who.email.trim())&&st.who.ok;
+  body.addEventListener("input",e=>{const t=e.target;if(t.id==="mhName")st.who.name=t.value;if(t.id==="mhEmail")st.who.email=t.value;if(t.id==="mhPhone")st.who.phone=t.value;if(t.id==="mhOk")st.who.ok=t.checked;$("#mhNext").disabled=!valid();});
+  body.addEventListener("change",e=>{if(e.target.id==="mhOk"){st.who.ok=e.target.checked;$("#mhNext").disabled=!valid();}});
+  body.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
+    if(d.pick){setAct(byKey[d.pick],null,st.iso);st.step=1;draw();body.scrollTop=0;return;}
+    if("change" in d){st.picked=true;st.step=0;draw();return;}
+    if(d.day){st.day=d.day;const dd=(st.act.dates||[]).find(x=>x.iso===d.day);if(dd&&dd.t!=null){st.ticket=dd.t;st.n=ticket().team?1:Math.max(st.act.min||1,st.n);}st.month=new Date(dOf(d.day).getFullYear(),dOf(d.day).getMonth(),1);draw();return;}
+    if(d.month){const m=new Date(st.month.getFullYear(),st.month.getMonth()+(+d.month),1);if(m>=new Date(TODAY.getFullYear(),TODAY.getMonth(),1))st.month=m;draw();return;}
+    if(d.slot){st.slot=+d.slot;draw();return;}
+    if(d.ticket){const was=ticket().team;st.ticket=+d.ticket;if(ticket().team)st.n=1;else if(was)st.n=Math.max(st.act.min||1,1);draw();return;}
+    if(d.n){const min=ticket().team?1:(st.act.min||1);st.n=Math.max(min,Math.min(ticket().team?6:80,st.n+(+d.n)));draw();return;}
+    if(d.x){const i=+d.x;st.x[i]=Math.max(0,Math.min(80,(st.x[i]||0)+(+d.d)));draw();return;}
+  });
+  $("#mhNext").addEventListener("click",()=>{const k=stepKey();
+    if(k==="done"){shut();return;}
+    if(k==="pay"){st.ref=(CONFIG.ref||"BK")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();st.done=true;
+      if(typeof storeAdd==="function")try{const t=ticket(),d=dOf(st.day);storeAdd("bookings",{ref:st.ref,iso:st.day,when:fmtLong(d),what:st.n+" × "+st.act.name+", "+tName(),sess:st.slot!=null?st.act.slots[st.slot]:t.n,players:t.team?st.n*t.team:st.n,walkon:0,hire:t.team?st.n*t.team:st.n,paid:total(),at:new Date().toISOString(),name:st.who.name||"Demo booking"});}catch(e){}
+      draw();body.scrollTop=0;return;}
+    st.step=Math.min(steps().length-1,st.step+1);draw();body.scrollTop=0;body.focus();});
+  $("#mhBack").addEventListener("click",()=>{st.step=Math.max(0,st.step-1);draw();body.scrollTop=0;});
+  $("#mhClose").addEventListener("click",()=>shut());
+  scrim.addEventListener("click",()=>shut());
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)shut();});
+  addEventListener("popstate",()=>{if(!sheet.hidden)shut(true);});
+
+  /* every way to Book opens the sheet over the page the visitor is on; the engine's own stand-in form is never shown */
+  let pending=null;
+  const go0=go;
+  go=function(name){if(name==="book"){const o=pending||{};pending=null;open(o);return;}return go0.apply(this,arguments);};
+  document.addEventListener("click",e=>{
+    const m=e.target.closest("[data-mh-book]");if(m){e.preventDefault();e.stopPropagation();pending={act:m.dataset.mhBook,ticket:m.dataset.mhTicket!=null?+m.dataset.mhTicket:null};go("book");return;}
+    const a=e.target.closest("[data-mh-act]");if(a){e.preventDefault();showAct("act-"+a.dataset.mhAct);return;}
+    const g=e.target.closest("[data-mh-grp]");if(g){const el=document.getElementById("grp-"+g.dataset.mhGrp);if(el)el.scrollIntoView({block:"start",behavior:reduce?"auto":"smooth"});return;}
+    const b=e.target.closest("[data-book],[data-go='book']");if(b){const holder=b.closest("[data-iso]"),row=b.dataset.book!=null&&typeof DATES!=="undefined"?DATES[+b.dataset.book]:null,iso=b.dataset.iso||(holder&&holder.dataset.iso)||(row&&row.dt?isoOfD(row.dt):null);
+      if(iso){const hit=ACTS.find(x=>!x.enquire&&(x.dates||[]).some(d=>d.iso===iso));pending=hit?{act:hit.key,iso:iso}:{iso:iso};}}
+  },true);
+  /* a link that asks for the booking screen (?screen=book) lands on the page with the sheet open */
+  const wants=/[?&]screen=book(&|$)/.test(location.search), unbook=()=>{if(document.body.dataset.screen==="book")go0("home");};
+  if(wants||document.body.dataset.screen==="book"){unbook();open({});}
+  addEventListener("load",()=>{const was=document.body.dataset.screen==="book";unbook();if(was&&sheet.hidden)open({});});
+})();
+/* @@MH-JS-END */
 
 })();
 </script>

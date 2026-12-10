@@ -4492,7 +4492,7 @@ function shell(inst){
   /* which build is this? The version alone cannot answer it: 0.10.2 looked identical before and after three
      config changes in one day. The stamp is written by the builder; it is wrapped so a hash can normalise it out. */
   const P=inst.opts.account;
-  rail+=P?'<div class="aoc-railfoot">AOC by ThinkWork</div>':'<div class="aoc-railfoot">AOC '+VERSION+'<br><span class="aoc-build" data-build="10 Dec 2026 17:57">built 10 Dec 2026 17:57 UK</span><br>by ThinkWork</div>';
+  rail+=P?'<div class="aoc-railfoot">AOC by ThinkWork</div>':'<div class="aoc-railfoot">AOC '+VERSION+'<br><span class="aoc-build" data-build="10 Dec 2026 18:20">built 10 Dec 2026 18:20 UK</span><br>by ThinkWork</div>';
   const roles=Object.keys(ROLES).map(k=>'<button data-aoc-role="'+k+'" aria-pressed="'+(k===inst.role)+'">'+ROLES[k].label+'</button>').join("");
   /* the console as a product (opts.account, from the booking server): who is signed in, the next day, the brand
      switcher where a tenant has more than one brand, the brand's own site, and an account menu with the dark-mode
@@ -10798,7 +10798,7 @@ function mount(el,opts){
   /* the feed names sample players: the list wraps, so a site with a short sample roster (or none) never runs off the end */
   const who=i=>{const p=nth(players,i);return p?p.name:(nth(d.roster.names,i)||"A player");};
   if(d.kind==="arena"){const G=m.groups;[["21:14","Deposit paid: "+(G[0]?G[0].organiser:who(7))+", "+(G[0]?G[0].n+" for "+G[0].session.label:"")],["20:52","Quote sent: "+(G[2]?G[2].organiser+", "+G[2].n+" × "+gbp(G[2].session.price):"")],["19:40","Day sheet printed for "+fmtDM(m.day)],["18:31","Disclaimers signed: "+(G[1]?G[1].organiser+"'s group, "+G[1].signed+" of "+G[1].n:"")],["17:05","New enquiry from the site: "+(G[3]?G[3].organiser+", "+G[3].occasion:"")],["16:12","Walk-on booked: "+who(22)+", "+fmtDM(m.next.dt)]].forEach(f=>m.feed.push({t:f[0],msg:f[1]}));}
-  else [["21:14","Booked: "+who(7)+", 2 "+d.labels.walkon.toLowerCase()+", "+fmtDM(m.next.dt)],["20:52","Pre-order: "+who(12)+", "+(d.preorders[0]?d.preorders[0].label.toLowerCase():"lunch")],["19:40","Day sheet printed for "+day],["18:31","Disclaimer signed: "+who(3)],(d.membership&&d.membership.hidden?["17:05","Disclaimer signed: "+who(15)]:["17:05","Joined as a member at the checkout: "+who(15)]),["16:12","Booked: "+who(22)+", 1 "+d.labels.hire.toLowerCase()+", "+fmtDM(m.next.dt)]].forEach(f=>m.feed.push({t:f[0],msg:f[1]}));
+  else [["21:14","Booked: "+who(7)+", 2 "+d.labels.walkon.toLowerCase()+", "+fmtDM(m.next.dt)],["20:52","Pre-order: "+who(12)+", "+(d.preorders[0]?d.preorders[0].label.toLowerCase():"lunch")],["19:40","Day sheet printed for "+day],["18:31","Disclaimer signed: "+who(3)],(d.membership&&d.membership.hidden?["17:05","New party enquiry from the site"]:["17:05","Joined as a member at the checkout: "+who(15)]),["16:12","Booked: "+who(22)+", 1 "+d.labels.hire.toLowerCase()+", "+fmtDM(m.next.dt)]].forEach(f=>m.feed.push({t:f[0],msg:f[1]}));
   if(d.kind==="organiser"&&m.op){const o=m.op,P=o.players,nm=i=>(P.length?P[i%P.length].name:who(i));
     m.feed=[["21:14","Deposit paid: "+nm(0)+", "+o.factions[0].name],["20:52","Ticket paid in full: "+nm(3)],["19:40","Kit list confirmed: "+nm(5)],["18:31",o.name+": "+o.sold+(o.threshold?" of "+o.threshold.need:"")+" booked"],["17:05","Enquiry from the site: "+nm(7)],["16:12","Faction chat opened: "+o.factions[o.factions.length-1].name]].map(([t,msg])=>({t,msg}));}
   if(Array.isArray(d.feed))m.feed=d.feed.map(([t,msg])=>({t,msg}));

@@ -2141,7 +2141,7 @@ html.mhlock{overflow:hidden}
         </div>
         <div class="stick">
           
-          <p class="note"><b>Why</b><span>Read from your Google Business Profile on 10 Dec 2026 20:32. The number is real; your site does not currently show it anywhere.</span></p>
+          <p class="note"><b>Why</b><span>Read from your Google Business Profile on 10 Dec 2026 20:41. The number is real; your site does not currently show it anywhere.</span></p>
         </div>
       </div>
     </div>
@@ -2673,7 +2673,7 @@ html.mhlock{overflow:hidden}
     </div>
     <p style="margin-top:18px;font-family:var(--mono);font-size:13px"><a href="aoc/index.html" target="_blank" rel="noopener">Console: owners sign in</a></p>
     <div class="legal">
-      <span data-ph-kind="copy">Design proposal by ThinkWork for discussion with you at Mayhem Paintball. Prices, times, opening pattern, facilities, age rules, address, phone number and colours are your own, taken from mayhempaintball.co.uk on 10 Dec 2026 20:32. Everything flagged in the toolbar's placeholder mode is sample content awaiting your real figures. Not the live site. No live payments.</span>
+      <span data-ph-kind="copy">Design proposal by ThinkWork for discussion with you at Mayhem Paintball. Prices, times, opening pattern, facilities, age rules, address, phone number and colours are your own, taken from mayhempaintball.co.uk on 10 Dec 2026 20:41. Everything flagged in the toolbar's placeholder mode is sample content awaiting your real figures. Not the live site. No live payments.</span>
       <span class="mono">thinkwork.info</span>
     </div>
   </div>
@@ -2714,8 +2714,9 @@ const CONFIG = {"slug":"mayhem-paintball","layout":"mayhem-paintball","business"
    change a price in the console and the site shows it. It is this browser only: no server, no card, nothing leaves the
    machine, and Clear demo data puts it back to the published content. The go-live version swaps this one object for
    the real database and Stripe; nothing else changes. Reads CONFIG.slug. */
-/* the sites on the real system that are known by their folder (see the go-live swap below) */
-const STORE_SITES={"predator-combat":"https://aoc.peerlab.ai"};
+/* the sites on the real system that are known by their folder (see the go-live swap below). Empty: a site on the real
+   system says so in its own config (mode "live", platform.api), so no business is named in every page that ships. */
+const STORE_SITES={};
 /* The key is the site's own name. A live page, and any page of a site on the real system, says it itself
    (CONFIG.slug): its address can end in a world's path (/adventure) or in anything else, and it is still the same
    site. A page that took the last part of such an address for its key found no server, no prices and no events, and

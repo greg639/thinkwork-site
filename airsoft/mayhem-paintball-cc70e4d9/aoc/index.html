@@ -587,7 +587,7 @@ body.ph-on .aoc .aoc-screen[data-ph],.aoc[data-ph-on] .aoc-screen[data-ph]{outli
 }
 
 /* ---------- the polish pass (booking-platform CONTRACT.md milestone 18m, 6 Nov): hit areas, type, the footer ----------
-   The Predator Combat session measured the console at 390: a 20px checkbox on every screen, 13px ones on calendar and
+   A live site's session measured the console at 390: a 20px checkbox on every screen, 13px ones on calendar and
    groups, a 114x16 link, 11px text in the footer. 24px is the floor for anything a thumb presses standing up. */
 .aoc input[type=checkbox],.aoc input[type=radio]{width:24px;height:24px;min-width:24px;min-height:24px;accent-color:var(--aoc-brand);margin:0;flex:none}
 .aoc label.aoc-check input{width:24px;height:24px}
@@ -620,7 +620,7 @@ body.ph-on .aoc .aoc-screen[data-ph],.aoc[data-ph-on] .aoc-screen[data-ph]{outli
 /* a pressed pill reads at 4.5:1 in either theme (console-17b), and is 44px tall on a phone (the thumb's floor) */
 .aoc .aoc-days .aoc-pill.on{background:var(--aoc-text);border-color:var(--aoc-text);color:var(--aoc-bg)}
 @media (max-width:640px){.aoc .aoc-days .aoc-pill{min-height:44px;min-width:44px}}
-/* ---------- the browser's own controls, dressed (booking-platform 18m; the Predator Combat session's walk, fault 1):
+/* ---------- the browser's own controls, dressed (booking-platform 18m; a live site's walk, fault 1):
    a select, a date field, a file picker, a checkbox and a radio look like the console, not like the browser ---------- */
 .aoc select.aoc-f{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 10px center;background-size:16px 16px}
 .aoc select.aoc-f:focus{outline:2px solid var(--aoc-brand);outline-offset:1px}
@@ -949,7 +949,7 @@ body.ph-on .aoc .aoc-screen[data-ph],.aoc[data-ph-on] .aoc-screen[data-ph]{outli
   .aoc .aoc-bbox [data-aoc-act="takeDue"],.aoc .aoc-bbox [data-aoc-act="ordCollected"],.aoc .aoc-bbox [data-aoc-act="ordBagged"]{min-width:0}.aoc .aoc-bbox .aoc-dsel select{width:100%}
   .aoc .aoc-dcta,.aoc .aoc-dbtn.sm{height:44px}
 }
-/* the day on a phone (the Predator Combat session's notes): the first screenful is the day, the search, the chips, the people */
+/* the day on a phone (a live site's notes): the first screenful is the day, the search, the chips, the people */
 .aoc .aoc-daymore{display:contents}
 .aoc .aoc-daymore-btn{display:none}
 .aoc .aoc-daymore-menu{display:contents}
@@ -1186,7 +1186,7 @@ body.ph-on .aoc .aoc-screen[data-ph],.aoc[data-ph-on] .aoc-screen[data-ph]{outli
   .aoc.aoc-live .aoc-calhead .aoc-dbtn,.aoc.aoc-live .aoc-calhead .aoc-dayarrow,.aoc.aoc-live .aoc-calhead .aoc-chipbtn{height:44px}.aoc.aoc-live .aoc-calhead .aoc-dayarrow{width:44px}
   .aoc.aoc-live .aoc-cal-total{flex:1 1 100%}
 }
-/* the calendar after the Predator Combat session's pass (6 Nov): a day with nobody on it stays calm; a name link is a 24px target */
+/* the calendar after a live site's pass (6 Nov): a day with nobody on it stays calm; a name link is a 24px target */
 .aoc.aoc-live .aoc-home-w.zero{font-weight:500;color:#6B6C70}
 .aoc.aoc-live .aoc-home-w.zero b{font-weight:500}
 /* the collapsed rail (Greg, 6 Nov: "the three lines at the top... bits overlapping"): no text chips, the active mark a bar at the edge clear of the glyph, every row a 44px centred target, the label as the tooltip */
@@ -3584,7 +3584,7 @@ function eventFormBody(inst,EG,WL){const d=inst.data;return '<div class="aoc-bd"
    Reception and Calendar, the bookings list on Bookings: this screen has one job. The prototype keeps the
    Events-and-prices screen below as its walkthrough. */
 /* ---------- Events, on the live console (booking-platform CONTRACT.md milestone 18n; the Sessions boards with the
-   Predator Combat session's placement notes, 6 Nov). The list is calm: name, its date or next date, the price, a pill
+   a live site's placement notes, 6 Nov). The list is calm: name, its date or next date, the price, a pill
    (On sale / Off / Over), a chevron; finished events under a quiet divider. An event opens in the pane: the name as
    the headline; WHEN (date, gates, starts, ends, Repeats as one sentence that opens its rows), SELLING (price, the
    rental price only where it applies, places, smallest booking, three switches), WHAT IT IS (the words, the poster),
@@ -4492,7 +4492,7 @@ function shell(inst){
   /* which build is this? The version alone cannot answer it: 0.10.2 looked identical before and after three
      config changes in one day. The stamp is written by the builder; it is wrapped so a hash can normalise it out. */
   const P=inst.opts.account;
-  rail+=P?'<div class="aoc-railfoot">AOC by ThinkWork</div>':'<div class="aoc-railfoot">AOC '+VERSION+'<br><span class="aoc-build" data-build="10 Dec 2026 20:32">built 10 Dec 2026 20:32 UK</span><br>by ThinkWork</div>';
+  rail+=P?'<div class="aoc-railfoot">AOC by ThinkWork</div>':'<div class="aoc-railfoot">AOC '+VERSION+'<br><span class="aoc-build" data-build="10 Dec 2026 20:41">built 10 Dec 2026 20:41 UK</span><br>by ThinkWork</div>';
   const roles=Object.keys(ROLES).map(k=>'<button data-aoc-role="'+k+'" aria-pressed="'+(k===inst.role)+'">'+ROLES[k].label+'</button>').join("");
   /* the console as a product (opts.account, from the booking server): who is signed in, the next day, the brand
      switcher where a tenant has more than one brand, the brand's own site, and an account menu with the dark-mode

@@ -2330,7 +2330,7 @@ body[data-screen="prop"] #app>.tagband,body[data-screen="prop"] #app>footer{disp
         </div>
         <div class="stick">
           
-          <p class="note"><b>Why</b><span>Read from your Google Business Profile on 11 Dec 2026 17:51. The number is real; your site does not currently show it anywhere.</span></p>
+          <p class="note"><b>Why</b><span>Read from your Google Business Profile on 11 Dec 2026 18:02. The number is real; your site does not currently show it anywhere.</span></p>
         </div>
       </div>
     </div>
@@ -2881,7 +2881,7 @@ body[data-screen="prop"] #app>.tagband,body[data-screen="prop"] #app>footer{disp
     </div>
     <p style="margin-top:18px;font-family:var(--mono);font-size:13px"><a href="https://aoc.peerlab.ai/ops/mayhem-paintball" target="_blank" rel="noopener">Console: owners sign in</a></p>
     <div class="legal">
-      <span data-ph-kind="copy">Design proposal by Ampd for discussion with you at Mayhem Paintball. Prices, times, opening pattern, facilities, age rules, address, phone number and colours are your own, taken from mayhempaintball.co.uk on 11 Dec 2026 17:51. Everything flagged in the toolbar's placeholder mode is sample content awaiting your real figures. Not the live site. No live payments.</span>
+      <span data-ph-kind="copy">Design proposal by Ampd for discussion with you at Mayhem Paintball. Prices, times, opening pattern, facilities, age rules, address, phone number and colours are your own, taken from mayhempaintball.co.uk on 11 Dec 2026 18:02. Everything flagged in the toolbar's placeholder mode is sample content awaiting your real figures. Not the live site. No live payments.</span>
       <span class="mono">thinkwork.info</span>
     </div>
   </div>
@@ -3105,6 +3105,12 @@ function storeApplyPrices(){if(typeof CONFIG==="undefined"||!CONFIG.fares)return
   if(typeof P["walkon-day"]==="number"){set("walkon","full",P["walkon-day"]);set("walkon","half",P["walkon-day"]);}
   if(typeof P["rental-day"]==="number")set("hire","full",P["rental-day"]);
   if(typeof P["rental-half"]==="number")set("hire","half",P["rental-half"]);
+  /* a site whose tickets carry the owner's own names has its services keyed by those names on the platform: the config's
+     label for the ticket (content.labels.walkon, content.labels.hire) in lower case with a hyphen for anything else, then
+     -day or -half. Read the same way, so a price changed in the console reaches the fare board whatever the tickets are called */
+  const LB=(CONFIG.content&&CONFIG.content.labels)||{},keyOf=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  [["walkon",keyOf(LB.walkon)],["hire",keyOf(LB.hire)]].forEach(([g,k])=>{if(!k)return;
+    if(typeof P[k+"-day"]==="number")set(g,"full",P[k+"-day"]);if(typeof P[k+"-half"]==="number")set(g,"half",P[k+"-half"]);});
   /* the evening tiers, where the site prices an evening (booking-platform CONTRACT.md §3e, 25 Oct): a console change
      reaches the fare board's evening row as it does the day's */
   if(typeof P["evening"]==="number")set("walkon","evening",P["evening"]);

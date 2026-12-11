@@ -2330,7 +2330,7 @@ body[data-screen="prop"] #app>.tagband,body[data-screen="prop"] #app>footer{disp
         </div>
         <div class="stick">
           
-          <p class="note"><b>Why</b><span>Read from your Google Business Profile on 11 Dec 2026 18:02. The number is real; your site does not currently show it anywhere.</span></p>
+          <p class="note"><b>Why</b><span>Read from your Google Business Profile on 11 Dec 2026 18:16. The number is real; your site does not currently show it anywhere.</span></p>
         </div>
       </div>
     </div>
@@ -2881,7 +2881,7 @@ body[data-screen="prop"] #app>.tagband,body[data-screen="prop"] #app>footer{disp
     </div>
     <p style="margin-top:18px;font-family:var(--mono);font-size:13px"><a href="https://aoc.peerlab.ai/ops/mayhem-paintball" target="_blank" rel="noopener">Console: owners sign in</a></p>
     <div class="legal">
-      <span data-ph-kind="copy">Design proposal by Ampd for discussion with you at Mayhem Paintball. Prices, times, opening pattern, facilities, age rules, address, phone number and colours are your own, taken from mayhempaintball.co.uk on 11 Dec 2026 18:02. Everything flagged in the toolbar's placeholder mode is sample content awaiting your real figures. Not the live site. No live payments.</span>
+      <span data-ph-kind="copy">Design proposal by Ampd for discussion with you at Mayhem Paintball. Prices, times, opening pattern, facilities, age rules, address, phone number and colours are your own, taken from mayhempaintball.co.uk on 11 Dec 2026 18:16. Everything flagged in the toolbar's placeholder mode is sample content awaiting your real figures. Not the live site. No live payments.</span>
       <span class="mono">thinkwork.info</span>
     </div>
   </div>
@@ -5674,6 +5674,9 @@ CONFIG.events.forEach(e=>{
       if(!sold.length)continue;
       const t=o.ticket!=null?a.tickets[o.ticket]:null, hit=t&&sold.find(q=>Math.abs(q.price-t.p)<0.005);
       const link=Object.assign(hit?{offering:hit.offering}:{activity:a.key},more);if(o.iso&&onSale(w,o.iso,false))link.date=o.iso;
+      /* the platform's sheet takes a group's size only with a day: a group opens on the first day that sells it, and Back changes the day */
+      else if(o.n>1){const sells=x=>(x.minParty||1)<=o.n&&optsOf(x).some(q=>hit?q.offering===hit.offering:q.activity===a.key),d=((PIC[w]||{}).days||[]).find(y=>!y.event&&(y.sessions||[]).some(sells));
+        if(d){link.date=d.iso;link.session=d.sessions.find(sells).key;}}
       return {world:w,link};}
     return null;}
   function platOpen(r){const H=document.documentElement,was=H.dataset.world;H.dataset.world=r.world;

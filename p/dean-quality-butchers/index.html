@@ -852,7 +852,7 @@ body.tw-device-mob #tw-app, body.tw-device-mob #tw-backend{background:#e8e6de; m
     <div class="tw-tiers" role="radiogroup" aria-label="Plan">
       <label class="tw-tier tw-pick">
         <input type="radio" name="tw-plan" value="starter" checked
-          data-tw-name="Starter" data-tw-monthly="£35" data-tw-monthly-n="35" data-tw-key="starter" data-tw-fee-note="+ 2% of payments we take for you">
+          data-tw-name="Starter" data-tw-monthly="£35" data-tw-monthly-n="35" data-tw-key="starter" data-tw-fee-note="+ 2% of payments we take for you" data-tw-pay="https://buy.stripe.com/4gM28kcY84dy0U38TH7AI17">
         <span class="tw-tier-name">Starter</span>
         <span class="tw-price"><b>£35</b><span>a month</span></span>
         <span class="tw-fee-note">+ 2% of payments we take for you</span>
@@ -861,7 +861,7 @@ body.tw-device-mob #tw-app, body.tw-device-mob #tw-backend{background:#e8e6de; m
       </label>
       <label class="tw-tier">
         <input type="radio" name="tw-plan" value="growth"
-          data-tw-name="Growth" data-tw-monthly="£99" data-tw-monthly-n="99" data-tw-key="growth">
+          data-tw-name="Growth" data-tw-monthly="£99" data-tw-monthly-n="99" data-tw-key="growth" data-tw-pay="https://buy.stripe.com/7sY00ce2ceSc7irfi57AI1b">
         <span class="tw-tier-name">Growth</span>
         <span class="tw-price"><b>£99</b><span>a month</span></span>
         <span class="tw-replaces">Instead of + Calendly / Eventbrite / membership tools</span>
@@ -869,7 +869,7 @@ body.tw-device-mob #tw-app, body.tw-device-mob #tw-backend{background:#e8e6de; m
       </label>
       <label class="tw-tier">
         <input type="radio" name="tw-plan" value="premium"
-          data-tw-name="Premium" data-tw-monthly="£199" data-tw-monthly-n="199" data-tw-key="premium">
+          data-tw-name="Premium" data-tw-monthly="£199" data-tw-monthly-n="199" data-tw-key="premium" data-tw-pay="https://buy.stripe.com/dRm8wI7DO5hCbyH9XL7AI1f">
         <span class="tw-tier-name">Premium</span>
         <span class="tw-price"><b>£199</b><span>a month</span></span>
         <span class="tw-replaces">Instead of + a full AI layer + bespoke software</span>
@@ -879,19 +879,19 @@ body.tw-device-mob #tw-app, body.tw-device-mob #tw-backend{background:#e8e6de; m
     
     <h2>Add to any plan</h2>
     <div class="tw-adds">
-      <label class="tw-add tw-add-info">
-        
+      <label class="tw-add">
+        <input type="checkbox" data-tw-addon="advisory" data-tw-monthly-n="150">
         <span class="tw-add-name">No-BS Advisory</span>
         <span class="tw-add-price"><b>£150</b><span>a month</span></span>
         <span class="tw-add-text">One hour a month with Greg, one to one: what to put on the site, which offers to run, what to try next and what to drop. Straight advice, not a report.</span>
-        <span class="tw-add-fine">Add it to any plan, whenever you like.</span>
+        <span class="tw-add-fine">Add it to any plan. Starts when you book your first session, so nothing extra to pay today.</span>
       </label>
-      <label class="tw-add tw-add-info">
-        
+      <label class="tw-add">
+        <input type="checkbox" data-tw-addon="assessment" data-tw-once-n="495">
         <span class="tw-add-name">AI and Automation Assessment</span>
         <span class="tw-add-price"><b>£495</b><span>one off</span></span>
         <span class="tw-add-text">We look at how the business actually runs and tell you where AI and simple software of your own would save time or money, what each would cost to build, and in what order they pay back. You get it written down, with a walk-through call.</span>
-        <span class="tw-add-fine">A one-off fee. You decide afterwards what, if anything, to build.</span>
+        <span class="tw-add-fine">Paid with your build fee. A one-off fee. You decide afterwards what, if anything, to build.</span>
       </label>
       <div class="tw-add tw-add-info tw-add-next">
         <span class="tw-add-name">Build and maintain your own systems</span>
@@ -900,6 +900,13 @@ body.tw-device-mob #tw-app, body.tw-device-mob #tw-backend{background:#e8e6de; m
         <span class="tw-add-fine">Quoted from the assessment, agreed in writing before any work starts.</span>
       </div></div>
     
+    <div class="tw-buy">
+      <p class="tw-buy-sum" id="twBuySum" aria-live="polite">Starter plan: £650 to build and launch today, then £35 a month from the day your site goes live, + 2% of payments we take for you.</p>
+      <button type="button" class="tw-cta" id="twPay" data-tw-fee="£650" data-tw-fee-n="650"
+        data-tw-links="{&quot;starter&quot;:&quot;https://buy.stripe.com/4gM28kcY84dy0U38TH7AI17&quot;,&quot;starter+advisory&quot;:&quot;https://buy.stripe.com/eVq00c4rCdO88mvd9X7AI18&quot;,&quot;starter+assessment&quot;:&quot;https://buy.stripe.com/dRm7sEbU46lG5aj8TH7AI19&quot;,&quot;starter+advisory+assessment&quot;:&quot;https://buy.stripe.com/3cI8wIaQ039udGP2vj7AI1a&quot;,&quot;growth&quot;:&quot;https://buy.stripe.com/7sY00ce2ceSc7irfi57AI1b&quot;,&quot;growth+advisory&quot;:&quot;https://buy.stripe.com/00wbIUf6gdO80U34Dr7AI1c&quot;,&quot;growth+assessment&quot;:&quot;https://buy.stripe.com/7sY8wIcY8bG05aj6Lz7AI1d&quot;,&quot;growth+advisory+assessment&quot;:&quot;https://buy.stripe.com/7sY28k1fqdO8byHc5T7AI1e&quot;,&quot;premium&quot;:&quot;https://buy.stripe.com/dRm8wI7DO5hCbyH9XL7AI1f&quot;,&quot;premium+advisory&quot;:&quot;https://buy.stripe.com/aFa5kw7DO9xS5aj1rf7AI1g&quot;,&quot;premium+assessment&quot;:&quot;https://buy.stripe.com/3cI14gcY8cK41Y7c5T7AI1h&quot;,&quot;premium+advisory+assessment&quot;:&quot;https://buy.stripe.com/14AbIUcY87pKdGPgm97AI1i&quot;}" data-tw-both="1">Pay the £650 build fee</button>
+      <p class="tw-buy-next"><b>Then book your 30-minute build kick-off with Greg.</b> The booking page opens as soon as the payment goes through. Already paid? <button type="button" class="tw-linkish" data-tw-go="https://www.peerlab.ai/book?kind=kickoff&amp;src=build-dean-quality-butchers">Book your kick-off</button>.</p>
+      <p class="tw-note">Card payment is taken securely by Stripe. Today you pay the build fee only.</p>
+    </div>
     <p class="tw-talk">Rather talk it through first? <button type="button" class="tw-linkish tw-talk-go" data-tw-go="https://thinkwork.info/call/?src=letter-dean-quality-butchers">Book 30 minutes with Greg</button>, in person in Eastbourne or on a video call.</p>
 
     <h2>The terms, in plain words</h2>
@@ -911,7 +918,8 @@ body.tw-device-mob #tw-app, body.tw-device-mob #tw-backend{background:#e8e6de; m
 
     <h2>What happens next</h2>
     <ol class="tw-next">
-      <li>You tell us what is wrong in the demo: the prices, the hours, the photos, the words.</li>
+      <li>You choose a plan and pay the build fee.</li>
+      <li>You book a 30-minute build kick-off with Greg, where you tell us what is wrong in the demo: the prices, the hours, the photos, the words.</li>
       <li>We correct it and put your real details in, and you look again.</li>
       <li>It goes live on your own domain, your monthly plan starts, and you own it.</li>
     </ol>

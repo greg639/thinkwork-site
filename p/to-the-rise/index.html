@@ -265,6 +265,30 @@ body.tw-device-mob #tw-app, body.tw-device-mob #tw-backend{background:#e8e6de; m
 }
 @media (prefers-reduced-motion:reduce){#tw-bar *{transition:none!important}}
 
+.tw-offer .tw-earns{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px}
+.tw-offer .tw-earn{background:#fff; border:1px solid #ded9c9; border-radius:8px; padding:16px 18px; display:flex; flex-direction:column}
+#tw-proposal .tw-earn h3{font-size:17px; margin:0 0 6px; line-height:1.25}
+#tw-proposal .tw-earn p{font-size:14.5px; color:#3d3a30; margin:0 0 8px}
+#tw-proposal .tw-earn .tw-sum{font-size:13px; color:#6b6658; margin-top:auto}
+#tw-proposal .tw-earn .tw-val{font-size:22px; font-weight:750; color:#1b1a15; margin:0}
+#tw-proposal .tw-earn .tw-valtext{font-size:15px; font-weight:650; color:#1b1a15; margin:auto 0 0}
+#tw-proposal .tw-earn .tw-val span{font-size:13px; font-weight:500; color:#6b6658}
+.tw-offer .tw-tally{margin:12px 0 0; padding:14px 18px; background:#fff6d6; border-radius:8px}
+#tw-proposal .tw-tally p{margin:0 0 4px; font-size:16px}
+.tw-offer .tw-offerbox{display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:12px}
+.tw-offer .tw-plan,.tw-offer .tw-build{background:#fff; border:1px solid #ded9c9; border-radius:8px; padding:18px 20px}
+.tw-offer .tw-build{border:2px solid #16150f}
+#tw-proposal .tw-plan-name{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#6b6658; margin:0 0 4px}
+#tw-proposal .tw-plan-price{font-size:30px; font-weight:750; margin:0 0 10px; line-height:1.1}
+#tw-proposal .tw-plan-price span{font-size:15px; font-weight:500; color:#4a4639}
+#tw-proposal .tw-plan-price s{font-size:20px; font-weight:500; color:#8b8576; margin-left:6px}
+#tw-proposal .tw-deal{display:inline-block; background:#f2b705; color:#16150f; font-weight:700; font-size:13.5px; padding:4px 10px; border-radius:4px; margin:0 0 10px}
+#tw-proposal .tw-plan ul{margin:0; padding-left:20px}
+#tw-proposal .tw-plan li{font-size:14.5px; margin-bottom:5px}
+.tw-offer .tw-claim{margin:16px 0 18px}
+#tw-proposal .tw-claim p{margin:8px 0 0; font-size:14.5px; color:#5c5749}
+#tw-proposal .tw-small{font-size:13.5px}
+@media(max-width:760px){.tw-offer .tw-offerbox{grid-template-columns:minmax(0,1fr)}}
 #tw-proposal{background:#f7f6f1; color:#1b1a15; padding:clamp(28px,5vw,64px) 0 80px;
   font:400 16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 #tw-proposal h1,#tw-proposal h2,#tw-proposal h3{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; font-weight:750; color:#1b1a15; text-transform:none}
@@ -487,19 +511,7 @@ body.tw-device-mob #tw-app, body.tw-device-mob #tw-backend{background:#e8e6de; m
       <h2 style="margin:12px 0 16px;max-width:15ch">A loaf a week, in your name.</h2>
       <p class="lede">For the regulars who come every week anyway: paid monthly, reserved every week, and you know how many to bake before the mixer starts.</p>
     </div>
-    <!--hs:proposed bread_club-->
-    <div class="tag">
-      <span class="hs-proposed-chip" data-hs-proposed="bread_club"><span class="hs-proposed-dot" aria-hidden="true"></span>Proposed feature - example bread club</span>
-      <div class="board-label">To The Rise &middot; bread club</div>
-      <div class="price">&pound;18<small> a month, example</small></div>
-      <div class="small">One loaf a week, collected on your day</div>
-      <ul>
-        <li>Reserved every week, no queue</li>
-        <li>Pause any week you are away</li>
-        <li>First refusal on the seasonal bakes</li>
-      </ul>
-    </div>
-    <!--hs:/proposed-->
+    
   </div>
 </section>
 
@@ -726,143 +738,43 @@ body.tw-device-mob #tw-app, body.tw-device-mob #tw-backend{background:#e8e6de; m
 
 </div>
 
-<section id="tw-proposal" aria-label="ThinkWork proposal">
+<section id="tw-proposal" class="tw-offer" aria-label="ThinkWork proposal">
   <div class="tw-prop-wrap">
     <p class="tw-eyebrow">ThinkWork proposal</p>
     <h1>To The Rise Bakery</h1>
-    <p class="tw-lede">Your Square shop already takes pickup orders for pastry boxes and focaccia. Your sourdough, the thing people come for, is not on it, and Christmas orders still mean coming into the shop. This is what we would build: a website that sells your loaves ahead by the day they are baked, takes Christmas pre-orders and payment online, and is written so Google and AI assistants answer correctly about you. On Starter the ordering is included: instead of a bigger monthly plan, we take 2% of the payments we process for you.
-      No obligation, and nothing here is a contract.</p>
+    <p class="tw-lede">People already queue for your sourdough. The website makes sure the ones who can&#39;t get there in time still buy it.</p>
 
-    <div class="tw-revpanel" data-tw-revpanel hidden>
-      <p><b>The demo has two views.</b> <i>Website only</i> is the site on its own: the Starter build. <i>With revenue features</i> adds the parts that Growth and Premium switch on, so you can see the website first and then what it could earn.</p>
-      <p class="tw-revbtns"><button type="button" class="tw-linkish dark" data-tw-rev="off" hidden>See the website only</button>
-        <button type="button" class="tw-linkish dark" data-tw-rev="on" hidden>See it with revenue features</button></p>
-    </div>
+    <h2>Where the extra money comes from</h2>
+    <div class="tw-earns"><div class="tw-earn"><h3>Loaves ordered and paid ahead</h3><p>Customers pick a bake day and pay the night before, so nobody arrives to find their loaf sold out.</p>
+      <p class="tw-sum">15 orders a week × £12, for 50 weeks</p>
+      <p class="tw-val">£9,000 <span>a year</span></p></div><div class="tw-earn"><h3>Christmas pre-orders online</h3><p>Orders that now need a trip to the shop come in paid, at any hour, and stop at your cut-off.</p>
+      <p class="tw-sum">40 orders × £25</p>
+      <p class="tw-val">£1,000 <span>a year</span></p></div><div class="tw-earn"><h3>Found and described correctly</h3><p>Your loaves, bake days and hours written so Google and ChatGPT answer properly, instead of saying &quot;ring them&quot;.</p>
+      
+      <p class="tw-valtext">How customers find the rest</p></div></div>
+    <div class="tw-tally"><p><b>£10,000 a year</b> through your website.
+      We count only a third of it as new money: <b>£3,300</b>.</p>
+      <p class="tw-note">Our assumptions, kept deliberately low. An illustration, not a forecast.</p></div>
 
-    <h2>What we would build, and what each part earns</h2>
-    <div class="tw-bands">
-      <div class="tw-band" data-tw-band="starter">
-        <header>
-          <h3>Starter <span>£35 a month</span></h3>
-          <p class="tw-band-title">Your website, with ordering built in</p>
-        </header>
-        
-        <ul class="tw-lines">
-          <li><b>The site you have just clicked through</b><span>Your loaves by bake day, your boxes at your prices, your hours, your story and your own photographs, on a page built for the phone people search on.</span></li>
-          <li><b>Order and pay ahead, collect at the counter</b><span>Customers pick a day, choose from that day&#39;s bake and pay by card. The money is in before the oven goes on, and nobody makes the trip to find their loaf sold out. Included on Starter for 2% of the payments we take for you.</span></li>
-          <li><b>Christmas pre-orders online</b><span>The orders you take across the counter today arrive with a name, a collection day and payment, and stop at the cut-off you set.</span></li>
-          <li><b>Your bake sheet</b><span>Tomorrow&#39;s orders added up loaf by loaf, a collection list to tick off at the counter, and what came in online this week.</span></li>
-          <li><b>Hosting, security and edits</b><span>Looked after for you, on your own domain.</span></li>
-          <li><b>AI discoverability</b><span>Built so Google and AI assistants such as ChatGPT can read who you are, what you offer and what it costs, and name you when somebody asks. Standard on every plan.</span></li>
-        </ul>
+    <h2>The offer</h2>
+    <div class="tw-offerbox">
+      <div class="tw-plan">
+        <p class="tw-plan-name">Starter</p>
+        <p class="tw-plan-price">£35 <span>a month + 2% of the payments we take for you</span></p>
+        <ul><li>Your new website, built for phones</li><li>Order and pay ahead, collect at the counter</li><li>Christmas pre-orders with your cut-off</li><li>Your bake sheet: what to bake, who is collecting</li><li>Hosting, security and edits</li></ul>
       </div>
-      <div class="tw-band" data-tw-band="growth">
-        <header>
-          <h3>Growth <span>£99 a month</span></h3>
-          <p class="tw-band-title">Regulars on a subscription, and orders beyond the shop</p>
-        </header>
-        <p class="tw-plus">Everything in Starter, plus:</p>
-        <ul class="tw-lines">
-          <li><b>A bread club</b><span>The regular who buys a loaf every Saturday becomes monthly income collected automatically, and you know how many to bake before the mixer starts.</span></li>
-          <li><b>Catering with a deposit and a date</b><span>Party orders arrive with a date and a head count and are secured with money, not a promise.</span></li>
-          <li><b>Standing orders for cafes and offices</b><span>A weekly bread or pastry order billed automatically: income from people who never walk past.</span></li>
-          <li><b>Workshop booking</b><span>Places sold and paid for online, with a waiting list when a date fills.</span></li>
-          <li><b>Review and referral loops</b><span>Happy customers asked for a Google review after collection, and members rewarded for bringing a friend.</span></li>
-        </ul>
+      <div class="tw-build">
+        <p class="tw-plan-name">Build and launch</p>
+        <p class="tw-plan-price">£650 <s>£1,200</s></p>
+        <p class="tw-deal">New Year price, until 31 January 2027</p>
+        <p class="tw-note">Year one in total: £650 + £420 + 2% of £10,000 = <b>£1,270</b>.</p>
       </div>
-      <div class="tw-band" data-tw-band="premium">
-        <header>
-          <h3>Premium <span>£199 a month</span></h3>
-          <p class="tw-band-title">Software of your own, and the AI layer</p>
-        </header>
-        <p class="tw-plus">Everything in Growth, plus:</p>
-        <ul class="tw-lines">
-          <li><b>An assistant on your site</b><span>Answers allergen, opening and &quot;what is on today&quot; questions at any hour, from your own menu.</span></li>
-          <li><b>AI content</b><span>Weekly bake and seasonal posts drafted from your own menu and photos, for you to approve.</span></li>
-          <li><b>Custom software</b><span>Built for the jobs that eat your week, such as batch planning from sales history.</span></li>
-        </ul>
-      </div></div>
-    <p class="tw-note">Everything marked as a proposed feature in the demo is exactly that: a working
-      illustration, built on your real details where we had them, so you can see how it would behave.</p>
-
-    <h2>Choose your plan</h2>
-    <div class="tw-tiers" role="radiogroup" aria-label="Plan">
-      <label class="tw-tier tw-pick">
-        <input type="radio" name="tw-plan" value="starter" checked
-          data-tw-name="Starter" data-tw-monthly="£35" data-tw-monthly-n="35" data-tw-key="starter" data-tw-fee-note="+ 2% of payments we take for you" data-tw-pay="https://buy.stripe.com/28EaEQ6zKcK45ajd9X7AI0J">
-        <span class="tw-tier-name">Starter</span>
-        <span class="tw-price"><b>£35</b><span>a month</span></span>
-        <span class="tw-fee-note">+ 2% of payments we take for you</span>
-        <span class="tw-replaces">Instead of Wix / WordPress</span>
-        <span class="tw-includes">Mobile-friendly, easy-to-buy website, hosting, edits, AI discoverability</span>
-      </label>
-      <label class="tw-tier">
-        <input type="radio" name="tw-plan" value="growth"
-          data-tw-name="Growth" data-tw-monthly="£99" data-tw-monthly-n="99" data-tw-key="growth" data-tw-pay="https://buy.stripe.com/8x23cocY89xS0U3c5T7AI0N">
-        <span class="tw-tier-name">Growth</span>
-        <span class="tw-price"><b>£99</b><span>a month</span></span>
-        <span class="tw-replaces">Instead of + Calendly / Eventbrite / membership tools</span>
-        <span class="tw-includes">+ back end, booking, memberships, referral systems, growth loops</span>
-      </label>
-      <label class="tw-tier">
-        <input type="radio" name="tw-plan" value="premium"
-          data-tw-name="Premium" data-tw-monthly="£199" data-tw-monthly-n="199" data-tw-key="premium" data-tw-pay="https://buy.stripe.com/dRmfZa0bm6lGgT1gm97AI0R">
-        <span class="tw-tier-name">Premium</span>
-        <span class="tw-price"><b>£199</b><span>a month</span></span>
-        <span class="tw-replaces">Instead of + a full AI layer + bespoke software</span>
-        <span class="tw-includes">+ custom software, AI content, AI chat agents, custom AI systems</span>
-      </label></div>
-    <p class="tw-note">£650 to build and launch it, then the monthly plan on a 12-month minimum term.</p>
-    
-    <h2>Add to any plan</h2>
-    <div class="tw-adds">
-      <label class="tw-add">
-        <input type="checkbox" data-tw-addon="advisory" data-tw-monthly-n="150">
-        <span class="tw-add-name">No-BS Advisory</span>
-        <span class="tw-add-price"><b>£150</b><span>a month</span></span>
-        <span class="tw-add-text">One hour a month with Greg, one to one: what to put on the site, which offers to run, what to try next and what to drop. Straight advice, not a report.</span>
-        <span class="tw-add-fine">Add it to any plan. Starts when you book your first session, so nothing extra to pay today.</span>
-      </label>
-      <label class="tw-add">
-        <input type="checkbox" data-tw-addon="assessment" data-tw-once-n="495">
-        <span class="tw-add-name">AI and Automation Assessment</span>
-        <span class="tw-add-price"><b>£495</b><span>one off</span></span>
-        <span class="tw-add-text">We look at how the business actually runs and tell you where AI and simple software of your own would save time or money, what each would cost to build, and in what order they pay back. You get it written down, with a walk-through call.</span>
-        <span class="tw-add-fine">Paid with your build fee. A one-off fee. You decide afterwards what, if anything, to build.</span>
-      </label>
-      <div class="tw-add tw-add-info tw-add-next">
-        <span class="tw-add-name">Build and maintain your own systems</span>
-        <span class="tw-add-price"><b>Quoted</b><span>after the assessment</span></span>
-        <span class="tw-add-text">Once you have the assessment you choose: take the list and build it yourselves or with anyone you like, or have us build the systems and look after them for a monthly fee agreed before any work starts.</span>
-        <span class="tw-add-fine">Quoted from the assessment, agreed in writing before any work starts.</span>
-      </div></div>
-    
-    <div class="tw-buy">
-      <p class="tw-buy-sum" id="twBuySum" aria-live="polite">Starter plan: £650 to build and launch today, then £35 a month from the day your site goes live, + 2% of payments we take for you.</p>
-      <button type="button" class="tw-cta" id="twPay" data-tw-fee="£650" data-tw-fee-n="650"
-        data-tw-links="{&quot;starter&quot;:&quot;https://buy.stripe.com/28EaEQ6zKcK45ajd9X7AI0J&quot;,&quot;starter+advisory&quot;:&quot;https://buy.stripe.com/3cIfZa3ny8tOauD8TH7AI0K&quot;,&quot;starter+assessment&quot;:&quot;https://buy.stripe.com/dRm4gs3ny7pKgT15Hv7AI0L&quot;,&quot;starter+advisory+assessment&quot;:&quot;https://buy.stripe.com/28EdR25vG25q6enc5T7AI0M&quot;,&quot;growth&quot;:&quot;https://buy.stripe.com/8x23cocY89xS0U3c5T7AI0N&quot;,&quot;growth+advisory&quot;:&quot;https://buy.stripe.com/5kQ5kw2ju8tO5aj0nb7AI0O&quot;,&quot;growth+assessment&quot;:&quot;https://buy.stripe.com/7sY9AM1fqaBW1Y79XL7AI0P&quot;,&quot;growth+advisory+assessment&quot;:&quot;https://buy.stripe.com/28E6oA0bm8tOfOX8TH7AI0Q&quot;,&quot;premium&quot;:&quot;https://buy.stripe.com/dRmfZa0bm6lGgT1gm97AI0R&quot;,&quot;premium+advisory&quot;:&quot;https://buy.stripe.com/3cI3co4rC8tOcCLgm97AI0S&quot;,&quot;premium+assessment&quot;:&quot;https://buy.stripe.com/14A14g6zKbG07ir9XL7AI0T&quot;,&quot;premium+advisory+assessment&quot;:&quot;https://buy.stripe.com/3cI4gs1fq11m46fd9X7AI0U&quot;}" data-tw-both="1">Pay the £650 build fee</button>
-      <p class="tw-buy-next"><b>Then book your 30-minute build kick-off with Greg.</b> The booking page opens as soon as the payment goes through. Already paid? <button type="button" class="tw-linkish" data-tw-go="https://www.peerlab.ai/book?kind=kickoff&amp;src=build-to-the-rise">Book your kick-off</button>.</p>
-      <p class="tw-note">Card payment is taken securely by Stripe. Today you pay the build fee only.</p>
     </div>
-    <p class="tw-talk">Rather talk it through first? <button type="button" class="tw-linkish tw-talk-go" data-tw-go="https://thinkwork.info/call/?src=letter-to-the-rise">Book 30 minutes with Greg</button>, in person in Eastbourne or on a video call.</p>
+    <div class="tw-claim"><button type="button" class="tw-cta" data-tw-go="https://thinkwork.info/call/?src=letter-to-the-rise">Book 30 minutes with Greg to claim it</button>
+      <p>In person in Eastbourne or on a video call. Nothing to pay today.</p></div>
 
-    <h2>The terms, in plain words</h2>
-    <ul class="tw-terms">
-      <li>The £650 to build it is paid up front. Your monthly plan starts the day the site goes live.</li>
-      <li>You own it. Your domain stays registered to you; we manage the DNS and the hosting.</li>
-      <li>Every monthly plan carries a minimum term, to protect the build from churn right after go-live.</li>
-    </ul>
-
-    <h2>What happens next</h2>
-    <ol class="tw-next">
-      <li>You choose a plan and pay the build fee.</li>
-      <li>You book a 30-minute build kick-off with Greg, where you tell us what is wrong in the demo: the prices, the hours, the photos, the words.</li>
-      <li>We correct it and put your real details in, and you look again.</li>
-      <li>It goes live on your own domain, your monthly plan starts, and you own it.</li>
-    </ol>
-
-    <p class="tw-sign">Greg McCallum &middot; ThinkWork &middot;
-      <a href="mailto:greg@thinkwork.info">greg@thinkwork.info</a></p>
+    <p class="tw-note tw-small">Bigger plans exist (Growth £99 a month, Premium £199 a month), adding subscriptions, memberships and AI tools. We don't recommend them yet: start here, and add more once this is earning. 12-month minimum. You own your website and your domain. The monthly plan starts the day it goes live.</p>
+    <p class="tw-sign">Greg McCallum &middot; ThinkWork &middot; <a href="mailto:greg@thinkwork.info">greg@thinkwork.info</a></p>
   </div>
 </section>
 <script id="tw-shell-js">/* Prototype shell behaviour: two views, two devices.

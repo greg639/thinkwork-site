@@ -660,7 +660,7 @@ body.tw-device-mob #tw-app, body.tw-device-mob #tw-backend{background:#e8e6de; m
 </div>
 </section>
 <script>
-var CLOSED=[0],P={weekly:["Flowers every week", 35],handtie:["Hand-tied bouquet", 40],vase:["Vase of flowers", 45],roses:["12 red roses", 60],posy:["White posy", 55],wreath:["Open mixed wreath", 75]},DELIVERY=0,AREAS=["Hailsham", "Hellingly", "Polegate", "Herstmonceux", "Stone Cross", "Horam"],WIN_C=["9:30 to 12", "12 to 2pm", "2 to 4:30pm"],WIN_D=["morning", "afternoon"],ROWS=[["Weekly flower deliveries", 6, "every Fri"], ["Fortnightly deliveries", 4, "Fri 8 Jan"], ["Office flowers", 2, "every Mon"], ["Hand-tied bouquets", 12, "this week"], ["Vases of flowers", 7, "this week"], ["Subscriptions paid", 12, "from 4 Jan"]];
+var CLOSED=[0],P={weekly:["Flowers every week", 35],handtie:["Hand-tied bouquet", 40],vase:["Vase of flowers", 45],roses:["12 red roses", 60],posy:["White posy", 55],wreath:["Open mixed wreath", 75]},DELIVERY=null,AREAS=["Hailsham", "Hellingly", "Polegate", "Herstmonceux", "Stone Cross", "Horam"],WIN_C=["9:30 to 12", "12 to 2pm", "2 to 4:30pm"],WIN_D=["morning", "afternoon"],ROWS=[["Weekly flower deliveries", 6, "every Fri"], ["Fortnightly deliveries", 4, "Fri 8 Jan"], ["Office flowers", 2, "every Mon"], ["Hand-tied bouquets", 12, "this week"], ["Vases of flowers", 7, "this week"], ["Subscriptions paid", 12, "from 4 Jan"]];
 (function(){
   var root=document.getElementById('tw-backend'); if(!root) return;
   var $=function(id){return document.getElementById(id)};
@@ -711,7 +711,7 @@ var CLOSED=[0],P={weekly:["Flowers every week", 35],handtie:["Hand-tied bouquet"
       <label for="cmsg">Message for the card</label>
       <textarea id="cmsg" maxlength="160" rows="2" placeholder="Happy birthday Mum, love from all of us x"></textarea>
       <label>Collect or deliver</label>
-      <div class="cwin" id="cmode"><div class="w on" data-m="collect">Collect from the shop</div><div class="w" data-m="deliver">Local delivery, free</div></div>
+      <div class="cwin" id="cmode"><div class="w on" data-m="collect">Collect from the shop</div><div class="w" data-m="deliver">Local delivery, charge set by the shop</div></div>
       <label id="cwhen" style="margin-top:14px">Collection day</label><div class="cdays" id="cdays"></div>
       <div class="cwin" id="cwin"></div>
     </div>
@@ -724,7 +724,7 @@ var CLOSED=[0],P={weekly:["Flowers every week", 35],handtie:["Hand-tied bouquet"
 </aside>
 
 <script>
-var CLOSED=[0],REF="BF-",DELIVERY=0,FIRST_DAY=1,WIN_COLLECT=["Morning", "Afternoon"],WIN_DELIVER=["Morning", "Afternoon"];
+var CLOSED=[0],REF="BF-",DELIVERY=null,FIRST_DAY=1,WIN_COLLECT=["Morning", "Afternoon"],WIN_DELIVER=["Morning", "Afternoon"];
 (function(){
   var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   if('IntersectionObserver' in window && !rm){
@@ -777,7 +777,7 @@ var CLOSED=[0],REF="BF-",DELIVERY=0,FIRST_DAY=1,WIN_COLLECT=["Morning", "Afterno
       foot.style.display='block';
     }
     var tt=total();countEl.textContent=tt.n;document.getElementById('dcount').textContent=tt.n;
-    document.getElementById('ddel').textContent=MODE==='deliver'?(DELIVERY?gbp(DELIVERY):'Free'):'Collect';
+    document.getElementById('ddel').textContent=MODE==='deliver'?(DELIVERY===null?'Set by the shop':DELIVERY?gbp(DELIVERY):'Free'):'Collect';
     document.getElementById('dtotal').textContent=gbp(tt.t);
   }
   function openCart(){overlay.classList.add('on');drawer.classList.add('on');}

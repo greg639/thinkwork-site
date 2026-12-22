@@ -512,7 +512,7 @@ footer.site ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:co
     <button id="devMob" aria-pressed="false">Mobile</button>
   </div>
   <div class="seg" role="group" aria-label="Options">
-    <button id="phBtn" aria-pressed="true">Placeholders</button>
+    <button id="phBtn" aria-pressed="false">Placeholders</button>
     <button id="brandBtn" aria-pressed="false">Brand</button>
     <button id="notesBtn" aria-pressed="false">Notes</button>
     <button id="themeBtn" aria-pressed="false">Dark</button>
@@ -1852,7 +1852,7 @@ function effDark(){return root.dataset.theme?root.dataset.theme==="dark":matchMe
 function syncTheme(){const d=effDark();themeBtn.textContent=d?"Light":"Dark";themeBtn.setAttribute("aria-pressed",d);paintTopo();drawWheel();}
 themeBtn.addEventListener("click",()=>{root.dataset.theme=effDark()?"light":"dark";syncTheme();});
 notesBtn.addEventListener("click",()=>{const on=document.body.classList.toggle("notes-on");notesBtn.setAttribute("aria-pressed",on);});
-document.body.classList.add("ph-on");
+/* placeholders start off */
 const phBtn=$("#phBtn");
 phBtn.addEventListener("click",()=>{const on=document.body.classList.toggle("ph-on");phBtn.setAttribute("aria-pressed",on);});
 $("#devDesk").addEventListener("click",()=>{app.classList.remove("mobile");$("#devDesk").setAttribute("aria-pressed",true);$("#devMob").setAttribute("aria-pressed",false);paintTopo();});

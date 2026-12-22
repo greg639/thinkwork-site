@@ -1661,7 +1661,7 @@ body[data-screen]:not([data-screen="home"]) .livestrip{display:none}
     <button id="devMob" aria-pressed="false">Mobile</button>
   </div>
   <div class="seg" role="group" aria-label="Options">
-    <button id="phBtn" aria-pressed="true">Placeholders</button>
+    <button id="phBtn" aria-pressed="false">Placeholders</button>
     <button id="brandBtn" aria-pressed="false">Brand</button>
     <button id="notesBtn" aria-pressed="false">Notes</button>
     <!-- @@TOOLBAR-LIVE -->
@@ -1711,7 +1711,7 @@ body[data-screen]:not([data-screen="home"]) .livestrip{display:none}
 <!-- part: ribbon.html
      The concept ribbon: this is a design proposal, not the live site, and the
      sample content is labelled. Every build carries it. Reads no CONFIG. -->
-<div class="ribbon">Design proposal by Ampd &middot; not the live site &middot; sample content is labelled</div>
+<div class="ribbon">Design proposal by Ampd &middot; not the live site &middot; some content is sample</div>
 
 <!-- ============ SITE HEADER ============ -->
 <header id="head" class="plate">
@@ -2920,7 +2920,7 @@ const root=document.documentElement, reduce=matchMedia("(prefers-reduced-motion:
 /* ---------- toolbar ---------- */
 const notesBtn=$("#notesBtn"), app=$("#app");
 notesBtn.addEventListener("click",()=>{const on=document.body.classList.toggle("notes-on");notesBtn.setAttribute("aria-pressed",on);});
-document.body.classList.add("ph-on");
+/* placeholders start off */
 /* the prototype toolbar is sticky too: the site header must park beneath it, not behind it */
 /* the offset lives in a variable, not an inline top: the gates reset a sticky header's inline top for their capture, and a late re-park on a resize had slid the header 51px under its measured place (steel-city, 30 Oct) */
 function parkHead(){const b=$("#bar"),h=$("#head");if(b&&h)document.documentElement.style.setProperty("--bar-h",b.offsetHeight+"px");}

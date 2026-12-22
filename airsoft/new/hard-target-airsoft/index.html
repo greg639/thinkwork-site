@@ -2488,7 +2488,7 @@ body[data-screen]:not([data-screen="home"]) .livestrip{display:none}
     </div>
     <p style="margin-top:22px;font-family:var(--mono);font-size:13px"><a href="https://aoc.peerlab.ai/auth/login" target="_blank" rel="noopener">Console: owners sign in</a></p>
     <div class="legal">
-      <span data-ph-kind="copy">Design proposal by Ampd for discussion with you at Hard Target Airsoft. Words, pictures and colours were taken from htairsoft.co.uk on 22 Dec 2026 15:31; anything marked Example is sample content. Not the live site. No live payments.</span>
+      <span data-ph-kind="copy">Design proposal by Ampd for discussion with you at Hard Target Airsoft. Words, pictures and colours were taken from htairsoft.co.uk on 22 Dec 2026 15:49; anything marked Example is sample content. Not the live site. No live payments.</span>
       <span class="mono">tryampd.com</span>
     </div>
   </div>
@@ -3661,7 +3661,7 @@ let gSess="full";
    Only a package with a published price is offered (an "Ask for a price" one cannot be totted up); a price "a group" or
    "a party" is the whole group's, any other is per person. With no priced package the calculator is taken off the
    screen and the visitor is asked to get a group price from the business. */
-const GPKG=(CONFIG.usePackages&&Array.isArray(CONFIG.packages)?CONFIG.packages:[]).map((p,i)=>({...p,i})).filter(p=>typeof p.price==="number"&&p.price>0&&!/\b(year|month|annual|membership)\b/i.test((p.unit||"")+" "+(p.name||"")));
+const GPKG=(CONFIG.usePackages&&Array.isArray(CONFIG.packages)?CONFIG.packages:[]).map((p,i)=>({...p,i})).filter(p=>typeof p.price==="number"&&p.price>0&&!/\b(year|month|annual|membership)\b/i.test((p.unit||"")+" "+(p.name||""))&&!/\bper \d+/i.test(p.unit||""));   /* an add-on ("per 100" paintballs) is not a group booking */
 const gFlat=p=>/\b(group|party|booking|session|team|lane|pitch)\b/i.test(p.unit||"");
 const gPkg=kind=>/^pkg:/.test(kind)?GPKG.find(p=>"pkg:"+p.i===kind)||null:null;
 (function(){const sel=$("#evPack");if(!sel||!CONFIG.usePackages)return;

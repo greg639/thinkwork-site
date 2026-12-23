@@ -1091,7 +1091,7 @@ body[data-screen="back"] .deskbar{display:flex}
   .hero h1 em{animation:cb-tilt .7s var(--cb-bounce) .7s both}
   .stk{animation:cb-pop .62s var(--cb-bounce) both}
   .stk:nth-child(1){animation-delay:.75s}.stk:nth-child(2){animation-delay:.88s}.stk:nth-child(3){animation-delay:1.01s}.stk:nth-child(4){animation-delay:1.14s}
-  [data-ticker].on .facts{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+  [data-ticker].on .facts{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;white-space:nowrap}
   [data-ticker].on .track{display:flex;width:max-content;padding:15px 0;animation:cb-run 34s linear infinite}
   .tagband[data-ticker]:hover .track{animation-play-state:paused}
   @keyframes cb-slab{from{transform:translateX(-62%)}to{transform:none}}
@@ -1101,7 +1101,7 @@ body[data-screen="back"] .deskbar{display:flex}
   @keyframes cb-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   @supports (animation-timeline:view()){
     [data-rv]{animation:cb-in linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
-    .reel>figure,.pricecards>.pricecard{animation:cb-in linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+    /* nothing inside a sideways row (.reel, .pricecards) fades in on scroll: the row is its own scroller, and Chrome could leave a card blank */
     .shot>img{animation:cb-shotdrift linear both;animation-timeline:view();animation-range:cover}
     :is(.shot,.shotart) .big{animation:cb-stamp linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
     @keyframes cb-in{from{opacity:0;transform:translateY(44px) scale(.97)}to{opacity:1;transform:none}}
@@ -1835,12 +1835,26 @@ body[data-screen]:not([data-screen="home"]) .livestrip{display:none}
 /* the next-dates cards (days.js .datecards > .datecard): a card's Book button sits at its foot, so a card whose label runs to two
    lines ("Next game day" beside "Sunday") still has its button on one line with the others (23 Dec, airsoft-plantation) */
 .datecards>.datecard{display:flex;flex-direction:column}
-.datecards>.datecard>.btn:last-child{margin-top:auto}
+.datecards>.datecard>.btn:last-child{margin-top:auto;order:99}
+/* 23 Dec: a template may fix the button's own gap with !important (daylight-poster: 16px), which beat margin-top:auto, so the "Next
+   game day" card's button sat 20px below its neighbours'. A spacer after the content takes the card's spare height instead: the
+   button keeps the template's own gap and every button in the row ends on one line */
+.datecards>.datecard:has(>.btn:last-child)::after{content:"";order:98;flex:1 0 0;min-height:0}
 
 /* 23 Dec: a toast is a message over the screen, wherever the template put #bkToast (the new templates carry no toast style, so it sat in
    the page flow 1,500px down and every message looked dead) */
 .bk-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(8px);z-index:70;background:#F2ECE3;color:#1A1412;font-size:12.5px;line-height:1.4;padding:10px 16px;border-radius:2px;border-left:4px solid currentColor;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:min(92vw,560px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .bk-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 23 Dec (camo-cqb-arena): My account's two cards side by side at desktop ("Next booking", "On file") are one height with their last
+   line on one line, whatever each holds (the template's split sets them at the top, so a member's extra line made one 7px taller) */
+section[data-screen="account"] .split>.stack{align-self:stretch;display:flex;flex-direction:column}
+section[data-screen="account"] .split>.stack>.card:last-child{flex:1 1 auto;display:flex;flex-direction:column}
+/* the card's spare height goes between its words and its last row of buttons (a spacer, so the row keeps its own gap) */
+section[data-screen="account"] .split>.stack>.card:last-child>:is(.btn,button,.row:has(.btn,button)):not(:has(~ :is(.btn,button,.row:has(.btn,button)))),
+section[data-screen="account"] .split>.stack>.card:last-child>:is(.btn,button,.row:has(.btn,button)):not(:has(~ :is(.btn,button,.row:has(.btn,button)))) ~ *{order:2}
+section[data-screen="account"] .split>.stack>.card:last-child::after{content:"";order:1;flex:1 0 0}
+section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}   /* the entry pass opens above the buttons, so they stay on the card's foot */
 /* ---------- 23 Dec: the opener paints its first picture from the first frame; one or two pictures never leave a blank gap ---------- */
 .hero .photo .stage{background:var(--cb-deep)}
 @media (prefers-reduced-motion:no-preference){
@@ -1877,6 +1891,8 @@ body[data-screen]:not([data-screen="home"]) .livestrip{display:none}
 .crew .mosaic{grid-template-rows:none;min-height:0;align-content:center}
 .crew .mosaic figure{aspect-ratio:4/3}
 .crew .mosaic figure:first-child{grid-row:auto;grid-column:1/-1;aspect-ratio:16/7}
+/* two photographs only: the second fills its row instead of leaving a hole */
+.crew .mosaic figure:nth-child(2):last-of-type{grid-column:1/-1;aspect-ratio:16/7}
 .crew .mosaic figure:first-child img{object-position:50% 30%}
 /* packages: their own names and prices as colour blocks; on the prices screen a list */
 #app .pkgcards{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
@@ -3555,7 +3571,10 @@ if(PKGS.length&&realDates().length&&PKGS.some(p=>priceOf(p)&&!p.addon&&!pkgDated
 /* the booking opens on the first date something can be booked on */
 /* a card titled only "Date" says what is on that day instead: "Paintball", "Paintball and laser tag" (23 Dec: adventures-wales, npf) */
 DATES.forEach(d=>{if(d.n!==DLBL.day||DLBL.day!=="Date"||d.none)return;const acts=[...new Set(pkgsOn(d).filter(p=>!p.addon&&!p.membership).map(p=>String(p.activity||"").trim()).filter(Boolean))];
-  if(acts.length&&acts.length<=2){const t=acts.join(" and ");d.n=t.charAt(0).toUpperCase()+t.slice(1);}});
+  /* a day with no package of its own (every package "by booking", messingham) takes the sports of the business's own packages; a sport
+     inside another ("low-impact paintball" in "paintball") is that sport */
+  let A=acts;if(!A.length){const all=[...new Set(PKGS.filter(p=>!p.addon&&!p.membership).map(p=>String(p.activity||"").trim().toLowerCase()).filter(Boolean))];A=all.filter(a=>!all.some(b=>b!==a&&a.includes(b)));}
+  if(A.length&&A.length<=2){const t=A.join(" and ");d.n=t.charAt(0).toUpperCase()+t.slice(1);}});
 /* a day they are open but sell nothing on (groups by arrangement, or past a package's last date) carries no Book button: Book on a date
    opens that date, never another (23 Dec: messingham, ultimate-indoor, s51) */
 /* a date's times are its own sport's (23 Dec: yorkshire's airsoft skirmish showed the paintball times, from a clause "for paintball"):
@@ -3984,10 +4003,13 @@ if(PKG.length){
   const list=document.createElement("div");list.id="pkgRows";list.className="pkg-rows";
   list.innerHTML=PKG.map(p=>'<div class="ticket pkg" data-pkg="'+H(p.key)+'"><div><h4>'+H(p.name)+(p.sample?' <span class="ex-tag">Example</span>':'')+'</h4>'
     +'<p class="small muted">'+H([p.includes,p.duration,p.group,p.ages].filter(Boolean).join(" · "))+'</p></div>'
-    +(p.price===null?'<div class="row" style="gap:14px"><span class="pr">Ask for a price</span>'+askLink()+'</div>'
+    +(p.price===null?'<div class="row ask-row" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><span class="pr">Ask for a price</span>'+askLink()+'</div>'
       :'<div class="row" style="gap:14px"><span class="pr">'+(p.from?'From ':'')+gbp2(p.price)+(p.unit?' <small>'+H(p.unit)+'</small>':'')+'</span><div class="stepper" data-pkg="'+H(p.key)+'"><button data-d="-1" aria-label="fewer">&minus;</button><output>'+state.pq[p.key]+'</output><button data-d="1" aria-label="more">+</button></div></div>')
     +'</div>').join("");
   if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(list,anchor);
+  /* the Ask button sits under "Ask for a price" on the side the words are set from (right on a desktop ticket, left on a phone) */
+  const askAlign=()=>list.querySelectorAll(".ask-row").forEach(r=>{const pr=r.querySelector(".pr"),ta=pr?getComputedStyle(pr).textAlign:"";r.style.justifyContent=/right|end/.test(ta)?"flex-end":ta==="center"?"center":"flex-start";});
+  askAlign();addEventListener("resize",askAlign);
   const pkgOf=k=>PKG.find(p=>p.key===k);
   const people=p=>p.addon?0:p.per_player?state.pq[p.key]:state.pq[p.key]*(p.group_size||p.min_group||1);
   players=function(){if(DATES[state.date]&&DATES[state.date].dep)return state.q.walkon;return PKG.reduce((a,p)=>a+(p.price===null?0:people(p)),0);};

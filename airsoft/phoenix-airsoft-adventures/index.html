@@ -2415,7 +2415,7 @@ body[data-screen]:not([data-screen="home"]) .livestrip{display:none}
 </footer>
 <div class="bk-toast" id="bkToast" role="status" aria-live="polite"></div>
 <!-- part: proposal-beta10.html
-     The proposal screen for an Ampd beta-10 prospect (proposal.offer "beta10"): the offer in Greg's approved words (Mayhem, 17 Dec 2026),
+     The proposal screen for an Ampd beta-10 prospect (proposal.offer "beta10"): the approved offer,
      no pound figures. Tokens: name, consoleUrl. Styles: proposal.css. -->
 <section data-screen="prop" hidden class="prop">
   <div class="prop-wrap">
@@ -4730,7 +4730,7 @@ CONFIG.events.forEach(e=>{
   const ownDay=world=>!W0||!world||world===W0;   /* the default world's dates may take the regular day's times and price; another world's never do */
   const coming=world=>DATES.map((d,i)=>({d,i})).filter(x=>x.d.real&&!x.d.tba&&!isSample(x.d)&&inWorld(x.d,world)).sort((a,b)=>a.d.dt-b.d.dt);
   const timesOf=(d,world)=>d.t&&d.t.length?d.t:(ownDay(world)?SCHED.times:null);
-  /* what one price buys when it is not a walk-on (Mayhem 10 Dec 2026): prices.team (+size) is a team's price, "A team of 5";
+  /* what one price buys when it is not a walk-on: prices.team (+size) is a team's price, "A team of 5";
      prices.per "player" on a walkon price is a player's ticket for an event that is no walk-on, "A player". Neither: '' */
   function teamWords(pr){return pr&&pr.team!=null?(pr.size?'A team of '+esc(pr.size):'A team'):'';}
   function unitWords(pr){return teamWords(pr)||(pr&&pr.walkon!=null&&pr.per==="player"?'A player':'');}

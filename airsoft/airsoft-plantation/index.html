@@ -593,6 +593,10 @@ body.grade #app img:not(.brandmark):not(.foot-mark):not([class*=mark]):not(.hero
 .figs b.phrase{font-size:clamp(26px,2.4cqi,36px);line-height:1.08;font-style:normal;font-weight:700;letter-spacing:-.005em}
 .figs span{display:block;margin-top:10px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3)}
 .figs li:only-child{grid-column:1/-1}
+.figs.fw li{padding-left:0;border-left:0}
+.figs.fw li.rcol{padding-left:20px;border-left:1px solid var(--line)}
+.figs.fw li.wide{grid-column:1/-1;order:99;padding-left:0;border-left:0}
+.figs.fw li.solo{grid-column:1/-1}
 
 /* ---------- prices: three columns set like a comparison, one rule over each ---------- */
 #app .pricecards{gap:0;border-top:1px solid var(--text);grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
@@ -1783,7 +1787,16 @@ body[data-screen]:not([data-screen="home"]) .livestrip{display:none}
 /* the next-dates cards (days.js .datecards > .datecard): a card's Book button sits at its foot, so a card whose label runs to two
    lines ("Next game day" beside "Sunday") still has its button on one line with the others (23 Dec, airsoft-plantation) */
 .datecards>.datecard{display:flex;flex-direction:column}
-.datecards>.datecard>.btn:last-child{margin-top:auto}
+.datecards>.datecard>.btn:last-child{margin-top:auto;order:2}
+/* 23 Dec: a template may fix the button's own gap with !important (daylight-poster: 16px), which beat margin-top:auto, so the "Next
+   game day" card's button sat 20px below its neighbours'. A spacer after the content takes the card's spare height instead: the
+   button keeps the template's own gap and every button in the row ends on one line */
+.datecards>.datecard:has(>.btn:last-child)::after{content:"";order:1;flex:1 0 0;min-height:0}
+
+/* 23 Dec: a toast is a message over the screen, wherever the template put #bkToast (the new templates carry no toast style, so it sat in
+   the page flow 1,500px down and every message looked dead) */
+.bk-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(8px);z-index:70;background:#F2ECE3;color:#1A1412;font-size:12.5px;line-height:1.4;padding:10px 16px;border-radius:2px;border-left:4px solid currentColor;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:min(92vw,560px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.bk-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 <style>
 /* ---- part: proposal.css ----
@@ -3063,14 +3076,23 @@ const namesOnlyRunning=text=>{if(!RUNDAYS)return true;const t=String(text||"").t
   if(/\bweekends?\b/.test(t)&&!(RUNDAYS.includes(6)&&RUNDAYS.includes(0)))return false;
   if(/\b(midweek|weekdays?|week nights?|weeknights?)\b/.test(t)&&!RUNDAYS.some(w=>w>=1&&w<=5))return false;
   return true;};
+/* 23 Dec: a listed date with its own times says those, never the site's general hours ("Open 10:00 to 16:00" under a 12:00 to 16:00 Monday) */
+const ownLine=iso=>{if(LISTED_HOURS[iso])return "Open "+LISTED_HOURS[iso]+".";const T=(LISTED_TIMES[iso]||[]).filter(Boolean);
+  return T.length>=3?"Gates "+T[0]+", games "+T[1]+" to "+T[2]+".":T.length===2?"Open "+T[0]+" to "+T[1]+".":T.length===1?"From "+T[0]+".":"";};
+/* their own sentence stays on a listed date when its times and that date's agree: every time it names is one of the date's ("starts at 12:00" on a 12:00 half day), or it names all of the date's and more ("doors 09:00, game on 10:30, finish 14:30" on a 10:30 to 14:30 listing) */
+const hm=x=>{const m=String(x).match(/(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?/i);if(!m)return "";let h=+m[1];if(/pm/i.test(m[3]||"")&&h<12)h+=12;if(/am/i.test(m[3]||"")&&h===12)h=0;return String(h).padStart(2,"0")+":"+(m[2]||"00");};
+const wordsFit=(w,iso)=>{const T=(LISTED_TIMES[iso]||[]).map(hm).filter(Boolean),F=(String(w||"").match(/\b\d{1,2}(?:[:.]\d{2})?\s?(?:am|pm)\b|\b\d{1,2}[:.]\d{2}\b/gi)||[]).map(hm);return !!F.length&&(F.every(x=>T.includes(x))||T.every(x=>F.includes(x)));};
+/* a running day on a weekday their schedule gives no times for, and with no times of its own, prints no time at all: their times name
+   other weekdays ("Speedsoft Thursdays" under the Sunday hours, 23 Dec); a site whose hours are not split by weekday keeps them */
+const namedOneOff=(iso,from,dt)=>!from&&!LISTED_TIMES[iso]&&!!SCHED.byDay&&!SCHED.byDay[dt.getDay()];
 const timesLine=()=>{if(SCHED.timesSample)return "";if(SCHED.hoursText)return "Open "+SCHED.hoursText+".";const T=SCHED.times;return Array.isArray(T)&&T.length>=3&&T[0]&&T[1]&&T[2]?"Gates "+T[0]+", games "+T[1]+" to "+T[2]+".":"";};
 if(RUNNING){
   const X=SCHED.extra;let i=0;
   RUNNING.forEach(iso=>{const dt=new Date(iso+"T08:00:00");if(isNaN(dt)||dt.getTime()<Date.now()-8*3600e3)return;
-    const from=dt.getDay()===SCHED.regular.day?SCHED.regular:(X&&X.weekly&&dt.getDay()===X.day?X:null), words=from&&from.detail&&namesOnlyRunning(from.detail)?from.detail:timesLine();
+    const from=dt.getDay()===SCHED.regular.day?SCHED.regular:(X&&X.weekly&&dt.getDay()===X.day?X:null), words=LISTED_TIMES[iso]&&!wordsFit(from&&from.detail&&namesOnlyRunning(from.detail)?from.detail:"",iso)?ownLine(iso):namedOneOff(iso,from,dt)?"":from&&from.detail&&namesOnlyRunning(from.detail)?from.detail:timesLine();
     /* a day's label is the schedule's own where the schedule has that weekday; any other running day takes the regular label only if it names no day that does not run ("Sunday game day" on a Tuesday was the fault) */
     const label=(from&&from.label)||(namesOnlyRunning(SCHED.regular.label)&&!new RegExp("\\b("+DAYNAMES.join("|")+")s?\\b","i").test(String(SCHED.regular.label||""))?(SCHED.regular.label==="Game day"?DLBL.day:SCHED.regular.label):DLBL.day);
-    const own=dayTimes(iso,dt);DATES.push({dt,listed:!!LISTED_NAME[iso],iso,kind:DAYNAMES[dt.getDay()],n:LISTED_NAME[iso]||(label==="Game day"?DLBL.day:label)||DLBL.day,d:dayDetail(dt,words),left:spaceAt(i++),cap:(from&&from.cap)||SCHED.cap,tba:false,sess:(from&&from.sess)||SCHED.regular.sess,running:true,hoursText:dayHours(iso,dt),...(own?{t:own}:{})});});
+    const own=dayTimes(iso,dt);DATES.push({dt,listed:!!LISTED_NAME[iso],iso,kind:DAYNAMES[dt.getDay()],n:LISTED_NAME[iso]||(label==="Game day"?DLBL.day:label)||DLBL.day,d:(LISTED_TIMES[iso]&&!wordsFit(dayDetail(dt,words),iso))||namedOneOff(iso,from,dt)?words:dayDetail(dt,words),left:spaceAt(i++),cap:(from&&from.cap)||SCHED.cap,tba:false,sess:(from&&from.sess)||SCHED.regular.sess,running:true,hoursText:namedOneOff(iso,from,dt)?"":dayHours(iso,dt),...(own?{t:own}:namedOneOff(iso,from,dt)?{t:[]}:{})});});
 }else nextRegular(SCHED.regular.count).filter(dt=>!isClosed(dt)).forEach((dt,i)=>{const own=dayTimes(isoDay(dt),dt);DATES.push({dt,kind:SCHED.regular.dayName,n:(SCHED.regular.label==="Game day"?DLBL.day:SCHED.regular.label),d:dayDetail(dt,SCHED.regular.detail),left:spaceAt(i),cap:SCHED.cap,tba:false,sess:SCHED.regular.sess,hoursText:dayHours(isoDay(dt),dt),...(own?{t:own}:{})});});
 /* ---------- an event may be a date, or a pattern ----------
    A one-off carries iso. A repeating one carries repeat:{every,weekday,nth,day,interval,from,until,count,skip} and is
@@ -3268,10 +3290,18 @@ DATES.forEach(d=>{if(d.none||d.tba||d.console||!PKGS.length)return;const iso=iso
   const TB=SCHED.timesBy||{},TF=SCHED.timesFor||[],k=acts.length===1?Object.keys(TB).find(w=>acts[0].includes(w)):null;
   /* a site of more than one sport: the day's own sport's times and words, never another's ("Paintball full days run from 10:00" on an
      airsoft Saturday, combat-paintball) */
-  if(k&&Object.keys(TB).length>1){const T=(TB[k].times||[]).slice();d.t=T;d.hoursText=TB[k].hoursText||"";
-    d.d=TB[k].hoursText?"Open "+TB[k].hoursText+".":(T[0]?"Gates "+T[0]+(T[1]?", games "+T[1]+(T[2]?" to "+T[2]:""):"")+".":"");return;}
-  if(TF.length&&!acts.some(a=>TF.some(w=>a.includes(w)))){d.t=[];d.hoursText="";if(/\d{1,2}[:.]\d{2}|\d\s?(am|pm)\b/i.test(d.d||""))d.d="";}});
+  const SPORTS=[...new Set([...Object.keys(TB),...TF])],mine=w=>acts.some(a=>a.includes(w));
+  /* their own words stay unless they name another sport and not this day's ("For paintball, gates 11:30" on an airsoft date) */
+  const other=SPORTS.some(w=>!mine(w)&&new RegExp("\\b"+w+"\\b","i").test(d.d||""))&&!SPORTS.some(w=>mine(w)&&new RegExp("\\b"+w+"\\b","i").test(d.d||""));
+  const T=k?(TB[k].times||[]).filter(Boolean):[];
+  if(k&&Object.keys(TB).length>1&&T.length){const TT=(TB[k].times||[]).slice();d.t=TT;d.hoursText=TB[k].hoursText||"";
+    if(other||!d.d)d.d=TB[k].hoursText?"Open "+TB[k].hoursText+".":(TT[0]?"Gates "+TT[0]+(TT[1]?", games "+TT[1]+(TT[2]?" to "+TT[2]:""):"")+".":d.d);return;}
+  if(other||(TF.length&&!acts.some(a=>TF.some(w=>a.includes(w))))){d.t=[];d.hoursText="";if(/\d{1,2}[:.]\d{2}|\d\s?(am|pm)\b/i.test(d.d||""))d.d="";}});
 const noSale=d=>!!(PKGS.length&&d&&!d.none&&!d.tba&&!d.price&&!d.console&&!pkgsOn(d).some(p=>!p.addon&&!p.membership));   /* an event with its own entry price sells itself */
+/* where their tickets run on dates of their own, a worked-out day past the last date they list, with nothing of theirs on sale, is not
+   drawn at all (23 Dec: yorkshire's "first Sunday" past its last named date read "Sunday 7 March, Date" with no Book); a date they list
+   by name, and their open days before it, stay, shown without a Book button where nothing sells */
+{const LAST=(SCHED.upcoming||[]).map(u=>String(u&&u.date)).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort().pop();if(LAST&&PKGS.some(p=>!p.addon&&!p.membership&&typeof pkgDated==="function"&&pkgDated(p))){for(let i=DATES.length-1;i>=0;i--){const d=DATES[i];if(!d.listed&&!LISTED_NAME[isoDay(d.dt)]&&isoDay(d.dt)>LAST&&noSale(d))DATES.splice(i,1);}}}
 const FIRST_SUN=(function(){if(!PKGS.length)return FIRST_SUN0;const i=DATES.findIndex(d=>!d.tba&&!d.none&&pkgsOn(d).some(p=>priceOf(p)&&!p.addon));return i>=0?i:Math.max(0,DATES.findIndex(d=>d.none));})();
 const fmtLong=d=>d&&d.__none?"Date to agree with you":d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});   /* no date to offer (their days in words, none listed): never a made-up date */
 const fmtShort=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
@@ -3672,14 +3702,20 @@ if(PKG.length){
   const pickFirst=()=>{const ok=onDate(),f=PKG.find(p=>p.price!==null&&!p.addon&&!p.members&&ok.includes(p.key))||PKG.find(p=>p.price!==null&&!p.addon&&ok.includes(p.key));if(f)state.pq[f.key]=f.per_player?(f.min_group||1):1;};
   pickFirst();let shownDate=state.date;
   const rowOf=t=>{const s=$('.stepper[data-t="'+t+'"]');return s&&(s.closest(".ticket")||s.closest(".row")||s.parentElement);};
+  /* 23 Dec: "Ask" is the same link as the home cards, their phone, else their email, else no button; a toast drawn far down the page looked dead */
+  const askLink=()=>{const B=CONFIG.business||{};if(B.phone)return '<a class="btn ghost sm" href="tel:'+String(B.phoneE164||B.phone).replace(/[^+\d]/g,"")+'">Ask: '+H(B.phone)+'</a>';
+    if(B.email)return '<a class="btn ghost sm" href="mailto:'+H(B.email)+'">Ask by email</a>';return "";};
   const anchor=rowOf("walkon");
   const list=document.createElement("div");list.id="pkgRows";list.className="pkg-rows";
   list.innerHTML=PKG.map(p=>'<div class="ticket pkg" data-pkg="'+H(p.key)+'"><div><h4>'+H(p.name)+(p.sample?' <span class="ex-tag">Example</span>':'')+'</h4>'
     +'<p class="small muted">'+H([p.includes,p.duration,p.group,p.ages].filter(Boolean).join(" · "))+'</p></div>'
-    +(p.price===null?'<div class="row" style="gap:14px"><span class="pr">Ask for a price</span><a class="btn ghost sm" href="#" data-ask="'+H(p.key)+'">Ask</a></div>'
+    +(p.price===null?'<div class="row ask-row" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><span class="pr">Ask for a price</span>'+askLink()+'</div>'
       :'<div class="row" style="gap:14px"><span class="pr">'+(p.from?'From ':'')+gbp2(p.price)+(p.unit?' <small>'+H(p.unit)+'</small>':'')+'</span><div class="stepper" data-pkg="'+H(p.key)+'"><button data-d="-1" aria-label="fewer">&minus;</button><output>'+state.pq[p.key]+'</output><button data-d="1" aria-label="more">+</button></div></div>')
     +'</div>').join("");
   if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(list,anchor);
+  /* the Ask button sits under "Ask for a price" on the side the words are set from (right on a desktop ticket, left on a phone) */
+  const askAlign=()=>list.querySelectorAll(".ask-row").forEach(r=>{const pr=r.querySelector(".pr"),ta=pr?getComputedStyle(pr).textAlign:"";r.style.justifyContent=/right|end/.test(ta)?"flex-end":ta==="center"?"center":"flex-start";});
+  askAlign();addEventListener("resize",askAlign);
   const pkgOf=k=>PKG.find(p=>p.key===k);
   const people=p=>p.addon?0:p.per_player?state.pq[p.key]:state.pq[p.key]*(p.group_size||p.min_group||1);
   players=function(){if(DATES[state.date]&&DATES[state.date].dep)return state.q.walkon;return PKG.reduce((a,p)=>a+(p.price===null?0:people(p)),0);};
@@ -5307,7 +5343,13 @@ CONFIG.events.forEach(e=>{
   const fitCount=()=>{try{const c=$("[data-hero] .count"),pl=$("[data-hero] .place");if(!c)return;c.classList.remove("up");
     if(!document.body.classList.contains("open-half")||!pl||!c.offsetWidth||!pl.offsetWidth)return;const a=pl.getBoundingClientRect(),b=c.getBoundingClientRect();
     if(a.bottom>b.top&&b.bottom>a.top&&b.left-a.right<12)c.classList.add("up");}catch(e){}};
-  const settle=()=>{fitHead();fitMast();declash();fitCount();};
+  /* the day in figures: a list too long for a narrow cell (over 6 lines in under 200px) takes the full row, last; short ones keep the pairs */
+  const fitFigs=()=>{try{$$(".figs").forEach(ul=>{ul.classList.remove("fw");ul.querySelectorAll("li").forEach(li=>li.classList.remove("wide","rcol","solo"));if(!ul.offsetWidth)return;
+    let any=0;ul.querySelectorAll("li>b").forEach(b=>{const r=b.getBoundingClientRect();if(!r.width||r.width>=200)return;const g=document.createRange();g.selectNodeContents(b);
+      let n=0,last=-1e9;[...g.getClientRects()].filter(x=>x.width>1&&x.height>1).sort((x,y)=>x.top-y.top).forEach(x=>{if(x.top>last+x.height*.5){n++;last=x.top;}});
+      if(n>6){b.parentElement.classList.add("wide");any=1;}});
+    if(!any)return;ul.classList.add("fw");{const rest=[...ul.querySelectorAll("li:not(.wide)")].filter(li=>li.offsetWidth);if(rest.length%2)rest[rest.length-1].classList.add("solo");}const L=ul.getBoundingClientRect().left;ul.querySelectorAll("li:not(.wide)").forEach(li=>{if(li.getBoundingClientRect().left>L+10)li.classList.add("rcol");});});}catch(e){}};
+  const settle=()=>{fitHead();fitMast();fitFigs();declash();fitCount();};
   settle();if(document.fonts){document.fonts.ready.then(settle);document.fonts.addEventListener("loadingdone",settle);}
   setTimeout(settle,700);setTimeout(settle,2000);addEventListener("resize",settle);
   new MutationObserver(()=>requestAnimationFrame(settle)).observe(document.body,{attributes:true,attributeFilter:["data-screen"]});

@@ -1574,6 +1574,16 @@ body[data-screen]:not([data-screen="home"]) .livestrip{display:none}
    the page flow 1,500px down and every message looked dead) */
 .bk-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(8px);z-index:70;background:#F2ECE3;color:#1A1412;font-size:12.5px;line-height:1.4;padding:10px 16px;border-radius:2px;border-left:4px solid currentColor;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:min(92vw,560px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .bk-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 23 Dec (camo-cqb-arena): My account's two cards side by side at desktop ("Next booking", "On file") are one height with their last
+   line on one line, whatever each holds (the template's split sets them at the top, so a member's extra line made one 7px taller) */
+section[data-screen="account"] .split>.stack{align-self:stretch;display:flex;flex-direction:column}
+section[data-screen="account"] .split>.stack>.card:last-child{flex:1 1 auto;display:flex;flex-direction:column}
+/* the card's spare height goes between its words and its last row of buttons (a spacer, so the row keeps its own gap) */
+section[data-screen="account"] .split>.stack>.card:last-child>:is(.btn,button,.row:has(.btn,button)):not(:has(~ :is(.btn,button,.row:has(.btn,button)))),
+section[data-screen="account"] .split>.stack>.card:last-child>:is(.btn,button,.row:has(.btn,button)):not(:has(~ :is(.btn,button,.row:has(.btn,button)))) ~ *{order:2}
+section[data-screen="account"] .split>.stack>.card:last-child::after{content:"";order:1;flex:1 0 0}
+section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}   /* the entry pass opens above the buttons, so they stay on the card's foot */
 </style>
 <style>
 /* ---- part: proposal.css ----
@@ -1963,7 +1973,7 @@ body[data-screen]:not([data-screen="home"]) .livestrip{display:none}
       <div class="hero-meta next" id="heroRips" data-ph="1" data-ph-kind="unconfirmed"><span class="phtag">Next date and price are sample: which days run and what they cost live in your booking platform</span>
         <div class="m"><span id="ripDate">Next game day</span><small id="ripKind">Next date</small></div>
         <div class="m"><span id="ripPrice"><span>£34</span></span><small id="ripNote"><span>Sunday game, own kit</span></small></div>
-        <div class="m"><span>08:30</span><small>Gates open</small></div>
+        
       </div>
       <div class="filters" id="dayFilters">
         <button data-f="all" aria-pressed="true">All</button>
@@ -2289,7 +2299,7 @@ body[data-screen]:not([data-screen="home"]) .livestrip{display:none}
     </div>
     <p style="margin-top:18px;font-family:var(--mono);font-size:13px"><a href="https://app.tryampd.com/demo/try/26848a45e78b429b9fa8c371940b749e" target="_blank" rel="noopener">Console: try it, no sign-in</a></p>
     <div class="legal">
-      <span>Design proposal by Ampd for discussion with you at Ironsight Airsoft, built 23 Dec 2026 05:41. Facts with a source were read from ironsightairsoft.co.uk; anything tagged Example is a sample. A generated picture says so on the picture. Not the live site. No live payments.</span>
+      <span>Design proposal by Ampd for discussion with you at Ironsight Airsoft, built 23 Dec 2026 09:37. Facts with a source were read from ironsightairsoft.co.uk; anything tagged Example is a sample. A generated picture says so on the picture. Not the live site. No live payments.</span>
       <span class="mono">tryampd.com</span>
     </div>
   </div>
@@ -3374,7 +3384,10 @@ if(PKGS.length&&realDates().length&&PKGS.some(p=>priceOf(p)&&!p.addon&&!pkgDated
 /* the booking opens on the first date something can be booked on */
 /* a card titled only "Date" says what is on that day instead: "Paintball", "Paintball and laser tag" (23 Dec: adventures-wales, npf) */
 DATES.forEach(d=>{if(d.n!==DLBL.day||DLBL.day!=="Date"||d.none)return;const acts=[...new Set(pkgsOn(d).filter(p=>!p.addon&&!p.membership).map(p=>String(p.activity||"").trim()).filter(Boolean))];
-  if(acts.length&&acts.length<=2){const t=acts.join(" and ");d.n=t.charAt(0).toUpperCase()+t.slice(1);}});
+  /* a day with no package of its own (every package "by booking", messingham) takes the sports of the business's own packages; a sport
+     inside another ("low-impact paintball" in "paintball") is that sport */
+  let A=acts;if(!A.length){const all=[...new Set(PKGS.filter(p=>!p.addon&&!p.membership).map(p=>String(p.activity||"").trim().toLowerCase()).filter(Boolean))];A=all.filter(a=>!all.some(b=>b!==a&&a.includes(b)));}
+  if(A.length&&A.length<=2){const t=A.join(" and ");d.n=t.charAt(0).toUpperCase()+t.slice(1);}});
 /* a day they are open but sell nothing on (groups by arrangement, or past a package's last date) carries no Book button: Book on a date
    opens that date, never another (23 Dec: messingham, ultimate-indoor, s51) */
 /* a date's times are its own sport's (23 Dec: yorkshire's airsoft skirmish showed the paintball times, from a clause "for paintball"):

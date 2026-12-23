@@ -1069,6 +1069,8 @@ body[data-screen="back"] .deskbar{display:flex}
   /* on the photograph the logo or the typed name stands on a plate like the menu button's (same paper, corners and height), so it
      reads on every slide; a logo the build already plates (logo-fit) keeps its own and gets no second one */
   body:is(:not([data-screen]),[data-screen="home"]) #head .mark.plated .brandmark{box-sizing:border-box;height:42px;padding:5px 8px;background-color:var(--sunk);background-origin:content-box;background-clip:padding-box;border-radius:var(--btn-radius,0)}
+  #head .mark.short .brandmark,#head .mark.short .brandname{display:none}
+  #head .mark .shortname{font-family:var(--display);font-weight:700;line-height:1.05;white-space:nowrap;color:var(--text);max-width:100%;overflow:hidden;text-overflow:clip}
   body:is(:not([data-screen]),[data-screen="home"]) #head .brandname{background:var(--sunk);color:var(--text);padding:.5em .6em .45em;border-radius:var(--btn-radius,0)}
   body:is(:not([data-screen]),[data-screen="home"]) .headcta .btn.primary{display:none}
   .hero.poster{min-height:calc(100svh - var(--chrome))}
@@ -1562,12 +1564,26 @@ body[data-screen]:not([data-screen="home"]) .livestrip{display:none}
 /* the next-dates cards (days.js .datecards > .datecard): a card's Book button sits at its foot, so a card whose label runs to two
    lines ("Next game day" beside "Sunday") still has its button on one line with the others (23 Dec, airsoft-plantation) */
 .datecards>.datecard{display:flex;flex-direction:column}
-.datecards>.datecard>.btn:last-child{margin-top:auto}
+.datecards>.datecard>.btn:last-child{margin-top:auto;order:99}
+/* 23 Dec: a template may fix the button's own gap with !important (daylight-poster: 16px), which beat margin-top:auto, so the "Next
+   game day" card's button sat 20px below its neighbours'. A spacer after the content takes the card's spare height instead: the
+   button keeps the template's own gap and every button in the row ends on one line */
+.datecards>.datecard:has(>.btn:last-child)::after{content:"";order:98;flex:1 0 0;min-height:0}
 
 /* 23 Dec: a toast is a message over the screen, wherever the template put #bkToast (the new templates carry no toast style, so it sat in
    the page flow 1,500px down and every message looked dead) */
 .bk-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(8px);z-index:70;background:#F2ECE3;color:#1A1412;font-size:12.5px;line-height:1.4;padding:10px 16px;border-radius:2px;border-left:4px solid currentColor;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:min(92vw,560px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .bk-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 23 Dec (camo-cqb-arena): My account's two cards side by side at desktop ("Next booking", "On file") are one height with their last
+   line on one line, whatever each holds (the template's split sets them at the top, so a member's extra line made one 7px taller) */
+section[data-screen="account"] .split>.stack{align-self:stretch;display:flex;flex-direction:column}
+section[data-screen="account"] .split>.stack>.card:last-child{flex:1 1 auto;display:flex;flex-direction:column}
+/* the card's spare height goes between its words and its last row of buttons (a spacer, so the row keeps its own gap) */
+section[data-screen="account"] .split>.stack>.card:last-child>:is(.btn,button,.row:has(.btn,button)):not(:has(~ :is(.btn,button,.row:has(.btn,button)))),
+section[data-screen="account"] .split>.stack>.card:last-child>:is(.btn,button,.row:has(.btn,button)):not(:has(~ :is(.btn,button,.row:has(.btn,button)))) ~ *{order:2}
+section[data-screen="account"] .split>.stack>.card:last-child::after{content:"";order:1;flex:1 0 0}
+section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}   /* the entry pass opens above the buttons, so they stay on the card's foot */
 </style>
 <style>
 /* ---- part: proposal.css ----
@@ -2271,7 +2287,7 @@ body[data-screen]:not([data-screen="home"]) .livestrip{display:none}
     </div>
     <p style="margin-top:18px;font-family:var(--mono);font-size:13px"><a href="https://app.tryampd.com/demo/try/cff02639af634deaa5c25de6e2a1f1e0" target="_blank" rel="noopener">Console: try it, no sign-in</a></p>
     <div class="legal">
-      <span>Design proposal by Ampd for discussion with you at Battlelands, built 23 Dec 2026 03:00. Facts with a source were read from battlelands.co.uk; anything tagged Example is a sample. A generated picture says so on the picture. Not the live site. No live payments.</span>
+      <span>Design proposal by Ampd for discussion with you at Battlelands, built 23 Dec 2026 08:50. Facts with a source were read from battlelands.co.uk; anything tagged Example is a sample. A generated picture says so on the picture. Not the live site. No live payments.</span>
       <span class="mono">tryampd.com</span>
     </div>
   </div>
@@ -2769,7 +2785,22 @@ document.addEventListener("click",e=>{const b=e.target.closest(".btn");if(!b||re
   {const bm=document.getElementById("brandmark");const u=(getComputedStyle(document.documentElement).getPropertyValue("--logo").match(/url\(["']?([^"')]+)["']?\)/)||[])[1];
     if(bm&&/^(transparent|rgba\(0, 0, 0, 0\))$/.test(getComputedStyle(bm).backgroundColor)&&bm.closest(".mark"))bm.closest(".mark").classList.add("plated");
     if(bm&&u){const im=new Image();im.onload=()=>{if(!im.naturalHeight)return;const cs=getComputedStyle(bm),px=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),py=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
-      const h=(bm.getBoundingClientRect().height||48)-py;bm.style.width=Math.round(Math.min(170,Math.max(h,h*im.naturalWidth/im.naturalHeight))+px)+"px";};im.src=u;}}
+      const h=(bm.getBoundingClientRect().height||48)-py;bm.style.width=Math.round(Math.min(170,Math.max(h,h*im.naturalWidth/im.naturalHeight))+px)+"px";bm.dataset.ratio=im.naturalWidth/im.naturalHeight;bm.dataset.home=bm.style.width;fitHead();};im.src=u;}
+    /* inner screens on a phone: the mark, Book and Menu stay on one row. The logo scales down to the room left beside the
+       buttons, never below a readable height; past that the short name stands in its place. The home screen is left as it is */
+    function fitHead(){const head=document.getElementById("head"),row=head&&head.querySelector(".headrow"),mark=row&&row.querySelector(".mark"),cta=row&&row.querySelector(".headcta"),burger=document.getElementById("burger");
+      if(!mark||!cta)return;const sn=mark.querySelector(".shortname");if(sn)sn.remove();mark.classList.remove("short");
+      if(bm){bm.style.height="";if(bm.dataset.home)bm.style.width=bm.dataset.home;}
+      const sc=document.body.dataset.screen;if(!sc||sc==="home"||!burger||getComputedStyle(burger).display==="none")return;
+      const oneRow=()=>cta.getBoundingClientRect().top<mark.getBoundingClientRect().bottom-4;if(oneRow())return;
+      if(bm&&bm.dataset.ratio&&!mark.querySelector(".brandname")){const ratio=+bm.dataset.ratio,w0=bm.getBoundingClientRect().width;
+        for(let h=bm.getBoundingClientRect().height;h>=24;h-=1){bm.style.height=h+"px";bm.style.width=Math.min(w0,Math.round(h*ratio))+"px";if(oneRow())return;}
+        bm.style.height="";bm.style.width=bm.dataset.home||"";}
+      const name=String((CONFIG.business&&(CONFIG.business.short||CONFIG.business.name))||"").trim();if(!name)return;
+      mark.classList.add("short");const t=document.createElement("span");t.className="shortname";t.textContent=name;mark.insertBefore(t,mark.firstChild);
+      for(let fs=20;fs>=14;fs-=1){t.style.fontSize=fs+"px";if(oneRow())return;}
+      t.style.whiteSpace="normal";for(let fs=20;fs>=14;fs-=1){t.style.fontSize=fs+"px";if(oneRow())return;}}
+    addEventListener("resize",fitHead);new MutationObserver(fitHead).observe(document.body,{attributes:true,attributeFilter:["data-screen"]});fitHead();}
   /* the zones: the site's own list of its ground, one name per stop */
   document.querySelectorAll("[data-zones]").forEach((el)=>{const ws=el.textContent.split(/\s*[,;]\s*/).map((w)=>w.trim().replace(/\.$/,"")).filter(Boolean);if(ws.length)el.innerHTML=ws.map((w)=>w.split(/\s+/).map((x)=>"<span>"+esc(x)+"</span>").join("")+'<i aria-hidden="true"></i>').join("");});
   /* the next dates: the day of the month as a numeral of its own, kept a word apart so the date still reads as one line */
@@ -3340,7 +3371,10 @@ if(PKGS.length&&realDates().length&&PKGS.some(p=>priceOf(p)&&!p.addon&&!pkgDated
 /* the booking opens on the first date something can be booked on */
 /* a card titled only "Date" says what is on that day instead: "Paintball", "Paintball and laser tag" (23 Dec: adventures-wales, npf) */
 DATES.forEach(d=>{if(d.n!==DLBL.day||DLBL.day!=="Date"||d.none)return;const acts=[...new Set(pkgsOn(d).filter(p=>!p.addon&&!p.membership).map(p=>String(p.activity||"").trim()).filter(Boolean))];
-  if(acts.length&&acts.length<=2){const t=acts.join(" and ");d.n=t.charAt(0).toUpperCase()+t.slice(1);}});
+  /* a day with no package of its own (every package "by booking", messingham) takes the sports of the business's own packages; a sport
+     inside another ("low-impact paintball" in "paintball") is that sport */
+  let A=acts;if(!A.length){const all=[...new Set(PKGS.filter(p=>!p.addon&&!p.membership).map(p=>String(p.activity||"").trim().toLowerCase()).filter(Boolean))];A=all.filter(a=>!all.some(b=>b!==a&&a.includes(b)));}
+  if(A.length&&A.length<=2){const t=A.join(" and ");d.n=t.charAt(0).toUpperCase()+t.slice(1);}});
 /* a day they are open but sell nothing on (groups by arrangement, or past a package's last date) carries no Book button: Book on a date
    opens that date, never another (23 Dec: messingham, ultimate-indoor, s51) */
 /* a date's times are its own sport's (23 Dec: yorkshire's airsoft skirmish showed the paintball times, from a clause "for paintball"):
@@ -3769,10 +3803,13 @@ if(PKG.length){
   const list=document.createElement("div");list.id="pkgRows";list.className="pkg-rows";
   list.innerHTML=PKG.map(p=>'<div class="ticket pkg" data-pkg="'+H(p.key)+'"><div><h4>'+H(p.name)+(p.sample?' <span class="ex-tag">Example</span>':'')+'</h4>'
     +'<p class="small muted">'+H([p.includes,p.duration,p.group,p.ages].filter(Boolean).join(" · "))+'</p></div>'
-    +(p.price===null?'<div class="row" style="gap:14px"><span class="pr">Ask for a price</span>'+askLink()+'</div>'
+    +(p.price===null?'<div class="row ask-row" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><span class="pr">Ask for a price</span>'+askLink()+'</div>'
       :'<div class="row" style="gap:14px"><span class="pr">'+(p.from?'From ':'')+gbp2(p.price)+(p.unit?' <small>'+H(p.unit)+'</small>':'')+'</span><div class="stepper" data-pkg="'+H(p.key)+'"><button data-d="-1" aria-label="fewer">&minus;</button><output>'+state.pq[p.key]+'</output><button data-d="1" aria-label="more">+</button></div></div>')
     +'</div>').join("");
   if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(list,anchor);
+  /* the Ask button sits under "Ask for a price" on the side the words are set from (right on a desktop ticket, left on a phone) */
+  const askAlign=()=>list.querySelectorAll(".ask-row").forEach(r=>{const pr=r.querySelector(".pr"),ta=pr?getComputedStyle(pr).textAlign:"";r.style.justifyContent=/right|end/.test(ta)?"flex-end":ta==="center"?"center":"flex-start";});
+  askAlign();addEventListener("resize",askAlign);
   const pkgOf=k=>PKG.find(p=>p.key===k);
   const people=p=>p.addon?0:p.per_player?state.pq[p.key]:state.pq[p.key]*(p.group_size||p.min_group||1);
   players=function(){if(DATES[state.date]&&DATES[state.date].dep)return state.q.walkon;return PKG.reduce((a,p)=>a+(p.price===null?0:people(p)),0);};

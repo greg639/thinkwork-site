@@ -274,7 +274,83 @@ body .hs-proposed-chip{white-space:normal}
 .collect label{margin-top:2px}
 .cmsg-echo{font-style:italic;color:var(--ink-2);margin:8px 0 0}
 .be-card{display:block;font-style:italic;opacity:.85;margin-top:2px}
-</style>
+/*restyle*/:root{--claret:#5B726D;--claret-deep:#475855;--claret-hi:#6B8680;--brand-light:#8DA4A1;--bone:#FFFFFF;--bone-2:#F2F2F2;--card:#FFFFFF;--on:#FBF6EE;}
+.site{display:flex;flex-direction:column}
+.site>.band{order:1}
+.site>.craft,.site>#reviews,.site>.visit,.site>.foot,.site>.foot~*{order:2}
+@media(max-width:760px){.site>.foot{padding-bottom:110px}}
+.brand:not(.has-logo){line-height:1.05}
+.brand .n{line-height:1.05}
+.brand .s{line-height:1.4}
+.mcta .btn{text-align:center}
+@media(max-width:760px){
+.shop-head .note{text-align:left;max-width:none}
+.strip .wrap{display:grid;grid-template-columns:1fr 1fr;justify-items:start;align-items:start;gap:9px 18px;padding:18px;font-size:13px;letter-spacing:.06em}
+.strip .dot{display:none}
+.strip .wrap>span:last-child:nth-child(4n+1){grid-column:1/-1}
+}
+.prod .ph.txt,.prod .phwrap:has(.ph.txt){display:none}
+.prod .phwrap{position:relative}
+.brand .logo{display:block;height:56px;width:auto;max-width:210px;object-fit:contain}
+.brand.keep-name .logo{height:60px}
+.brand.keep-name .n{font-size:clamp(17px,4.6vw,24px);line-height:1.05;max-width:13ch}
+.brand .logo.chip{background:#fff;padding:5px 9px;border-radius:7px;height:60px}
+.brand .logo.chip-dark{background:var(--claret);padding:5px 9px;border-radius:7px;height:60px}
+.brand.has-logo .n,.brand.has-logo .s{display:none}
+.brand.has-logo.keep-name{display:flex;flex-direction:row;align-items:center;gap:10px}
+.drawer:not(.on){box-shadow:none}
+.brand.has-logo.keep-name .n{display:block}
+
+.L-daylight .hdr{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
+.L-daylight .hdr .brand .n{color:var(--claret)}.L-daylight .hdr .brand .s{color:var(--muted)}
+.L-daylight .hdr .nav a{color:var(--ink-2)}
+.site.L-daylight .hdr .cart-btn{background:var(--claret);color:#fff}
+.site.L-daylight .hdr .cart-btn .count{background:#fff;color:var(--claret)}
+.L-daylight .hero{display:block;min-height:0;background:var(--bone);color:var(--ink);padding-top:clamp(12px,2vw,26px)}
+.L-daylight .hero-media{position:relative;inset:auto;z-index:0;height:clamp(230px,40vh,600px);margin:0 clamp(12px,3vw,40px);border-radius:22px}
+.L-daylight .hero-media img{animation:none;transform:none}
+.L-daylight .hero-scrim{display:none}
+.L-daylight .hero .wrap{padding-top:clamp(26px,4vw,48px);padding-bottom:clamp(36px,6vw,72px)}
+.L-daylight .hero .eyebrow{color:var(--sage);margin-bottom:14px}
+@media(min-width:900px){.L-daylight .hero .eyebrow{margin-bottom:30px}}
+.L-daylight .hero h1{color:var(--claret);text-shadow:none;font-size:clamp(40px,7vw,92px);max-width:16ch}
+.L-daylight .hero .lead{color:var(--ink-2);font-style:normal}
+.L-daylight .hero .btn-gold{background:var(--claret);color:#fff}
+.L-daylight .hero .btn-line{color:var(--ink);border-color:var(--line)}
+.L-daylight .hero-trust .s{color:var(--claret)}.L-daylight .hero-trust{color:var(--muted)}.L-daylight .hero-trust b{color:var(--ink)}
+@media(min-width:900px){.L-daylight .hero{display:grid;grid-template-columns:1fr 1fr;padding-top:0;align-items:center}
+ .L-daylight .hero-media{grid-column:2;grid-row:1;height:auto;min-height:min(78vh,760px);align-self:stretch;margin:0;border-radius:0 0 0 32px}
+ .L-daylight .hero .wrap{grid-column:1;grid-row:1;padding-left:max(48px,calc((100vw - var(--maxw))/2 + 48px));padding-right:40px}}
+.L-daylight .strip{background:var(--bone-2);color:var(--ink-2)}
+.L-daylight .prod{border-radius:16px;border-color:transparent;box-shadow:0 10px 30px -22px rgba(30,25,20,.45)}
+.L-daylight .prod .ph{border-radius:16px 16px 0 0}
+.L-daylight .sec.bone2{background:var(--bone)}
+.L-daylight .band{min-height:0;display:block;color:var(--ink);background:var(--bone-2);padding:clamp(20px,3vw,36px) 0 0}
+.L-daylight .band .bg{position:relative;inset:auto;height:clamp(240px,44vh,520px);margin:0 clamp(12px,3vw,40px);border-radius:22px;transform:none!important}
+.L-daylight .band .sc{display:none}
+.L-daylight .band .eyebrow{color:var(--sage)}.L-daylight .band .lead{color:var(--ink-2);font-style:normal}
+.L-daylight .band .prov .p .n{color:var(--claret)}.L-daylight .band .prov .p .l{color:var(--muted)}
+.L-daylight .sec.dark.craft{background:var(--bone);color:var(--ink)}
+.L-daylight .craft .body{color:var(--ink-2)}.L-daylight .craft .eyebrow{color:var(--sage)}
+.L-daylight .frame{border-radius:22px;border:0}
+.L-daylight #reviews.sec.claret{background:var(--bone-2);color:var(--ink)}
+.L-daylight #reviews .eyebrow{color:var(--sage)}
+.L-daylight .rev{background:var(--card);border:0;border-radius:16px}
+.L-daylight .rev p{color:var(--ink-2)}.L-daylight .rev .who{color:var(--muted)}
+.L-daylight .rev-top .cnt{color:var(--muted)}
+.L-daylight #reviews{--tint:var(--muted)}.L-daylight .rev-top .rate,.L-daylight .rev-top .stars,.L-daylight .rev .st{color:var(--claret)}
+
+@media(max-width:760px){
+.hdr .wrap{gap:12px}
+.hdr .brand{min-width:0;flex:0 1 auto}
+.hdr .brand .n{white-space:normal;font-size:clamp(17px,5.4vw,22px)}
+.hdr .brand.keep-name .n{font-size:clamp(14px,4.2vw,17px)}
+.hdr .cart-btn{flex:none}
+.L-editorial .hero-media{aspect-ratio:auto;height:44vh}
+}
+.site .claret .eyebrow,.L-market .hero .eyebrow,.L-market .hero-trust .s,.L-classic .hero .eyebrow,.L-classic .hero-trust .s,.L-classic #reviews .rate,.L-classic #reviews .st{color:var(--on)}
+@media(min-width:900px){.site .hero .eyebrow{margin-bottom:32px}.site .shop-head .eyebrow{margin-bottom:18px}}
+/*/restyle*/</style>
 <!-- ThinkWork mark: this is a mock. Replace with the client's own icon
      on the day it goes live by setting assets.favicon in the config. -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%2316150f%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%2214%22%20height%3D%2214%22%20fill%3D%22%23f2b705%22%20stroke%3D%22%23f4f0e6%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E">
@@ -478,7 +554,7 @@ body.tw-device-mob #tw-app, body.tw-device-mob #tw-backend{background:#e8e6de; m
 <div id="tw-app">
 
 
-<div class="site">
+<div class="site L-daylight">
 
 <div class="notice"><div class="wrap">
   <span><b>Design concept</b> for Loveland’s Flowers, built by <b>ThinkWork</b>. Not the live website.</span>

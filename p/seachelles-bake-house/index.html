@@ -267,7 +267,90 @@ body .hs-proposed-chip{white-space:normal}
 .xm-foot{color:rgba(255,255,255,.88)}
 .band .sc{background:linear-gradient(90deg,rgba(14,12,10,.9),rgba(14,12,10,.78) 55%,rgba(14,12,10,.66))}
 .band .prov .p .l{color:#EDE6DA}
-</style>
+/*restyle*/:root{--gold:#CF917E;--on:#E5C2B8;}
+.site{display:flex;flex-direction:column}
+.site>.band{order:1}
+.site>.craft,.site>#reviews,.site>.visit,.site>.foot,.site>.foot~*{order:2}
+@media(max-width:760px){.site>.foot{padding-bottom:110px}}
+.brand:not(.has-logo){line-height:1.05}
+.brand .n{line-height:1.05}
+.brand .s{line-height:1.4}
+.mcta .btn{text-align:center}
+@media(max-width:760px){
+.shop-head .note{text-align:left;max-width:none}
+.strip .wrap{display:grid;grid-template-columns:1fr 1fr;justify-items:start;align-items:start;gap:9px 18px;padding:18px;font-size:13px;letter-spacing:.06em}
+.strip .dot{display:none}
+.strip .wrap>span:last-child:nth-child(4n+1){grid-column:1/-1}
+}
+.prod .ph.txt,.prod .phwrap:has(.ph.txt){display:none}
+.prod .phwrap{position:relative}
+.brand .logo{display:block;height:56px;width:auto;max-width:210px;object-fit:contain}
+.brand.keep-name .logo{height:60px}
+.brand.keep-name .n{font-size:clamp(17px,4.6vw,24px);line-height:1.05;max-width:13ch}
+.brand .logo.chip{background:#fff;padding:5px 9px;border-radius:7px;height:60px}
+.brand .logo.chip-dark{background:var(--claret);padding:5px 9px;border-radius:7px;height:60px}
+.brand.has-logo .n,.brand.has-logo .s{display:none}
+.brand.has-logo.keep-name{display:flex;flex-direction:row;align-items:center;gap:10px}
+.drawer:not(.on){box-shadow:none}
+.brand.has-logo.keep-name .n{display:block}
+
+.L-editorial .hdr{background:var(--bone);color:var(--ink);border-bottom:1px solid var(--ink)}
+.L-editorial .hdr .brand .n{color:var(--ink)}.L-editorial .hdr .brand .s{color:var(--muted)}
+.L-editorial .hdr .nav a{color:var(--ink-2)}
+.site.L-editorial .hdr .cart-btn{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.site.L-editorial .hdr .cart-btn .count{background:var(--claret);color:#fff}
+.L-editorial .hero{display:grid;grid-template-columns:1fr;min-height:0;background:var(--bone);color:var(--ink);
+  padding:clamp(24px,4vw,56px) clamp(18px,4.5vw,48px) clamp(36px,5vw,64px);gap:0 clamp(24px,4vw,64px);max-width:var(--maxw);margin:0 auto;width:100%}
+.L-editorial .hero .wrap{display:contents}
+.L-editorial .hero .eyebrow{order:1;color:var(--claret);margin-bottom:12px}
+.L-editorial .hero h1{order:2;color:var(--ink);text-shadow:none;font-size:clamp(44px,8.5vw,110px);max-width:none;margin-bottom:22px}
+.L-editorial .hero-media{order:3;position:relative;inset:auto;z-index:0;aspect-ratio:4/5;max-height:70vh;margin-bottom:24px;border:1px solid var(--ink)}
+.L-editorial .hero-media img{animation:none;transform:none}
+.L-editorial .hero-scrim{display:none}
+.L-editorial .hero .lead{order:4;color:var(--ink-2);font-style:normal;font-size:18px}
+.L-editorial .hero-trust .s{color:var(--claret)}.L-editorial .hero-actions{order:5}.L-editorial .hero-trust{order:6;color:var(--muted)}.L-editorial .hero-trust b{color:var(--ink)}
+.L-editorial .hero .btn-gold{background:var(--ink);color:var(--bone)}
+.L-editorial .hero .btn-line{color:var(--ink);border-color:var(--ink)}
+@media(min-width:900px){
+ .L-editorial .hero{grid-template-columns:1fr 1.12fr;align-content:center;max-width:none;padding:0 0 0 max(48px,calc((100vw - var(--maxw))/2 + 48px));min-height:min(80vh,780px)}
+ .L-editorial .hero-media{grid-column:2;grid-row:1/8;aspect-ratio:auto;max-height:none;height:100%;margin:0;border:0;border-left:1px solid var(--ink)}
+ .L-editorial .hero .eyebrow{margin-top:48px;margin-bottom:26px}.L-editorial .hero-trust{margin-bottom:48px}
+}
+.L-editorial .strip{background:var(--bone);color:var(--ink);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.L-editorial .strip .dot{background:var(--claret)}
+.L-editorial .sec.bone2{background:var(--bone)}
+.L-editorial .prod{border:0;border-radius:0;background:transparent}
+.L-editorial .prod .ph{border:1px solid var(--ink)}
+.L-editorial .prod .body{padding:14px 0 0}
+.L-editorial .prod .buy{border-top:1px solid var(--ink)}
+@media(max-width:560px){.L-editorial .grid{grid-template-columns:1fr 1fr;gap:18px 14px}.L-editorial .prod h3{font-size:17px}
+ .L-editorial .prod .desc{display:none}.L-editorial .prod .buy{flex-direction:column;align-items:flex-start}}
+.L-editorial .band{min-height:0;display:block;background:var(--bone-2);color:var(--ink);padding:clamp(24px,4vw,48px) clamp(18px,4.5vw,48px) 0}
+.L-editorial .band .bg{position:relative;inset:auto;height:clamp(240px,46vh,560px);border:1px solid var(--ink);transform:none!important}
+.L-editorial .band .sc{display:none}
+.L-editorial .band .eyebrow{color:var(--claret)}.L-editorial .band .lead{color:var(--ink-2);font-style:normal}
+.L-editorial .band .prov .p .n{color:var(--ink)}.L-editorial .band .prov .p .l{color:var(--muted)}
+.L-editorial .sec.dark.craft{background:var(--bone);color:var(--ink);border-top:1px solid var(--ink)}
+.L-editorial .craft .body{color:var(--ink-2)}.L-editorial .craft .eyebrow{color:var(--claret)}
+.L-editorial .frame{border-radius:0;border:1px solid var(--ink)}
+.L-editorial #reviews.sec.claret{background:var(--bone);color:var(--ink);border-top:1px solid var(--ink)}
+.L-editorial #reviews .eyebrow{color:var(--claret)}
+.L-editorial .rev{background:transparent;border:0;border-top:1px solid var(--ink);border-radius:0;padding:20px 0}
+.L-editorial .rev p{color:var(--ink);font-family:var(--disp);font-style:normal;font-size:20px}
+.L-editorial .rev .who{color:var(--muted)}.L-editorial .rev-top .cnt{color:var(--muted)}
+.L-editorial #reviews{--tint:var(--muted)}.L-editorial .rev-top .rate,.L-editorial .rev-top .stars,.L-editorial .rev .st{color:var(--claret)}
+
+@media(max-width:760px){
+.hdr .wrap{gap:12px}
+.hdr .brand{min-width:0;flex:0 1 auto}
+.hdr .brand .n{white-space:normal;font-size:clamp(17px,5.4vw,22px)}
+.hdr .brand.keep-name .n{font-size:clamp(14px,4.2vw,17px)}
+.hdr .cart-btn{flex:none}
+.L-editorial .hero-media{aspect-ratio:auto;height:44vh}
+}
+.site .claret .eyebrow,.L-market .hero .eyebrow,.L-market .hero-trust .s,.L-classic .hero .eyebrow,.L-classic .hero-trust .s,.L-classic #reviews .rate,.L-classic #reviews .st{color:var(--on)}
+@media(min-width:900px){.site .hero .eyebrow{margin-bottom:32px}.site .shop-head .eyebrow{margin-bottom:18px}}
+.site .btn-gold{color:#1d1606}/*/restyle*/</style>
 <!-- ThinkWork mark: this is a mock. Replace with the client's own icon
      on the day it goes live by setting assets.favicon in the config. -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%2316150f%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%2214%22%20height%3D%2214%22%20fill%3D%22%23f2b705%22%20stroke%3D%22%23f4f0e6%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E">
@@ -471,7 +554,7 @@ body.tw-device-mob #tw-app, body.tw-device-mob #tw-backend{background:#e8e6de; m
 <div id="tw-app">
 
 
-<div class="site">
+<div class="site L-editorial">
 
 <div class="notice"><div class="wrap">
   <span><b>Design concept</b> for Seachelles Bake House, built by <b>ThinkWork</b>. Not the live website.</span>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html data-arrange="multi-a" lang="en-GB">
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
@@ -482,53 +482,53 @@ body.grade #app img:not(.brandmark):not(.foot-mark):not([class*=mark]):not(.hero
 #app img:not(.brandmark):not(.foot-mark):not([class*=mark]){filter:var(--photo-grade,none)}
 
 /* ---------- the opening: your own photographs wipe across one half, the headline set big on the other ---------- */
-.hero{--hold:6s;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);min-height:clamp(600px,calc(100svh - var(--bar-h,0px) - 66px),980px);border-bottom:1px solid var(--line);background:var(--bg)}
-.hero .photo{grid-column:2;grid-row:1;position:relative;overflow:hidden;background:var(--surface-2)}
-.hero .stage{position:absolute;inset:0;overflow:hidden}
-.hero .stage img.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 45%);filter:var(--photo-grade,none);clip-path:inset(0 0 0 100%);will-change:clip-path,transform;
+.esplit{--hold:6s;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);min-height:clamp(600px,calc(100svh - var(--bar-h,0px) - 66px),980px);border-bottom:1px solid var(--line);background:var(--bg)}
+.esplit .photo{grid-column:2;grid-row:1;position:relative;overflow:hidden;background:var(--surface-2)}
+.esplit .stage{position:absolute;inset:0;overflow:hidden}
+.esplit .stage img.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 45%);filter:var(--photo-grade,none);clip-path:inset(0 0 0 100%);will-change:clip-path,transform;
   animation:es-wipe-4 calc(var(--hold)*4) linear infinite;animation-delay:var(--at,0s)}
-.hero .stage.n3 img.slide{animation-name:es-wipe-3;animation-duration:calc(var(--hold)*3)}
-.hero .stage.n5 img.slide{animation-name:es-wipe-5;animation-duration:calc(var(--hold)*5)}
+.esplit .stage.n3 img.slide{animation-name:es-wipe-3;animation-duration:calc(var(--hold)*3)}
+.esplit .stage.n5 img.slide{animation-name:es-wipe-5;animation-duration:calc(var(--hold)*5)}
 /* each picture wipes in from the right over the one before, holds with a slow push-in, then steps behind the next */
 @keyframes es-wipe-3{0%{clip-path:inset(0 0 0 100%);z-index:3;transform:scale(1.001);animation-timing-function:var(--ease)}5%{clip-path:inset(0 0 0 0);z-index:3;animation-timing-function:linear}33.32%{z-index:3}33.34%{z-index:2}38.3%{clip-path:inset(0 0 0 0);z-index:2;transform:scale(1.08)}38.31%{clip-path:inset(0 0 0 100%);z-index:1;transform:scale(1)}100%{clip-path:inset(0 0 0 100%);z-index:1;transform:scale(1)}}
 @keyframes es-wipe-4{0%{clip-path:inset(0 0 0 100%);z-index:3;transform:scale(1.001);animation-timing-function:var(--ease)}3.75%{clip-path:inset(0 0 0 0);z-index:3;animation-timing-function:linear}24.99%{z-index:3}25%{z-index:2}28.75%{clip-path:inset(0 0 0 0);z-index:2;transform:scale(1.08)}28.76%{clip-path:inset(0 0 0 100%);z-index:1;transform:scale(1)}100%{clip-path:inset(0 0 0 100%);z-index:1;transform:scale(1)}}
 @keyframes es-wipe-5{0%{clip-path:inset(0 0 0 100%);z-index:3;transform:scale(1.001);animation-timing-function:var(--ease)}3%{clip-path:inset(0 0 0 0);z-index:3;animation-timing-function:linear}19.99%{z-index:3}20%{z-index:2}23%{clip-path:inset(0 0 0 0);z-index:2;transform:scale(1.08)}23.01%{clip-path:inset(0 0 0 100%);z-index:1;transform:scale(1)}100%{clip-path:inset(0 0 0 100%);z-index:1;transform:scale(1)}}
 /* the accent rides the edge of every wipe: one line, once a picture */
-.hero .wipe{position:absolute;top:0;bottom:0;left:100%;width:3px;margin-left:-1px;background:var(--rule);z-index:6;pointer-events:none;animation:es-line var(--hold) linear infinite}
+.esplit .wipe{position:absolute;top:0;bottom:0;left:100%;width:3px;margin-left:-1px;background:var(--rule);z-index:6;pointer-events:none;animation:es-line var(--hold) linear infinite}
 @keyframes es-line{0%{left:100%;opacity:1;animation-timing-function:var(--ease)}15%{left:0;opacity:1}15.01%{opacity:0}100%{left:0;opacity:0}}
-.hero .stage canvas.rain{display:none}
+.esplit .stage canvas.rain{display:none}
 /* the second cover on a large screen: a small picture keeps its own size, centred in its half, never stretched */
-.open-half.half-cap .hero .photo{align-self:center;justify-self:center;width:min(100%,var(--hmw));aspect-ratio:var(--har);max-height:calc(100% - 48px);margin-block:24px}
-.hero .stage.still img.slide{animation:none;clip-path:none}
-.hero .stage.still img.slide~img.slide{display:none}
-.hero .stage.still~.wipe{display:none}
-.hero .stage video.film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 45%);opacity:0;transition:opacity 1.2s linear;z-index:5;filter:var(--film-grade,none)}
-.hero .stage video.film.on{opacity:1}
+.open-half.half-cap .esplit .photo{align-self:center;justify-self:center;width:min(100%,var(--hmw));aspect-ratio:var(--har);max-height:calc(100% - 48px);margin-block:24px}
+.esplit .stage.still img.slide{animation:none;clip-path:none}
+.esplit .stage.still img.slide~img.slide{display:none}
+.esplit .stage.still~.wipe{display:none}
+.esplit .stage video.film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 45%);opacity:0;transition:opacity 1.2s linear;z-index:5;filter:var(--film-grade,none)}
+.esplit .stage video.film.on{opacity:1}
 /* the plate line on the picture: whose photograph it is, and which of the set */
-.hero .photocredit{position:absolute;z-index:7;left:auto;right:0;bottom:0;display:inline-flex;align-items:center;gap:10px;background:var(--bg);color:var(--text-2);font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:9px 14px 9px 12px;max-width:70%}
-.hero .photocredit:empty{display:none}
-.hero .photocredit::before{content:"";width:18px;height:2px;background:var(--rule);flex:none}
-.hero .count{position:absolute;z-index:7;left:0;bottom:0;background:var(--bg);color:var(--text);font-family:var(--display);font-size:22px;line-height:1;padding:9px 14px 7px;font-variant-numeric:tabular-nums}
-.hero .count i{font-style:normal;color:var(--text-3)}
+.esplit .photocredit{position:absolute;z-index:7;left:auto;right:0;bottom:0;display:inline-flex;align-items:center;gap:10px;background:var(--bg);color:var(--text-2);font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:9px 14px 9px 12px;max-width:70%}
+.esplit .photocredit:empty{display:none}
+.esplit .photocredit::before{content:"";width:18px;height:2px;background:var(--rule);flex:none}
+.esplit .count{position:absolute;z-index:7;left:0;bottom:0;background:var(--bg);color:var(--text);font-family:var(--display);font-size:22px;line-height:1;padding:9px 14px 7px;font-variant-numeric:tabular-nums}
+.esplit .count i{font-style:normal;color:var(--text-3)}
 /* the words: the page measure on the left, set on the paper */
-#app .hero>.wrap{grid-column:1;grid-row:1;width:auto;margin:0;position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;
+#app .esplit>.wrap{grid-column:1;grid-row:1;width:auto;margin:0;position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;
   padding-block:clamp(36px,7vh,96px);padding-right:clamp(28px,4.4cqi,80px);padding-left:max(var(--gut),calc((100cqi - 1160px) / 2 + var(--gut)))}
-.hero .copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
-.hero .place{display:flex;align-items:center;gap:14px;margin:0 0 clamp(18px,3vh,30px)}
-.hero .place::before{content:"";width:34px;height:2px;background:var(--rule);flex:none}
-.hero .place .eyebrow{color:var(--red-ink);letter-spacing:.24em}
-.hero h1{font-size:min(clamp(64px,9.6cqi,150px),15vh);line-height:.9;max-width:9ch;letter-spacing:-.02em}
-.hero h1 em{display:block;font-size:.34em;line-height:1.12;letter-spacing:-.005em;margin-top:.42em;max-width:19ch;color:var(--text-2)}
-.hero h1 .rb{background:transparent}
-.hero h1 .rt{position:relative}
+.esplit .copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.esplit .place{display:flex;align-items:center;gap:14px;margin:0 0 clamp(18px,3vh,30px)}
+.esplit .place::before{content:"";width:34px;height:2px;background:var(--rule);flex:none}
+.esplit .place .eyebrow{color:var(--red-ink);letter-spacing:.24em}
+.esplit h1{font-size:min(clamp(64px,9.6cqi,150px),15vh);line-height:.9;max-width:9ch;letter-spacing:-.02em}
+.esplit h1 em{display:block;font-size:.34em;line-height:1.12;letter-spacing:-.005em;margin-top:.42em;max-width:19ch;color:var(--text-2)}
+.esplit h1 .rb{background:transparent}
+.esplit h1 .rt{position:relative}
 .narrow-face :is(h1,h2,h1 em,h2 em,.wordmark,.tagband p,.datecard .dm .num,.pricecard .price,.memfig,.findus .addr,.figs b,.spread blockquote p,footer.site .masthead){letter-spacing:0}
-.hero .lede{margin-top:clamp(18px,3vh,30px);max-width:38ch;font-size:clamp(16px,1.3cqi,19px);color:var(--text-2)}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:clamp(22px,3.6vh,40px)}
-.hero .cta .btn.quiet{font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--text);padding:6px 0;min-height:0;border-bottom:1px solid var(--text);border-radius:0}
-.hero .contents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(28px,6vh,72px);border-top:1px solid var(--text);width:100%;max-width:520px}
-.hero .contents button{text-align:left;padding:12px 12px 0 0;display:flex;flex-direction:column;gap:2px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text-2);min-height:44px}
-.hero .contents button b{font-family:var(--display);font-weight:var(--dw);font-size:26px;letter-spacing:0;color:var(--text);line-height:1;font-variant-numeric:tabular-nums}
-.hero .contents button:hover b{color:var(--red-ink)}
+.esplit .lede{margin-top:clamp(18px,3vh,30px);max-width:38ch;font-size:clamp(16px,1.3cqi,19px);color:var(--text-2)}
+.esplit .cta{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:clamp(22px,3.6vh,40px)}
+.esplit .cta .btn.quiet{font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--text);padding:6px 0;min-height:0;border-bottom:1px solid var(--text);border-radius:0}
+.esplit .contents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(28px,6vh,72px);border-top:1px solid var(--text);width:100%;max-width:520px}
+.esplit .contents button{text-align:left;padding:12px 12px 0 0;display:flex;flex-direction:column;gap:2px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text-2);min-height:44px}
+.esplit .contents button b{font-family:var(--display);font-weight:var(--dw);font-size:26px;letter-spacing:0;color:var(--text);line-height:1;font-variant-numeric:tabular-nums}
+.esplit .contents button:hover b{color:var(--red-ink)}
 .phone-only{display:none}
 
 /* ---------- the pull-quote under the opening: the one full-width band in the accent, three short lines set big ---------- */
@@ -816,6 +816,24 @@ html.splat-done .hero .splat{animation:none}
   #app #pkgRows .ticket .pr{text-align:left}
   #app #pkgRows .ticket>.row>.stepper,#app #pkgRows .ticket>.row>.btn{justify-self:end}
 }
+/* ---- part: activities.css ----
+   The activity chooser (24 Dec): the booking's first question, the chips over a price list and over the dates.
+   Drawn by activities.js; only on a page whose business sells more than one activity. Colours are the template's own tokens. */
+.act-ask{margin:0 0 20px}
+.act-ask>.act-q{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.1;margin:0 0 12px;color:var(--text)}
+.act-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.act-opts button{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:76px;padding:13px 14px;text-align:left;border:2px solid var(--line-strong);border-radius:var(--btn-radius,8px);background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
+.act-opts button b{font-family:var(--display);font-weight:700;font-size:18px;line-height:1.1;overflow-wrap:anywhere}
+.act-opts button small{font-size:13px;line-height:1.3;color:var(--text-2)}
+.act-opts button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.act-opts button[aria-pressed="true"] small{color:var(--bg)}
+.act-opts button:focus-visible,.act-chips button:focus-visible{outline:3px solid var(--red-ink);outline-offset:2px}
+.act-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.act-chips button{min-height:44px;padding:9px 16px;border:2px solid currentColor;border-radius:var(--btn-radius,999px);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:15px;line-height:1.2;cursor:pointer}
+.act-chips button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.act-note{font-size:15px;color:var(--text-2);margin:14px 0 0}
+[data-act-off]{display:none!important}
+@container page (max-width:460px){.act-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .days{display:grid;gap:10px}
 .day{display:grid;grid-template-columns:110px 1fr 220px 150px;gap:18px;align-items:center;border:1px solid var(--line);background:var(--card-bg,var(--surface));padding:16px 18px}
 .day .date b{display:block;font-family:var(--display);font-weight:var(--dw);font-size:40px;line-height:.95}
@@ -912,25 +930,25 @@ body[data-screen="back"] .deskbar{display:flex}
 }
 /* the phone: the opening is the photograph, edge to edge; the words sit on paper ribbons over it */
 @container page (max-width:760px){
-  .hero{display:flex;flex-direction:column;min-height:max(560px,calc(100svh - var(--bar-h,0px) - var(--lead,0px) - var(--headh,57px)));border-bottom:0}
-  .hero .photo{position:absolute;inset:0;z-index:0}
-  #app .hero>.wrap{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-start;padding:22px var(--gut) 22px;padding-left:0}
-  .hero .copy{flex:1 1 auto;width:100%;justify-content:flex-start}
-  .hero .place{margin:0 0 16px;gap:0;background:var(--bg);padding:9px 14px 8px var(--gut)}
-  .hero .place::before{display:none}
-  .hero .place .eyebrow{font-size:10.5px;letter-spacing:.2em}
-  .hero h1{font-size:clamp(46px,14.6cqi,74px);line-height:1.06;max-width:none;letter-spacing:-.045em;padding-right:var(--gut)}
-  .hero h1 .rb{background:var(--bg);color:var(--text);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.02em .2em .04em var(--gut)}
-  .hero h1 em{font-size:.36em;line-height:1.5;margin-top:.3em;max-width:none;color:var(--text);letter-spacing:-.02em}
-  .hero h1 em .rb{padding:.1em .4em .1em var(--gut);font-style:normal}
-  .hero .lede,.hero .contents,.hero .cta .btn.quiet{display:none}
-  .hero .cta{margin-top:auto;padding:0 0 0 var(--gut);width:auto;align-self:flex-start}
-  .hero .cta .btn.primary{flex:0 1 auto;min-width:min(250px,100%)}
-  .hero .photocredit{display:none}
-  #app .hero>.wrap,.hero .copy{pointer-events:none}
-  .hero .copy>*{pointer-events:auto}
-  .hero .count{display:block;left:auto;right:var(--gut);top:auto;bottom:22px;position:absolute;font-size:18px;padding:9px 11px 7px}
-  .hero .wipe{display:none}
+  .esplit{display:flex;flex-direction:column;min-height:max(560px,calc(100svh - var(--bar-h,0px) - var(--lead,0px) - var(--headh,57px)));border-bottom:0}
+  .esplit .photo{position:absolute;inset:0;z-index:0}
+  #app .esplit>.wrap{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-start;padding:22px var(--gut) 22px;padding-left:0}
+  .esplit .copy{flex:1 1 auto;width:100%;justify-content:flex-start}
+  .esplit .place{margin:0 0 16px;gap:0;background:var(--bg);padding:9px 14px 8px var(--gut)}
+  .esplit .place::before{display:none}
+  .esplit .place .eyebrow{font-size:10.5px;letter-spacing:.2em}
+  .esplit h1{font-size:clamp(46px,14.6cqi,74px);line-height:1.06;max-width:none;letter-spacing:-.045em;padding-right:var(--gut)}
+  .esplit h1 .rb{background:var(--bg);color:var(--text);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.02em .2em .04em var(--gut)}
+  .esplit h1 em{font-size:.36em;line-height:1.5;margin-top:.3em;max-width:none;color:var(--text);letter-spacing:-.02em}
+  .esplit h1 em .rb{padding:.1em .4em .1em var(--gut);font-style:normal}
+  .esplit .lede,.esplit .contents,.esplit .cta .btn.quiet{display:none}
+  .esplit .cta{margin-top:auto;padding:0 0 0 var(--gut);width:auto;align-self:flex-start}
+  .esplit .cta .btn.primary{flex:0 1 auto;min-width:min(250px,100%)}
+  .esplit .photocredit{display:none}
+  #app .esplit>.wrap,.esplit .copy{pointer-events:none}
+  .esplit .copy>*{pointer-events:auto}
+  .esplit .count{display:block;left:auto;right:var(--gut);top:auto;bottom:22px;position:absolute;font-size:18px;padding:9px 11px 7px}
+  .esplit .wipe{display:none}
   .phone-only{display:block}
   .tagband p{font-size:clamp(26px,7.6cqi,34px);max-width:17ch}
   /* on a phone the dates and the prices run sideways under a thumb: the row fits the screen, each card fits the row */
@@ -962,18 +980,18 @@ body[data-screen="back"] .deskbar{display:flex}
   .memfig{font-size:clamp(88px,28cqi,128px)}
   .inkband .tallframe{aspect-ratio:4/5}
   footer.site .masthead{font-size:clamp(56px,19cqi,96px)}
-  .open-half .hero{--hph:clamp(220px,calc(48svh - var(--lead,0px) - var(--headh,57px)),420px);min-height:0;background:var(--text)}
-  .open-half .hero .photo{position:relative;inset:auto;height:var(--hph);flex:none}
-  .open-half #app .hero>.wrap{flex:none;padding:22px var(--gut) 28px;justify-content:flex-start;pointer-events:auto;position:static}
-  .open-half .hero .copy{position:static}
-  .open-half .hero .copy{justify-content:flex-start;pointer-events:auto}
-  .open-half .hero .place{position:absolute;left:0;top:var(--hph);transform:translateY(-100%);margin:0;z-index:8}
-  .open-half .hero h1{color:var(--bg);padding-right:0}
-  .open-half .hero h1 .rb,.open-half .hero h1 em .rb{background:transparent;color:var(--bg);padding:0}
-  .open-half .hero h1 em{color:var(--bg);opacity:.86;margin-top:.5em;line-height:1.25}
-  .open-half .hero .cta{margin-top:22px;padding:0}
-  .open-half .hero .count{top:calc(var(--hph) - 41px);bottom:auto}
-  .open-half .hero .count.up{top:14px}
+  .open-half .esplit{--hph:clamp(220px,calc(50svh - var(--lead,0px) - var(--headh,57px)),420px);min-height:0;background:var(--acc)}
+  .open-half .esplit .photo{position:relative;inset:auto;height:var(--hph);flex:none}
+  .open-half #app .esplit>.wrap{flex:none;padding:22px var(--gut) 28px;justify-content:flex-start;pointer-events:auto;position:static}
+  .open-half .esplit .copy{position:static}
+  .open-half .esplit .copy{justify-content:flex-start;pointer-events:auto}
+  .open-half .esplit .place{position:absolute;left:0;top:var(--hph);transform:translateY(-100%);margin:0;z-index:8}
+  .open-half .esplit h1{color:var(--acc-on);padding-right:0}
+  .open-half .esplit h1 .rb,.open-half .esplit h1 em .rb{background:transparent;color:var(--acc-on);padding:0}
+  .open-half .esplit h1 em{color:var(--acc-on);margin-top:.5em;line-height:1.25}
+  .open-half .esplit .cta{margin-top:22px;padding:0}
+  .open-half .esplit .count{top:calc(var(--hph) - 41px);bottom:auto}
+  .open-half .esplit .count.up{top:14px}
   /* the pictures run edge to edge on a phone, two to a row between the full-width ones */
   #app .collage{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:4px;margin-inline:calc(-1 * var(--gut))}
   #app .collage figure{grid-column:auto!important;grid-row:auto!important;aspect-ratio:3/4}
@@ -1030,10 +1048,10 @@ body[data-screen="back"] .deskbar{display:flex}
   .ribbon{padding:5px 12px;font-size:9.5px;letter-spacing:.1em}
 }
 @media (prefers-reduced-motion:reduce){
-  .hero .stage img.slide{animation:none;clip-path:inset(0 0 0 100%);transform:none}
-  .hero .stage img.slide:first-of-type{clip-path:none}
-  .hero .stage video.film{display:none}
-  .hero .wipe{display:none}
+  .esplit .stage img.slide{animation:none;clip-path:inset(0 0 0 100%);transform:none}
+  .esplit .stage img.slide:first-of-type{clip-path:none}
+  .esplit .stage video.film{display:none}
+  .esplit .wipe{display:none}
 }
 /* a business that publishes no membership: the pieces the shared scripts still need stay in the page, out of sight */
 .no-membership .mem-only{display:none!important}
@@ -1807,6 +1825,530 @@ section[data-screen="account"] .split>.stack>.card:last-child>:is(.btn,button,.r
 section[data-screen="account"] .split>.stack>.card:last-child>:is(.btn,button,.row:has(.btn,button)):not(:has(~ :is(.btn,button,.row:has(.btn,button)))) ~ *{order:2}
 section[data-screen="account"] .split>.stack>.card:last-child::after{content:"";order:1;flex:1 0 0}
 section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}   /* the entry pass opens above the buttons, so they stay on the card's foot */
+/* ---------- the four page plans: each has its own opening, its own way of showing dates and prices, its own rhythm ---------- */
+#app{--m:max(var(--gut),calc((100cqi - 1160px)/2 + var(--gut)))}
+:root{--acc:var(--red);--acc-on:var(--on-red);--acc-btn:var(--text)}
+#app [data-screen="home"] .eyebrow{font-size:12.5px;letter-spacing:.08em}
+.btn.primary{background:var(--btn-primary-bg,var(--acc));border-color:var(--btn-primary-border,var(--acc))}
+#app .band.inner{padding:0!important;border:0!important}
+.onacc{background:var(--acc);color:var(--acc-on)}
+.onacc .btn.primary{background:var(--acc-on);border-color:var(--acc-on);color:var(--acc-btn)}
+.onacc .btn.primary:hover{background:var(--text);border-color:var(--text);color:var(--bg)}
+#app [data-screen="home"] .sechead{border-top:0;padding-top:0;grid-template-columns:minmax(0,1fr)}
+#app [data-screen="home"] .sechead .eyebrow::before{display:none}
+#app [data-screen="home"] .sechead h2{margin-top:0!important}
+#app [data-screen="home"] h2 em{font-weight:300}
+.plate-credit{white-space:nowrap}
+.allbtn{margin:18px 0 0}
+.allbtn.none{display:none}
+.price .from{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.02em;line-height:1.2;text-transform:none;color:inherit;margin:0 0 2px}
+.act-words{font-size:16px;line-height:1.45;font-weight:600;margin:0 0 16px;max-width:46ch}
+
+body:not(.ph-on) #app #nextCards.ph-strip:not(:has(>.phtag)){padding-top:0!important}
+
+/* a list of prices: name and what is in it on the left, the figure and the button on the right */
+.plist{position:relative}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:18px 0 20px;border-top:1px solid var(--line)}
+.prow:first-of-type{border-top:0}
+#app .prow h3{font-family:var(--display);font-weight:700;font-size:clamp(20px,1.9cqi,26px);line-height:1.12;letter-spacing:-.005em;margin:0!important}
+.prow .price{grid-column:2;grid-row:1/3;align-self:start;text-align:right;font-family:var(--display);font-weight:var(--dw);font-size:clamp(38px,3.4cqi,54px);line-height:1;color:var(--text);margin:0;white-space:nowrap}
+.prow .price small{display:block;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:0;line-height:1.3;color:var(--text-2);margin-top:4px;white-space:normal;max-width:15ch;margin-left:auto}
+.prow .price.ask{font-size:17px;line-height:1.25;max-width:8ch;white-space:normal}
+.prow .inc{grid-column:1;grid-row:2/4;margin:4px 0 0;font-size:15px;line-height:1.42;color:var(--text-2)}
+.inc span{display:block}
+.prow .foot{grid-column:2;grid-row:3;justify-self:end;align-self:end;margin-top:8px}
+.prow:has(.foot a){row-gap:4px}
+.prow:has(.foot a) .inc{grid-row:2}
+.prow:has(.foot a) .foot{grid-column:1/-1;justify-self:start}
+.prow:not(:has(.foot .btn)) .inc{grid-row:2}
+.prow .foot .btn{min-height:44px;min-width:104px}
+.prow .foot:empty{display:none}
+
+/* dates as a timetable: the day of the month as the figure, one line to a date */
+#app .datecards.tt{display:block;margin:0;padding:0;overflow:visible}
+#app .tt .datecard{display:grid;grid-template-columns:78px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:14px;align-items:center;padding:14px 0;border:0;border-top:1px solid var(--line);background:transparent;overflow:visible}
+#app .tt .datecard::after{display:none}
+.tt .datecard .eyebrow,.tt .datecard .dn,.tt .datecard .dl{display:none}
+.tt .datecard .dm{grid-column:1;grid-row:1/3;display:block;margin:0;text-align:left;letter-spacing:.06em;font-size:11.5px;color:var(--text-2)}
+.tt .datecard .dm .num{display:block;font-size:52px;line-height:.95;letter-spacing:-.04em;margin-bottom:3px}
+.tt .datecard .dd{grid-column:2;grid-row:1;align-self:end;margin:0;font-size:21px;line-height:1.15}
+.tt .datecard .dt{grid-column:2;grid-row:2;align-self:start;margin:2px 0 0;font-size:13px;letter-spacing:0;min-height:0}
+.tt .datecard:not(:has(.dt:not(:empty))) .dd{grid-row:1/3;align-self:center}
+#app .tt .datecard>.btn:last-child{grid-column:3;grid-row:1/3;margin:0!important;min-height:44px;align-self:center}
+#app .tt .datecard.words{display:block;padding:6px 0 4px;border:0}
+.tt .datecard.words .dates-words{font-family:var(--display);font-size:clamp(27px,3cqi,38px);line-height:1.1;font-weight:700;margin:0 0 4px}
+#app .tt .datecard.words .btn{margin:16px 0 0!important;min-width:150px}
+
+/* ---- plan: the split ---- */
+[data-arrange="solo-a"] .esplit .contents{display:none}
+[data-arrange="solo-a"] .esplit>.wrap{background:var(--acc)}
+[data-arrange="solo-a"] .esplit h1 em,[data-arrange="solo-a"] .esplit .lede{color:var(--acc-on)}
+[data-arrange="solo-a"] .esplit .place{background:var(--bg);padding:9px 14px 8px}
+[data-arrange="solo-a"] .esplit .place::before{display:none}
+.dayspread{border-top:0!important}
+.dspread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:2px solid var(--text)}
+.dsdates,.dsprices{min-width:0}
+#app .dsdates.band.inner,.dsprices{padding:clamp(20px,3cqi,44px)!important}
+.dsprices{border-left:2px solid var(--text)}
+#app .dspread h2{font-size:clamp(34px,3.6cqi,54px);margin:0 0 12px!important}
+.dspread>.fold{grid-column:1/-1}
+.dspread>.fold .board{margin:0;border-width:1px 0 0}
+#app .tt .datecard.next{border-top:0;padding-top:4px}
+/* one column for the day of the month in every row, wide enough for the largest */
+#app .dspread .tt .datecard:not(.words){grid-template-columns:clamp(122px,12.4cqi,190px) minmax(0,1fr) auto}
+#app .dspread .tt .datecard.next .dm .num{font-size:clamp(96px,9.6cqi,150px);line-height:.86}
+#app .dspread .tt .datecard.next .dd{font-size:clamp(24px,2.3cqi,32px)}
+/* the one photograph across the page */
+.wide{position:relative}
+.wide figure{margin:0;position:relative;height:clamp(420px,74vh,760px);overflow:hidden;background:var(--surface-2)}
+.wide figure~figure{display:none}
+.wide figure img{width:100%;height:100%;object-fit:cover;display:block}
+.three{margin:0;padding:clamp(24px,3.4cqi,48px) var(--gut);font-family:var(--display);font-weight:var(--dw);font-size:clamp(28px,3.4cqi,52px);line-height:1.06;letter-spacing:-.02em}
+.three>*{display:block;text-wrap:balance}
+.three>*+*{margin-top:.28em}
+.three em{font-style:normal;font-weight:300}
+.wide .three{position:absolute;left:0;bottom:0;width:min(560px,46%);padding-left:max(var(--gut),calc((100cqi - 1160px)/2 + var(--gut)))}
+.wide.cap{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);background:var(--acc)}
+.wide.cap figure{width:var(--pw);max-width:62cqi;height:min(var(--ph),66vh)}
+.wide.cap .three{position:static;width:auto;align-self:center;padding-left:clamp(28px,4cqi,64px)}
+.wide:not(:has(figure)) .three{position:static;width:auto}
+
+/* ---- the finish: the address and the questions ---- */
+.finish{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-top:1px solid var(--line)}
+.fin{padding-block:clamp(48px,6cqi,88px);min-width:0}
+#app .finish .wrap{width:auto;margin:0;padding-inline:clamp(28px,4cqi,64px)}
+#app .finish .find .wrap{padding-left:max(var(--gut),calc((100cqi - 1160px)/2 + var(--gut)))}
+#app .finish .answers .wrap{padding-right:max(var(--gut),calc((100cqi - 1160px)/2 + var(--gut)))}
+.finish .addr{font-family:var(--display);font-weight:var(--dw);font-size:clamp(30px,3.2cqi,50px);line-height:1.06;letter-spacing:-.02em;margin:12px 0 0}
+.finish .kvs{border:0;margin-top:14px}
+.finish .kvs:not(:has(.kv)){display:none}
+.finish .kv b{white-space:normal}
+.finish .row{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+#app .finish h2{font-size:clamp(34px,3.6cqi,54px);margin:0 0 16px!important}
+.finish .answers{background:var(--surface)}
+#app .finish .faq summary{font-size:clamp(18px,1.5cqi,21px);padding-block:14px;min-height:48px}
+[data-arrange="duo-a"] .grpbtn,[data-arrange="multi-a"] .grpbtn{display:none}
+
+/* ---- plan: cover and calendar ---- */
+[data-arrange="solo-b"] body:is(:not([data-screen]),[data-screen="home"]) #head:has(img.crest) .wordmark{visibility:hidden}
+.cover{background:var(--acc);display:flex;flex-direction:column;min-height:min(calc(100svh - 68px),940px)}
+.mast{padding:14px var(--m) 12px;background:transparent}
+.issue{position:relative;z-index:1;display:flex;justify-content:space-between;gap:14px;margin:0 0 8px;padding-bottom:8px;border-bottom:2px solid var(--acc-on);font-size:13.5px;font-weight:600;line-height:1.3}
+.issue span:last-child{text-align:right;white-space:nowrap}
+.mast h1{font-size:15cqi;line-height:.88;letter-spacing:-.03em;margin:0;color:var(--acc-on)}
+.narrow-face .mast h1{letter-spacing:0}
+.mast h1 em{display:block;font-size:19px;font-size:max(18px,1.7cqi);line-height:1.3;letter-spacing:0;font-weight:400;margin-top:10px;color:var(--acc-on)}
+.mast h1 .nm{display:block;pointer-events:none}
+.mast h1 br,.cmast h1 br,.fplead h1 br{display:none}
+.cbody{position:relative;display:grid;grid-template-columns:calc(var(--m) + 400px) minmax(0,1fr);flex:1;min-height:300px}
+.cpic{margin:0;position:relative;grid-column:2;grid-row:1;overflow:hidden;background:var(--surface-2)}
+.cpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cover .copy{grid-column:1;grid-row:1;align-self:end;padding:22px 36px 28px var(--m);display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.cover .copy .btn.primary{background:var(--acc-on);border-color:var(--acc-on);color:var(--acc-btn)}
+.lines{margin:0;font-family:var(--display);line-height:1.1;letter-spacing:-.01em;color:var(--acc-on)}
+.lines>span{display:block}
+.lines i{font-style:normal}
+.lines>span+span{margin-top:11px;padding-top:11px;border-top:1px solid var(--acc-on)}
+.lines .l1{font-weight:var(--dw);font-size:min(clamp(28px,3cqi,46px),5.2vh)}
+.lines .l2,.lines .l3{font-weight:500;font-size:clamp(20px,1.8cqi,27px)}
+.seal{position:absolute;z-index:3;right:clamp(16px,4cqi,56px);top:-34px;width:clamp(116px,12cqi,168px);aspect-ratio:1;border-radius:50%;background:var(--text);color:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-8deg);margin:0;line-height:1.15;font-size:13.5px;font-weight:600}
+.seal[hidden]{display:none}
+.seal>*{pointer-events:none}
+.seal b{display:block;font-family:var(--display);font-weight:var(--dw);font-size:clamp(40px,4.2cqi,60px);line-height:.95;letter-spacing:-.03em}
+.calgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px clamp(32px,6cqi,96px);align-items:start}
+.calhead{grid-column:1/-1}
+#app .calhead h2{margin:10px 0 0!important}
+.calhead .lede{margin-top:10px;max-width:60ch;color:var(--text-2)}
+.cal{min-width:0}
+.cal[hidden]{display:none}
+.calgrid:has(.cal[hidden]) .caldates{grid-column:1/-1}
+.caltitle{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.2;margin:0 0 12px}
+.cald{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.cald .wd{font-size:12px;font-weight:700;text-align:center;padding:0 0 6px;color:var(--text-2)}
+.cald .c{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--surface);color:var(--text-2);font-family:var(--display);font-size:clamp(17px,2cqi,26px);line-height:1;font-weight:500;padding:0;border:0;border-radius:0}
+.cald .c.past{background:transparent}
+.cald .c small{font-family:var(--mono);font-size:11.5px;font-weight:700;line-height:1;margin-top:3px;letter-spacing:0}
+.cald .c.on{background:var(--acc);color:var(--acc-on);font-weight:var(--dw);font-size:clamp(24px,3cqi,40px);cursor:pointer;transition:transform .2s var(--ease)}
+.cald .c.on small{font-size:11.5px}
+.cald .c.on.first{background:var(--text);color:var(--bg)}
+.cald .c.on:hover{transform:scale(1.06);z-index:2}
+.cald .c.on:focus-visible{outline:3px solid var(--text);outline-offset:2px;z-index:3}
+.calkey{margin:12px 0 0;font-size:14.5px;color:var(--text-2);display:flex;align-items:center;gap:9px}
+.calkey::before{content:"";width:14px;height:14px;background:var(--acc);flex:none}
+.calband .fold .board{margin-top:22px}
+/* the prices as solid tiles */
+.tgrid{position:relative;display:grid;grid-template-columns:repeat(var(--tc,3),minmax(0,1fr))}
+.tkt{display:flex;flex-direction:column;padding:clamp(18px,2.6cqi,38px) clamp(14px,2.4cqi,34px);background:var(--surface);min-width:0}
+.tkt:nth-of-type(4n+1){background:var(--acc);color:var(--acc-on)}
+.tkt:nth-of-type(4n+2){background:var(--text);color:var(--bg)}
+.tkt:nth-of-type(4n+3){background:var(--surface-2)}
+#app .tkt h3{font-family:var(--display);font-weight:700;font-size:clamp(18px,1.8cqi,26px);line-height:1.12;margin:0!important;color:inherit}
+.tkt .price{font-family:var(--display);font-weight:var(--dw);font-size:clamp(50px,6cqi,92px);line-height:.95;letter-spacing:-.03em;margin:14px 0 0;color:inherit}
+.tkt .price.ask{font-size:24px;line-height:1.15;letter-spacing:0}
+.tkt .price small{display:block;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:0;line-height:1.3;margin-top:6px;color:inherit}
+.tkt .inc{margin:12px 0 18px;font-size:14.5px;line-height:1.42;color:inherit}
+.tkt .foot{margin-top:auto}
+.tkt .foot .btn{min-height:44px;min-width:104px}
+.tkt:nth-of-type(4n+1) .btn.primary{background:var(--acc-on);border-color:var(--acc-on);color:var(--acc-btn)}
+.tkt:nth-of-type(4n+2) .btn.primary{background:var(--bg);border-color:var(--bg);color:var(--text)}
+.tkt .btn.primary:hover{opacity:.86}
+/* the picture essay: two or three uneven columns that never line up */
+.essay{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(8px,1.6cqi,22px);align-items:start}
+.essay figure{margin:0;position:relative;overflow:hidden;background:var(--surface-2)}
+.essay figure img{width:100%;height:100%;object-fit:cover;display:block}
+.essay .pull{grid-column:1/5;margin:0;align-self:center;font-family:var(--display);font-weight:700;font-size:clamp(24px,2.5cqi,38px);line-height:1.14;letter-spacing:-.01em;text-wrap:balance}
+.essay .f1{grid-column:5/13;aspect-ratio:16/9}
+.essay .f2{grid-column:1/8;aspect-ratio:3/2}
+.essay .f3{grid-column:8/13;aspect-ratio:4/5;margin-top:64px}
+.essay .f4{grid-column:2/6;aspect-ratio:1;margin-top:-90px}
+.essay .f5{grid-column:6/13;aspect-ratio:16/9}
+.essay:not(:has(.pull)) .f1{grid-column:3/13}
+[data-arrange="solo-b"] .essayband{border-top:0!important}
+[data-arrange="solo-b"] .finish{grid-template-columns:minmax(0,1fr);border-top:0}
+[data-arrange="solo-b"] .finish .find{background:var(--acc);color:var(--acc-on)}
+[data-arrange="solo-b"] .finish .find :is(.eyebrow,.kv>span,.kv b){color:var(--acc-on)}
+[data-arrange="solo-b"] .finish .find .addr{font-size:clamp(38px,6.4cqi,104px);line-height:1}
+[data-arrange="solo-b"] .finish .kvs{max-width:640px}
+[data-arrange="solo-b"] .finish .kv{border-color:var(--acc-on)}
+[data-arrange="solo-b"] .finish .find .btn.primary{background:var(--acc-on);border-color:var(--acc-on);color:var(--acc-btn)}
+[data-arrange="solo-b"] .finish .find .btn.ghost{border-color:var(--acc-on);color:var(--acc-on)}
+#app[class],[data-arrange="solo-b"] #app .finish .answers{background:var(--bg)}
+[data-arrange="solo-b"] #app .finish .answers .wrap{padding-left:max(var(--gut),calc((100cqi - 1160px)/2 + var(--gut)))}
+[data-arrange="solo-b"] footer.site .masthead{display:none}
+
+/* ---- plan: facing pages ---- */
+.facing{display:flex;flex-direction:column;min-height:clamp(560px,calc(100svh - var(--bar-h,0px) - 66px),900px)}
+.fplead{position:relative;display:flex;flex-direction:column;justify-content:center;background:var(--surface-2);min-width:0;flex:0 0 auto;min-height:clamp(180px,27svh,300px)}
+.lpic{position:absolute;inset:0;margin:0;overflow:hidden}
+.lpic img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
+.fplead .copy{position:relative;z-index:2;padding:26px var(--m)}
+.fplead h1{--rp:12px;font-size:clamp(38px,4.6cqi,72px);line-height:1.2;letter-spacing:-.03em;margin:0;padding-right:16px}
+.narrow-face .fplead h1{letter-spacing:0}
+.fplead h1 .rb{background:var(--bg);color:var(--text);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.04em .2em .06em var(--rp);margin-left:calc(-1*var(--rp))}
+.fplead h1 em{display:block;font-size:.4em;line-height:1.55;letter-spacing:0;margin-top:.3em;font-weight:500}
+.fplead h1 em .rb{padding-block:.12em}
+.fpages{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);min-width:0}
+.fpage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-width:0;background:var(--acc);color:var(--acc-on);--pb:var(--acc-on);--pf:var(--acc-btn)}
+.fpage:nth-of-type(3n+2){background:var(--text);color:var(--bg);--pb:var(--bg);--pf:var(--text)}
+.fpage:nth-of-type(3n+3){background:var(--surface-2);color:var(--text);--pb:var(--text);--pf:var(--bg)}
+/* a page with no photograph carries its own first letter, set very large into the colour */
+.fpage:not(:has(.fpic)){overflow:hidden}
+.fpage:not(:has(.fpic))::before{content:attr(data-ini) / "";position:absolute;right:-.04em;top:.02em;font-family:var(--display);font-weight:var(--dw);font-size:min(34cqi,460px);line-height:.8;letter-spacing:0;color:var(--tint);pointer-events:none}
+.fpage{--tint:color-mix(in srgb,var(--acc) 84%,var(--acc-mix,#000))}
+.fpage:nth-of-type(3n+2){--tint:color-mix(in srgb,var(--text) 88%,var(--bg))}
+.fpage:nth-of-type(3n+3){--tint:color-mix(in srgb,var(--surface-2) 93%,var(--text))}
+.fwords{position:relative}
+.fpage:has(.fpic){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.fpic{grid-column:2;grid-row:1;margin:0;min-height:0;position:relative;overflow:hidden}
+.fpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fwords{grid-column:1;grid-row:1;min-width:0;display:flex;flex-direction:column;padding:clamp(20px,2.4cqi,36px)}
+.fnext{margin:0 0 14px;font-size:14.5px;font-weight:600;line-height:1.3;min-height:1.3em;padding-bottom:10px;border-bottom:2px solid currentColor}
+#app .fpage h2{font-size:clamp(40px,5.4cqi,92px);line-height:.94;letter-spacing:-.035em;margin:0!important;color:inherit;max-width:none;overflow-wrap:normal}
+.narrow-face #app .fpage h2,#app .narrow-face .fpage h2{letter-spacing:0}
+.fpage .arr{margin-left:.5em}
+.fage{margin:8px 0 0;font-size:16px;line-height:1.3}
+.fpage .price{margin:auto 0 18px;padding-top:16px;font-family:var(--display);font-weight:var(--dw);font-size:clamp(44px,4.8cqi,78px);line-height:.95;letter-spacing:-.02em}
+.fpage .price small{font-family:var(--mono);font-size:14.5px;font-weight:500;letter-spacing:0;line-height:1.3;margin-left:8px}
+.fpage .price .from{margin-left:0;font-size:14.5px}
+.k3 .fpage .price small{display:block;margin:6px 0 0}
+.fpage .price.ask{font-size:clamp(24px,2.2cqi,34px);line-height:1.1}
+.fpage .btn.primary{background:var(--pb);border-color:var(--pb);color:var(--pf);width:100%}
+.fpage .btn.primary:hover{opacity:.88}
+.compareband{border-top:0!important}
+.cmp{--n:2;border-bottom:1px solid var(--line)}
+.cmprow{display:grid;grid-template-columns:minmax(120px,190px) repeat(var(--n),minmax(0,1fr));border-top:1px solid var(--line)}
+.cmprow>*{padding:16px var(--ci,14px);min-width:0;font-size:17px;line-height:1.35;overflow-wrap:break-word}
+.cmprow .lab{font-size:14px;font-weight:600;color:var(--text-2);padding-left:0;align-self:center}
+.cmprow.hd{border-top:0}
+.cmprow.hd>.lab{visibility:hidden}
+.cmprow.hd>:not(.lab){font-family:var(--display);font-weight:700;font-size:clamp(18px,2cqi,28px);line-height:1.1;background:var(--acc);color:var(--acc-on);display:flex;align-items:flex-end}
+.cmprow.hd>:nth-child(3n+3){background:var(--text);color:var(--bg)}
+.cmprow.hd>:nth-child(3n+4){background:var(--surface-2);color:var(--text)}
+.cmprow.pr>:not(.lab){font-family:var(--display);font-weight:var(--dw);font-size:clamp(28px,3cqi,46px);line-height:1;letter-spacing:-.02em}
+.cmprow.pr small{display:block;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:0;line-height:1.3;margin-top:4px}
+.cmprow.pr .fr{margin:0}
+.cmprow.pr .askc{font-family:var(--mono);font-size:17px;font-weight:500;letter-spacing:0;line-height:1.35;display:block}
+.cmprow .line{display:block}
+.cmprow .line+.line{margin-top:4px}
+#app .datecards.bycol{display:grid;grid-auto-flow:row;grid-template-columns:minmax(120px,190px) repeat(var(--n),minmax(0,1fr));grid-auto-columns:auto;margin:0;padding:0;overflow:visible;gap:0}
+#app .datecards.bycol::before{content:"Next date";font-size:14px;font-weight:600;color:var(--text-2);align-self:center}
+#app .bycol .datecard{border:0;padding:16px 14px;display:flex;flex-direction:column;gap:2px}
+.bycol .datecard :is(.eyebrow,.dn,.dt,.dl),.bycol .datecard .eyebrow.same{display:none}
+.bycol .datecard .dd{order:1;margin:0;font-size:19px;line-height:1.2}
+.bycol .datecard .dm{order:2;margin:2px 0 0;display:block;letter-spacing:0;font-size:15px;line-height:1.35;text-transform:none;font-weight:500;color:var(--text-2)}
+.bycol .datecard .dm .num{font-family:inherit;font-size:inherit;font-weight:inherit;letter-spacing:0;color:inherit;margin-right:.3em}
+#app .bycol .datecard .btn{width:100%;margin-top:12px;min-height:46px;padding-inline:8px}
+.cmpdates .act-words{margin:22px 0 4px}
+.cmpdates .datecards:not(.bycol){margin-top:26px}
+.cmpwrap .cmprow.go>*{padding-bottom:20px}
+.cmprow.go .btn{width:100%;min-height:46px;padding-inline:8px}
+/* the prices on ink, a card at a time */
+#app .inkprices{border:0!important}
+#app .inkprices .pricecards{border-top:0}
+#app .inkprices .pricecard{background:transparent;border-color:color-mix(in srgb,var(--bg) 30%,var(--text))}
+.inkprices .pricecard :is(h3,.price,.price small,li),.inkprices .pricecard[data-feature] .price{color:var(--bg)}
+#app .inkprices .pricecard .price small,.inkprices .swipehint{font-size:13px;letter-spacing:.02em;text-transform:none}
+#app .inkprices .pricecard .price{font-weight:var(--dw)}
+.inkprices .pricecard li::before{background:var(--bg)}
+.inkprices .pricecard .top{padding-top:16px}
+.inkprices .btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-on)}
+.inkprices .btn.ghost{border-color:var(--bg);color:var(--bg)}
+.inkprices .swipehint{color:var(--bg)}
+.inkprices .swipehint::after{background:var(--bg)}
+.inkprices .act-chips button{border-color:color-mix(in srgb,var(--bg) 60%,var(--text));color:var(--bg)}
+.inkprices .act-chips button[aria-pressed="true"]{background:var(--bg);color:var(--text);border-color:var(--bg)}
+.groups{padding-block:clamp(44px,6cqi,88px)}
+#app .groups .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px clamp(28px,6cqi,96px);align-items:center}
+.groups:not(:has([data-go="parties"])){display:none}
+#app .groups h2{font-size:clamp(46px,7cqi,112px);line-height:.94;margin:0!important;max-width:9ch}
+.groups .lede{margin:0 0 20px;font-size:clamp(18px,1.5cqi,22px);max-width:44ch}
+.mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;background:var(--bg)}
+.mosaic figure{margin:0;position:relative;overflow:hidden;aspect-ratio:3/2;grid-column:span 2;background:var(--surface-2)}
+.mosaic figure img{width:100%;height:100%;object-fit:cover;display:block}
+.mosaic.n1 figure{grid-column:1/-1;aspect-ratio:21/9}
+.mosaic.n2 figure,.mosaic.n4 figure,.mosaic.n5 figure:nth-of-type(-n+2){grid-column:span 3}
+[data-arrange="duo-a"] .finish{border-top:0}
+
+/* ---- plan: the contents page ---- */
+.contentspage{display:grid;grid-template-columns:calc(var(--m) + 380px) minmax(0,1fr);min-height:clamp(560px,calc(100svh - var(--bar-h,0px) - 66px),900px)}
+.cmast{display:flex;flex-direction:column;background:var(--text);color:var(--bg);min-width:0}
+.cmast .copy{padding:clamp(24px,3cqi,44px) 28px clamp(22px,2.6cqi,36px) var(--m)}
+.cmast .place{margin:0 0 14px;line-height:1.3}
+.cmast .place .eyebrow{color:var(--bg);font-size:13px;letter-spacing:.02em;text-transform:none}
+.cmast h1{font-size:clamp(38px,5cqi,78px);line-height:.94;letter-spacing:-.03em;margin:0;color:var(--bg)}
+.narrow-face .cmast h1{letter-spacing:0}
+.cmast h1 .nm{display:block}
+.cmast h1 em{display:block;font-size:max(16px,1.5cqi);line-height:1.35;letter-spacing:0;font-weight:400;margin-top:14px;color:var(--bg)}
+.cmpic{margin:0;position:relative;flex:1;min-height:200px;overflow:hidden;background:var(--surface-2)}
+.cmpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cindex{counter-reset:act;display:grid;grid-auto-rows:minmax(84px,1fr);min-width:0;background:linear-gradient(to right,var(--acc) 0 var(--cn),transparent var(--cn));--cn:clamp(76px,8.6cqi,124px)}
+.crow{counter-increment:act;display:grid;grid-template-columns:var(--cn) minmax(0,1fr) auto clamp(84px,9cqi,132px);grid-template-rows:1fr auto auto 1fr;align-items:center;column-gap:clamp(12px,2cqi,28px);width:100%;text-align:left;color:var(--text);background:transparent;border:0;border-top:1px solid var(--line);padding:0;cursor:pointer;font:inherit;min-width:0}
+.crow:first-of-type{border-top:0}
+.cnum{grid-column:1;grid-row:1/-1;align-self:stretch;display:flex;align-items:center;justify-content:center;color:var(--acc-on);border-top:1px solid color-mix(in srgb,var(--acc-on) 34%,var(--acc));margin-top:-1px;font-family:var(--display);font-weight:var(--dw);font-size:clamp(50px,5.4cqi,82px);line-height:1;letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums}
+.crow:first-of-type .cnum{border-top:0}
+.cnum::before{content:counter(act)}
+.cname{grid-column:2;grid-row:2;font-family:var(--display);font-weight:var(--dw);font-size:clamp(23px,2.7cqi,42px);line-height:1.04;letter-spacing:-.02em}
+.narrow-face .cname{letter-spacing:.005em}
+.cprice{grid-column:3;grid-row:1/-1;text-align:right;font-size:14px;line-height:1.25;color:var(--text-2);max-width:18ch;text-wrap:balance}
+.cprice b{display:block;font-family:var(--display);font-weight:var(--dw);font-size:clamp(20px,2.3cqi,34px);line-height:1.05;color:var(--text)}
+.cprice .from{display:block;font-size:13.5px;letter-spacing:0;font-family:var(--mono);font-weight:500;color:var(--text-2);margin-bottom:0}
+.cprice small{font-size:inherit}
+.cmeta{grid-column:2;grid-row:3;margin-top:5px;font-size:14.5px;line-height:1.3;color:var(--text-2)}
+.cmeta span:not([hidden])+span::before{content:"\00a0\00b7\00a0"}
+.ctext{display:contents}
+.crow:not(:has(.cmeta span:not([hidden]))) .cmeta{display:none}
+.cthumb{grid-column:4;grid-row:1/-1;align-self:stretch;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--text);font-size:26px;line-height:1}
+.cthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fplead>figure~figure,.cmast>figure~figure{display:none}
+.crow:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.cthumb:has(img) .arr{display:none}
+.crow:hover .arr{transform:translateX(4px)}
+.crow .arr{transition:transform .3s var(--ease)}
+.crow:focus-visible{outline:3px solid var(--text);outline-offset:-3px}
+/* one activity's date and prices at a time, picked from a numbered grid */
+.chosen{border-top:0!important}
+.picks{display:grid;grid-template-columns:minmax(200px,3fr) minmax(0,4fr) minmax(0,5fr);gap:0 clamp(24px,4cqi,56px);align-items:start}
+.picks .act-chips{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0;border-top:2px solid var(--text);order:1}
+#app .picks .act-chips button{min-height:52px;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;padding:10px 14px;font-family:var(--display);font-size:clamp(17px,1.6cqi,21px);line-height:1.15;color:var(--text)}
+#app .picks .act-chips button[aria-pressed="true"]{background:var(--acc);color:var(--acc-on);border-color:var(--acc)}
+.pickdate{order:2;min-width:0}
+.picks .plist{order:3}
+.picks:not(:has(.act-chips)){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+#app .pickdate .datecards{display:block;margin:0;padding:0;overflow:visible}
+#app .pickdate .datecard{border:0;padding:clamp(18px,2.2cqi,30px);background:var(--text);color:var(--bg)}
+#app .pickdate .datecard .dm,#app .pickdate .datecard .dm .num,.pickdate .datecard :is(.dd,.dn,.dt,.eyebrow){color:var(--bg)}
+.pickdate .datecard .eyebrow{font-size:15px;letter-spacing:0;text-transform:none;font-family:var(--mono)}
+.pickdate .datecard .dm{font-size:15px;letter-spacing:0;text-transform:none;margin:4px 0 6px}
+.pickdate .datecard:not(:has(.dt)) .dn{margin-bottom:0}
+.pickdate .datecard.anyday .dn{display:none}
+.pickdate .datecard .dd{font-size:clamp(26px,2.6cqi,36px)}
+.pickdate .datecard.anyday .dd{order:1;margin-top:8px;font-size:clamp(34px,3.6cqi,52px);line-height:1;font-weight:var(--dw)}
+.pickdate .datecard.anyday .dm{order:2;margin:6px 0 0}
+#app .pickdate .datecard .btn{background:var(--bg);border-color:var(--bg);color:var(--text);width:100%;margin-top:18px;min-height:50px}
+.pickdate .datecard[data-off]{display:none!important}
+.pickdate .act-words{margin:0 0 14px}
+.prow:has(+[data-act-off]){border-bottom:0}
+.picks .prow.top1{border-top:2px solid var(--text)}
+.rail{display:flex;gap:4px;overflow:hidden}
+.rail figure{margin:0;position:relative;flex:var(--r,1.5) 1 0;min-width:0;height:clamp(240px,26cqi,400px);overflow:hidden;background:var(--surface-2)}
+.rail figure img{width:100%;height:100%;object-fit:cover;display:block}
+.rail:not(:has(figure)){display:none}
+[data-arrange="multi-a"] .groups{background:var(--acc);color:var(--acc-on)}
+[data-arrange="multi-a"] .groups :is(h2,.lede){color:var(--acc-on)}
+[data-arrange="multi-a"] .groups .btn.primary{background:var(--acc-on);border-color:var(--acc-on);color:var(--acc-btn)}
+[data-arrange="multi-a"] .finish{border-top:0}
+
+footer.site .f-prices+.f-follow{margin-top:20px}
+.finbook{margin-top:24px}
+@container page (max-width:1140px){.headcta{margin-left:auto}}
+/* a display face can be drawn taller than its line: the small words beside a large one sit above its empty box, and the large one takes no press of its own */
+#app [data-screen="home"] :is(.eyebrow,h3,.lab,.fnext,.fage,.inc,.caltitle){position:relative;z-index:1}
+#app [data-screen="home"] :is(h2,.price,.price *,.datecard .dm,.datecard .dm *,.datecard .dd,.three,.three *,.cname,.cprice,.cprice *){pointer-events:none}
+/* ---- the plans on a phone ---- */
+@container page (max-width:960px){
+  .finish{grid-template-columns:minmax(0,1fr)}
+  .fin{padding-block:40px}
+  #app .finish .find .wrap,#app .finish .answers .wrap,[data-arrange="solo-b"] #app .finish .answers .wrap{padding-inline:var(--gut)}
+  .calgrid{grid-template-columns:minmax(0,1fr)}
+  .tgrid{--tc:2}
+  .tkt:last-of-type:nth-of-type(odd){grid-column:1/-1}
+  .picks,.picks:not(:has(.act-chips)){grid-template-columns:minmax(0,1fr);gap:18px}
+  .picks .act-chips{grid-template-columns:repeat(2,minmax(0,1fr));border-left:1px solid var(--line)}
+  #app .picks .act-chips button{border-right:1px solid var(--line)}
+  .picks .act-chips button:last-child:nth-child(odd){grid-column:1/-1}
+  #app .groups .wrap{grid-template-columns:minmax(0,1fr)}
+  .contentspage{grid-template-columns:minmax(0,1fr);min-height:0}
+  .cmast{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr)}
+  .cmast:not(:has(.cmpic)){grid-template-columns:minmax(0,1fr)}
+  .facing{min-height:0}
+  .fpage{min-height:400px}
+  .k3 .fpage:has(.fpic){grid-template-columns:minmax(0,1fr);grid-template-rows:150px auto}
+  .k3 .fpic{grid-column:1;grid-row:1}
+  .k3 .fpage:has(.fpic) .fwords{grid-row:2}
+  .k3 .fpage:not(:has(.fpic)) .fwords{padding-top:170px}
+}
+@container page (max-width:760px){
+  #app .band.dayspread{padding-block:0}
+  #app .dayspread>.wrap{padding-inline:0}
+  .dspread{grid-template-columns:minmax(0,1fr);border:0}
+  #app .dsdates.band.inner{padding:28px var(--gut) 26px!important}
+  .dsprices{border-left:0;border-top:2px solid var(--text)}
+  #app .dspread .dsprices{padding:26px var(--gut) 20px!important}
+  #app .dspread h2{font-size:clamp(34px,10cqi,42px);margin:0 0 8px!important}
+  .dspread>.fold{grid-row:2}
+  #app .dspread .tt .datecard.next .dm .num{font-size:112px}
+  #app .dspread .tt .datecard:not(.words){grid-template-columns:136px minmax(0,1fr) auto}
+  #app .dspread .tt .datecard.next{row-gap:4px;padding-bottom:18px}
+  #app .dspread .tt .datecard.next:has(.dt:not(:empty)) .dd{align-self:end}
+  #app .dspread .tt .datecard.next:not(.words)>.btn:last-child{grid-column:1/-1;grid-row:3;width:100%;margin-top:8px!important;min-height:50px}
+  .open-half .esplit>.wrap{padding-bottom:26px!important}
+  .wide figure,.wide.cap figure{height:auto;aspect-ratio:5/6;width:100%;max-width:none}
+  .wide.cap{display:block}
+  .wide.cap figure{aspect-ratio:4/3}
+  .wide .three,.wide.cap .three{position:static;width:auto;padding:26px var(--gut) 28px}
+  .three{font-size:clamp(26px,7.4cqi,32px)}
+  .fin{padding-block:36px}
+  .finish .addr{font-size:32px}
+  .finish .row .btn{flex:1 1 auto}
+  .finbook{width:100%}
+  #app .finish h2{font-size:36px;margin:0 0 10px!important}
+  /* the cover */
+  .cover{display:flex;flex-direction:column;min-height:calc(100svh - var(--bar-h,0px) - var(--lead,0px) - var(--headh,57px))}
+  .mast h1 em{font-size:17px;margin-top:8px}
+  .cover:has(.seal:not([hidden])) .mast h1 em{padding-right:118px;text-wrap:balance}
+  #app .calband{padding-bottom:30px}
+  .fpage .arr{margin-left:.5em}
+  .cbody{flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:440px}
+  .cpic{position:absolute;inset:0}
+  .cover .copy{position:relative;z-index:2;padding:150px 0 20px;gap:16px;width:100%}
+  .cbody:not(:has(.cpic)) .copy{padding-top:40px}
+  .lines>span,.lines>span+span{margin:0;padding:0;border:0}
+  .lines>span+span{margin-top:7px}
+  .lines i{display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.13em .5em .15em var(--gut);line-height:1.42}
+  .lines .l1{font-size:25px}
+  .lines .l2,.lines .l3{font-size:18.5px}
+  .lines .l1 i{background:var(--text);color:var(--bg)}
+  .lines .l2 i{background:var(--bg);color:var(--text)}
+  .lines .l3 i{background:var(--acc);color:var(--acc-on)}
+  .cover .copy .btn.primary{margin-inline:var(--gut);width:calc(100% - 2*var(--gut));background:var(--acc);border-color:var(--acc);color:var(--acc-on)}
+  .seal{top:-26px;right:14px;width:112px;font-size:13px}
+  .seal b{font-size:42px}
+  .calgrid{gap:18px}
+  .tkt .price{font-size:52px}
+  .tkt .inc{font-size:14px}
+  #app .essayband .wrap{padding-inline:0}
+  .essay{grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+  .essay .pull{grid-column:1/-1;padding:0 var(--gut) 18px;font-size:27px}
+  .essay .f1,.essay:not(:has(.pull)) .f1{grid-column:1/7;aspect-ratio:3/4}
+  .essay .f2{grid-column:7/11;aspect-ratio:2/3;margin-top:56px}
+  .essay .f3{grid-column:1/5;aspect-ratio:2/3;margin-top:-34px}
+  .essay .f4{grid-column:5/11;aspect-ratio:1;margin-top:0}
+  .essay .f5{grid-column:1/-1;aspect-ratio:16/10}
+  .essay.n1 .f1{grid-column:1/-1;aspect-ratio:4/3}
+  .essay.n3 .f3{grid-column:1/-1;aspect-ratio:16/10;margin-top:0}
+  [data-arrange="solo-b"] .finish .find .addr{font-size:clamp(36px,11cqi,46px)}
+  /* the facing pages: a short picture with the name on it, then the pages one under the other */
+  .fplead{height:176px;min-height:0;justify-content:flex-end}
+  .fplead .copy{padding:0 0 14px}
+  .fplead h1{font-size:33px;line-height:1.16}
+  .fplead h1 .rb{padding-left:var(--gut);margin-left:0}
+  .fplead h1 em{font-size:15px;line-height:1.7;margin-top:2px}
+  .fplead:not(:has(.lpic)){height:auto;background:var(--bg);padding-top:16px}
+  .fpages{grid-auto-flow:row;grid-auto-columns:auto}
+  .fpage{min-height:264px!important}
+  .fpage:has(.fpic),.k3 .fpage:has(.fpic){grid-template-columns:minmax(0,1fr) 38%;grid-template-rows:auto}
+  .fpage:not(:has(.fpic))::before{font-size:270px;top:auto;bottom:-.02em}
+  .fpic,.k3 .fpic{grid-column:2;grid-row:1;min-height:0}
+  .fwords,.k3 .fpage:has(.fpic) .fwords,.k3 .fpage:not(:has(.fpic)) .fwords{grid-column:1;grid-row:1;padding:14px var(--gut) 16px}
+  .fnext{margin-bottom:12px;padding-bottom:7px;font-size:14px}
+  #app .fpage h2{font-size:52px}
+  .fage{margin-top:9px;font-size:15px}
+  .fpage .price{margin:auto 0 12px;padding-top:12px;font-size:44px}
+  .fpage .price .from{font-size:14px}
+  .k3 .fpage .price small{display:inline;margin:0 0 0 8px}
+  .fpage .price.ask{font-size:23px}
+  .fpage .btn.lg{min-height:48px;padding-block:10px}
+  .k3 .fpage{min-height:236px!important}
+  .cmprow,#app .datecards.bycol{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+  .cmprow .lab{grid-column:1/-1;padding:12px 0 0 var(--ci)}
+  .cmprow.hd>.lab{display:none}
+  .cmp,#app .datecards.bycol{--ci:10px}
+  .cmprow>*,#app .bycol .datecard{padding:4px 6px 13px var(--ci);font-size:15.5px}
+  .cmprow.go>*{padding-right:6px}
+  .cmprow.hd>:not(.lab){padding:12px 6px 12px var(--ci);font-size:19px;min-height:62px}
+  .cmprow.hd>:nth-child(3n+2){background:var(--acc);color:var(--acc-on)}
+  .cmprow.pr>:not(.lab){font-size:32px}
+  .cmp.k3 .cmprow.hd>:not(.lab){font-size:16.5px;padding-block:10px}
+  .cmp.k3 .cmprow.pr>:not(.lab){font-size:26px}
+  .cmp.k3 .cmprow>*{font-size:14.5px}
+  .cmprow.pr .askc{font-size:15px}
+  #app .datecards.bycol::before{grid-column:1/-1;padding:12px 0 0 var(--ci)}
+  .bycol .datecard .dd{font-size:18px}
+  #app .bycol .datecard .btn,.cmprow.go .btn{font-size:13px;letter-spacing:0;text-transform:none;padding-inline:4px;line-height:1.15}
+  .cmp{border-bottom:0}
+  .cmpdates .bycol{border-top:1px solid var(--line)}
+  .cmpdates .datecards.bycol+.allbtn{margin-top:6px}
+  .groups{padding-block:36px}
+  #app .groups h2{font-size:clamp(48px,15cqi,60px)}
+  .mosaic{grid-template-columns:1fr 1fr}
+  .mosaic figure,.mosaic.n2 figure,.mosaic.n4 figure,.mosaic.n5 figure:nth-of-type(-n+2){grid-column:auto;aspect-ratio:3/4}
+  .mosaic.n1 figure,.mosaic.n3 figure:first-of-type,.mosaic.n5 figure:first-of-type{grid-column:1/-1;aspect-ratio:4/3}
+  .mosaic.n2 figure{aspect-ratio:3/4}
+  /* the contents page */
+  .cmast .copy{padding:18px 14px 18px var(--gut)}
+  .cmast .place{margin-bottom:10px;background:none;padding:0}
+  .cmast h1{font-size:34px;line-height:.98}
+  .cmast h1 em{font-size:15px;line-height:1.35;margin-top:9px}
+  .cmpic{min-height:176px}
+  .cindex{--cn:66px;grid-auto-rows:minmax(88px,1fr)}
+  .crow{grid-template-columns:var(--cn) minmax(0,1fr) 88px;grid-template-rows:minmax(0,1fr);column-gap:12px;row-gap:0}
+  .cnum{grid-row:1;font-size:46px}
+  .ctext{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:center;padding:9px 0;min-width:0}
+  .cname,.crow:not(:has(.cmeta span:not([hidden]))) .cname{align-self:auto;font-size:22px}
+  .crow:not(:has(.cmeta span:not([hidden]))) .cprice{align-self:auto}
+  .cprice{text-align:left;max-width:none;margin-top:3px}
+  .cprice b,.cprice .from{display:inline;font-size:16px;font-family:var(--mono);font-weight:700;color:var(--text)}
+  .cprice .from{margin:0}
+  .cprice,.cprice small{font-size:14.5px}
+  .cmeta{margin-top:1px;font-size:13.5px}
+  .cthumb{grid-column:3;grid-row:1}
+  .picks .act-chips{margin-inline:0}
+  .rail{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}
+  .rail::-webkit-scrollbar{display:none}
+  .rail figure{flex:none;height:300px;width:clamp(210px,calc(300px*var(--r,1.3)),310px);scroll-snap-align:start}
+  .rail.n1 figure{width:100%}
+  .rail.n2 figure{width:calc(50% - 2px)}
+  .chosen .prow:last-of-type{padding-bottom:0}
+  /* the back page, shorter on a phone */
+  footer.site{padding-block:40px 24px}
+  footer.site .masthead{margin-bottom:24px}
+  footer.site .footgrid{grid-template-columns:1fr 1fr;gap:24px 20px;padding-top:22px}
+  footer.site .footgrid>div:first-child{grid-column:1/-1}
+  footer.site .foot-mark{width:112px;margin-bottom:0}
+  footer.site .f-site,footer.site .f-prices{display:none}
+  footer.site .f-prices+.f-follow{margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){.crow .arr,.cald .c.on{transition:none}}
 </style>
 <style>
 /* ---- part: proposal.css ----
@@ -1835,8 +2377,8 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
 .prop-steps li{margin:0 0 6px}
 .prop-foot{margin-top:26px;opacity:.7}
 .prop .prop-cta{margin:26px 0 0;max-width:none}
-.prop .prop-cta .prop-book{display:block;max-width:460px;padding:16px 20px;border-radius:12px;background:#CF3A30!important;color:#fff!important;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.22)}
-.prop .prop-cta .prop-book b,.prop .prop-cta .prop-book span{display:block;color:#fff!important}
+#app section[data-screen="prop"] .prop-cta a.prop-book{display:block;max-width:460px;padding:16px 20px;border-radius:12px;background:#CF3A30;color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+#app section[data-screen="prop"] .prop-cta a.prop-book :is(b,span){display:block;color:#fff}
 .prop .prop-cta .prop-book b{font-size:19px;line-height:1.25;font-weight:700}
 .prop .prop-cta .prop-book span{font-size:14.5px;line-height:1.4;margin-top:4px}
 .prop .prop-cta .prop-book:focus-visible{outline:3px solid #fff;outline-offset:-6px}
@@ -1957,142 +2499,133 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
 <!-- ============ HOME ============ -->
 <section data-screen="home">
 
-  <div class="hero plate" data-hero>
-    <div class="photo" aria-hidden="true">
-      <div class="stage n3" data-stage aria-hidden="true">
-        <img class="slide" src="assets/img-9.jpg" alt="" fetchpriority="high" decoding="async" style="object-position:70% 50%;--at:0s" data-credit="Your photograph">
-        <img class="slide" src="assets/img-11.jpg" alt="" decoding="async" style="--at:6s" data-credit="Your photograph">
-        <img class="slide" src="assets/img-10.jpg" alt="" decoding="async" style="--at:12s" data-credit="Your photograph">
-        
-        
-        
-        <canvas class="rain" aria-hidden="true"></canvas>
-      </div>
-      <i class="wipe" aria-hidden="true"></i>
-      <span class="count" aria-hidden="true" data-count-slide>01 <i>/ 0<span data-count-of>5</span></i></span>
+  <!-- the opening as a contents page: everything you can do, numbered, every line a button -->
+  <div class="hero contentspage plate" data-hero>
+    <div class="cmast" data-lead-pick>
+      <div class="copy"><p class="place"><span class="eyebrow">Pyle<span>, Bridgend</span></span></p><h1 data-name-fit>Adventures Wales.<br><em>Outdoor adventures in Porthcawl.</em></h1></div>
+      <figure class="cmpic"><img style="object-position:70% 50%" src="assets/img-9.jpg" alt="" fetchpriority="high" decoding="async"><span class="cr-own plate-credit">Your photograph</span></figure>
+      <figure class="cmpic"><img src="assets/img-11.jpg" alt="" loading="lazy" decoding="async"><span class="cr-own plate-credit">Your photograph</span></figure>
+      <figure class="cmpic"><img src="assets/img-10.jpg" alt="" loading="lazy" decoding="async"><span class="cr-own plate-credit">Your photograph</span></figure>
+      <figure class="cmpic"><img src="assets/img-11.jpg" alt="" loading="lazy" decoding="async"><span class="cr-own plate-credit">Your photograph</span></figure>
+      <figure class="cmpic"><img src="assets/img-8.jpg" alt="" loading="lazy" decoding="async"><span class="cr-own plate-credit">Your photograph</span></figure>
+      
     </div>
-    <span class="cr-own photocredit" data-stage-credit>Your photograph</span>
-    <div class="wrap">
-      <div class="copy">
-        <p class="place"><span class="eyebrow">Pyle<span>, Bridgend</span></span></p>
-        <h1>Adventures Wales.<br><em>Outdoor adventures in Porthcawl.</em></h1>
-        <p class="lede">Gorge walking, coasteering, paintball, quad bikes and a muddy assault course, 30 minutes from Cardiff.</p>
-        <div class="row cta">
-          <button class="btn primary lg" data-go="book"><span>Book now <span class="arr" aria-hidden="true">&rarr;</span></span></button>
-          <button class="btn quiet lg" data-go="members">See the prices</button>
-        </div>
-        <nav class="contents" aria-label="In this site">
-          <button data-go="days"><b>01</b>Dates</button>
-          <button data-go="members"><b>02</b>Prices</button>
-          <button data-go="parties"><b>03</b>Groups</button>
-        </nav>
-      </div>
+    <div class="cindex" role="group" aria-label="Pick your activity">
+      
+      <button class="crow" type="button" data-go="book" data-act="paintball">
+        <span class="cnum" aria-hidden="true"></span>
+        <span class="ctext"><span class="cname">Paintball</span>
+        <span class="cprice"><b data-price>From £45</b> <small>a player</small></span>
+        <span class="cmeta"><span data-act-ages="paintball" hidden></span><span data-act-next="paintball"></span></span></span>
+        <span class="cthumb" aria-hidden="true"><span class="arr">&rarr;</span></span>
+      </button>
+      
+      <button class="crow" type="button" data-go="book" data-act="laser-tag">
+        <span class="cnum" aria-hidden="true"></span>
+        <span class="ctext"><span class="cname">Laser tag</span>
+        <span class="cprice"><b data-price>£425</b> <small>a group of up to 15</small></span>
+        <span class="cmeta"><span data-act-ages="laser-tag" hidden></span><span data-act-next="laser-tag"></span></span></span>
+        <span class="cthumb" aria-hidden="true"><span class="arr">&rarr;</span></span>
+      </button>
+      
+      <button class="crow" type="button" data-go="book" data-act="muddy-assault-course">
+        <span class="cnum" aria-hidden="true"></span>
+        <span class="ctext"><span class="cname">Muddy assault course</span>
+        <span class="cprice"><b data-price>£35</b> <small>a child</small></span>
+        <span class="cmeta"><span data-act-ages="muddy-assault-course" hidden></span><span data-act-next="muddy-assault-course"></span></span></span>
+        <span class="cthumb" aria-hidden="true"><span class="arr">&rarr;</span></span>
+      </button>
+      
+      <button class="crow" type="button" data-go="book" data-act="quad-biking">
+        <span class="cnum" aria-hidden="true"></span>
+        <span class="ctext"><span class="cname">Quad biking</span>
+        <span class="cprice"><b data-price>From £35</b> <small>a person</small></span>
+        <span class="cmeta"><span data-act-ages="quad-biking" hidden></span><span data-act-next="quad-biking"></span></span></span>
+        <span class="cthumb" aria-hidden="true"><img style="object-position:70% 50%" src="assets/img-9.jpg" alt="" decoding="async"><span class="arr">&rarr;</span></span>
+      </button>
+      
+      <button class="crow" type="button" data-go="book" data-act="axe-throwing">
+        <span class="cnum" aria-hidden="true"></span>
+        <span class="ctext"><span class="cname">Axe throwing</span>
+        <span class="cprice"><b data-price>From £35</b> <small>a person</small></span>
+        <span class="cmeta"><span data-act-ages="axe-throwing" hidden></span><span data-act-next="axe-throwing"></span></span></span>
+        <span class="cthumb" aria-hidden="true"><span class="arr">&rarr;</span></span>
+      </button>
+      
     </div>
   </div>
-
-  <p class="note"><b>Why</b><span>Your opening screen is your own photographs, as shot: no dark filter. Each one wipes across the page behind a single line in your accent, and the headline is set large in the display face beside it, on your own ground. On a phone the picture runs edge to edge and the words sit on paper over it, with one button.</span></p>
-  <div class="tagband"><p><span>Adventures since 2004.</span> <em>On land and on water.</em> <span>All ages and abilities.</span></p>
-    <p class="note"><b>Why</b><span>Three short lines from your own facts, set as the pull-quote a magazine opens with; the line in your accent is the one you lead with.</span></p></div>
-
-  <!-- the next dates -->
-  <div class="band tight sessions">
+  <p class="note"><b>Why</b><span>The first screen is everything you sell. Each line is a button that opens the booking on that activity, so nobody has to hunt for the thing they came for.</span></p>
+  
+  <!-- dates and prices, one activity at a time -->
+  <div class="band chosen">
     <div class="wrap">
-      <div class="sechead"><div><p class="eyebrow">The next dates</p><h2>Pick a <em>date</em></h2></div></div>
-      <div class="datecards" id="nextCards" data-ph="1" data-ph-kind="unconfirmed"><span class="phtag">Sample dates: which days run and what they cost come from your booking platform</span></div>
-      <p class="swipehint" aria-hidden="true">Swipe for more dates</p>
-      <p class="actions" style="margin:22px 0 0"><button class="btn ghost" data-fold="boardFold" data-show="See all dates" data-hide="Hide the full list" aria-expanded="false">See all dates</button></p>
+      <div class="sechead"><div><h2>Dates and <em>prices</em></h2></div></div>
+      <div class="picks">
+        <div class="plist">
+          
+          <article data-pkg-act="paintball" class="prow">
+            <h3>Paintball, Play 200</h3>
+            <p class="price">£45<small>a player</small></p>
+            <p class="inc"><span>200 paintballs, semi automatic marker, combat overalls, face mask and goggles, marshals</span><span>2 hours</span><span>Minimum 6 players</span><span>12 and over</span></p>
+            <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="0">Book</button></div>
+          </article>
+          
+          <article data-pkg-act="paintball" class="prow">
+            <h3>Paintball, Play 500</h3>
+            <p class="price">£60<small>a player</small></p>
+            <p class="inc"><span>500 paintballs, semi automatic marker, combat overalls, face mask and goggles, marshals</span><span>2 hours</span><span>Minimum 6 players</span><span>12 and over</span></p>
+            <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="1">Book</button></div>
+          </article>
+          
+          <article data-pkg-act="paintball" class="prow">
+            <h3>Paintball Party</h3>
+            <p class="price">From £40<small>a child</small></p>
+            <p class="inc"><span>12 and over</span></p>
+            <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="2">Book</button></div>
+          </article>
+          
+          <article data-pkg-act="laser-tag" class="prow">
+            <h3>Children's Laser Tag Party</h3>
+            <p class="price">£425<small>a group of up to 15</small></p>
+            <p class="inc"></p>
+            <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="3">Book</button></div>
+          </article>
+          
+          <article data-pkg-act="muddy-assault-course" class="prow">
+            <h3>Muddy Assault Course Party</h3>
+            <p class="price">£35<small>a child</small></p>
+            <p class="inc"><span>Minimum 10 players</span><span>7 and over</span></p>
+            <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="4">Book</button></div>
+          </article>
+          
+          <article data-pkg-act="quad-biking" class="prow">
+            <h3>Quad Bike Sessions</h3>
+            <p class="price">From £35<small>a person</small></p>
+            <p class="inc"></p>
+            <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="5">Book</button></div>
+          </article>
+          
+          <article data-pkg-act="axe-throwing" class="prow">
+            <h3>Axe Throwing Activity Session</h3>
+            <p class="price">From £35<small>a person</small></p>
+            <p class="inc"></p>
+            <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="6">Book</button></div>
+          </article>
+          
+        </div>
+        <div class="band inner pickdate">
+          <div class="datecards" id="nextCards" data-ph="1" data-ph-kind="unconfirmed"><span class="phtag">Sample dates: which days run and what they cost come from your booking platform</span></div>
+        </div>
+      </div>
+      <p class="actions allbtn"><button class="btn ghost" data-fold="boardFold" data-show="See all dates" data-hide="Hide the full list" aria-expanded="false">See all dates</button></p>
       <div class="fold" id="boardFold"><div class="board" id="board" data-ph="1" data-ph-kind="unconfirmed"><span class="phtag">Sample calendar: your booking platform's availability replaces every row</span>
         <div class="hd"><span>Day</span><span>Running</span><span>Opens</span><span>Starts</span><span>Finish</span><span></span></div>
         <div id="boardRows"></div>
       </div></div>
+      <p class="note"><b>Why</b><span>Press an activity and its own next date and its own prices are all that is on the page.</span></p>
     </div>
   </div>
-
-  <!-- the spread: a photograph across the page, a line of theirs over its foot -->
-  <div class="spread">
-    <figure class="rvw"><img src="assets/img-11.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"><span class="cr-own credit">Your photograph</span></figure>
-    <div class="wrap">
-      <blockquote class="rv"><p>&ldquo;At Adventures Wales we offer a very wide range of high quality adventure activities to suit all ages and abilities.&rdquo;</p><footer>Adventures Wales</footer></blockquote>
-    </div>
-  </div>
-
-  <!-- the split: a tall photograph beside the day in figures -->
-  <div class="band glance">
-    <div class="wrap">
-      <div class="splitband">
-        <figure class="tallframe rvw"><img src="assets/img-12.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async" style="object-position:40% 50%"><span class="cr-own plate-credit">Your photograph</span></figure>
-        <div>
-          <div class="sechead" style="grid-template-columns:1fr;margin-bottom:0"><div><p class="eyebrow">At a glance</p><h2>The day, <em>in figures</em></h2></div><p class="lede">All-weather speedball arena for paintball; undercover arena for laser tag.</p></div>
-          <ul class="figs">
-            
-            <li><b class="phrase">Gorge walking, paintball, laser tag</b><span>What we play</span></li>
-            
-            
-            
-            <li><b data-count>Since 2004</b><span>Running</span></li>
-          </ul>
-          <p class="alsoline"><b>Also on site</b>Stag and hen weekends, school trips and residentials, kids parties, corporate and team building, muddy assault course, canyoning, gorge walking, coasteering, plus more.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- prices: three columns, a clean comparison -->
-  <div class="band">
-    <div class="wrap">
-      <div class="sechead"><div><p class="eyebrow">Prices</p><h2>What a day <em>costs</em></h2></div></div>
-      <div class="pricecards pkgcards">
-        
-        <article class="pricecard">
-          <div class="top"><p class="eyebrow">paintball</p><h3>Paintball, Play 200</h3><p class="price">£45<small>a player</small></p></div>
-          <ul><li>200 paintballs, semi automatic marker, combat overalls, face mask and goggles, marshals</li><li>2 hours</li><li>Minimum 6 players</li><li>12 and over</li></ul>
-          <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="0">Book this</button><a class="btn ghost sm" href="tel:+441656782300" hidden>Ask 01656 782 300</a></div>
-        </article>
-        
-        <article class="pricecard">
-          <div class="top"><p class="eyebrow">paintball</p><h3>Paintball, Play 500</h3><p class="price">£60<small>a player</small></p></div>
-          <ul><li>500 paintballs, semi automatic marker, combat overalls, face mask and goggles, marshals</li><li>2 hours</li><li>Minimum 6 players</li><li>12 and over</li></ul>
-          <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="1">Book this</button><a class="btn ghost sm" href="tel:+441656782300" hidden>Ask 01656 782 300</a></div>
-        </article>
-        
-        <article class="pricecard">
-          <div class="top"><p class="eyebrow">paintball</p><h3>Paintball Party</h3><p class="price">From £40<small>a child</small></p></div>
-          <ul><li>12 and over</li></ul>
-          <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="2">Book this</button><a class="btn ghost sm" href="tel:+441656782300" hidden>Ask 01656 782 300</a></div>
-        </article>
-        
-        <article class="pricecard">
-          <div class="top"><p class="eyebrow">laser tag</p><h3>Children's Laser Tag Party</h3><p class="price">£425<small>a group of up to 15</small></p></div>
-          <ul></ul>
-          <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="3">Book this</button><a class="btn ghost sm" href="tel:+441656782300" hidden>Ask 01656 782 300</a></div>
-        </article>
-        
-        <article class="pricecard">
-          <div class="top"><p class="eyebrow">muddy assault course</p><h3>Muddy Assault Course Party</h3><p class="price">£35<small>a child</small></p></div>
-          <ul><li>Minimum 10 players</li><li>7 and over</li></ul>
-          <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="4">Book this</button><a class="btn ghost sm" href="tel:+441656782300" hidden>Ask 01656 782 300</a></div>
-        </article>
-        
-        <article class="pricecard">
-          <div class="top"><p class="eyebrow">quad biking</p><h3>Quad Bike Sessions</h3><p class="price">From £35<small>a person</small></p></div>
-          <ul></ul>
-          <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="5">Book this</button><a class="btn ghost sm" href="tel:+441656782300" hidden>Ask 01656 782 300</a></div>
-        </article>
-        
-        <article class="pricecard">
-          <div class="top"><p class="eyebrow">axe throwing</p><h3>Axe Throwing Activity Session</h3><p class="price">From £35<small>a person</small></p></div>
-          <ul></ul>
-          <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="6">Book this</button><a class="btn ghost sm" href="tel:+441656782300" hidden>Ask 01656 782 300</a></div>
-        </article>
-        
-      </div>
-      
-      <p class="swipehint" aria-hidden="true">Swipe to compare</p>
-      
-      
-    </div>
-  </div>
-
+  
   <!-- the next event: read off the calendar; with nothing in the diary the band is not shown -->
   <div class="band tight plate nextev" data-evband hidden>
     <div class="wrap">
@@ -2108,58 +2641,49 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
       </div>
     </div>
   </div>
-
-  <!-- membership: the one ink band -->
   
-
-  <!-- groups: the group photograph across the page -->
-  <div class="spread groupsband">
-    <figure class="rvw"><img src="assets/img-10.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async" style="object-position:50% 35%"><span class="cr-own credit">Your photograph</span></figure>
-    <div class="wrap">
-      <div class="panel rv"><p class="eyebrow red">Groups</p><h2>Bring <em>your group</em></h2><p class="lede">Kids' parties, stag and hen weekends, school trips and team building. Bigger groups get a discount.</p><button class="btn primary" style="margin-top:18px" data-go="parties">Groups and parties <span class="arr" aria-hidden="true">&rarr;</span></button></div>
+  <!-- the photographs as one long strip -->
+  <div class="railband">
+    <div class="rail" data-pics="7" tabindex="0" role="group" aria-label="Photographs">
+      <figure><img src="assets/img-11.jpg" alt="" loading="lazy" decoding="async"><span class="cr-own plate-credit">Your photograph</span></figure>
+      <figure><img src="assets/img-12.jpg" alt="" loading="lazy" decoding="async"><span class="cr-own plate-credit">Your photograph</span></figure>
+      <figure><img src="assets/img-11.jpg" alt="" loading="lazy" decoding="async"><span class="cr-own plate-credit">Your photograph</span></figure>
+      <figure><img src="assets/img-8.jpg" alt="" loading="lazy" decoding="async"><span class="cr-own plate-credit">Your photograph</span></figure>
+      <figure><img src="assets/img-10.jpg" alt="" loading="lazy" decoding="async"><span class="cr-own plate-credit">Your photograph</span></figure>
+      <figure><img src="assets/img-7.jpg" alt="" loading="lazy" decoding="async"><span class="cr-own plate-credit">Your photograph</span></figure>
+      <figure><img src="assets/img-10.jpg" alt="" loading="lazy" decoding="async"><span class="cr-own plate-credit">Your photograph</span></figure>
+      
+      
     </div>
   </div>
-
-  <!-- in pictures: an offset collage -->
-  <div class="band">
+  
+  <!-- groups and parties: only where they take them -->
+  <div class="groups">
     <div class="wrap">
-      <div class="sechead"><div><p class="eyebrow">In pictures</p><h2>On the <em>ground</em></h2></div><p class="lede">Our paintball arena, quad bike tracks, axe throwing and zip slides are all here at our centre.</p></div>
-      <div class="collage" data-ph="1" data-ph-kind="photo"><span class="phtag">Your own photographs</span>
-        <figure class="rvw"><img src="assets/img-8.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async" style="object-position:60% 50%"><figcaption><b>01</b><span class="cr-own">Your photograph</span></figcaption></figure>
-        <figure class="rvw"><img src="assets/img-7.jpg" alt="" width="1600" height="720" loading="lazy" decoding="async"><figcaption><b>02</b><span class="cr-own">Your photograph</span></figcaption></figure>
-        
-        
-        
-      </div>
-      <p class="note"><b>Why</b><span>Your own photographs, cropped like plates in a magazine and labelled as yours. A generated stand-in says so on the picture until you send the real one.</span></p>
+      <h2>Bring <em>your group</em></h2>
+      <div><p class="lede">Kids' parties, stag and hen weekends, school trips and team building. Bigger groups get a discount.</p><button class="btn primary lg" data-go="parties"><span>Groups and parties <span class="arr" aria-hidden="true">&rarr;</span></span></button></div>
     </div>
   </div>
-
+  
   <!-- reviews: only when there are reviews to quote, word for word -->
   
-
-  <!-- find us -->
-  <div class="band findus" id="ground">
-    <div class="wrap">
-      <div class="splitband">
-        <div>
-          <p class="eyebrow red">Find us</p>
-          <p class="addr">Parc Newydd Farm<br>Pyle<br>Bridgend<br>CF36 3EX</p>
-          <div class="row">
-            <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=CF36+3EX" target="_blank" rel="noopener">Directions <span class="arr" aria-hidden="true">&rarr;</span></a>
-            <a class="btn ghost" href="tel:+441656782300">Call 01656 782 300</a>
-          </div>
-        </div>
-        <div>
-        <figure class="tallframe findframe rvw"><img src="assets/img-6.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async" style="object-position:50% 45%"><span class="cr-own plate-credit">Your photograph</span></figure>
+  
+  <!-- the finish: where it is, and the questions a sourced fact answers -->
+  <div class="finish" id="ground">
+    <div class="fin find">
+      <div class="fplace wrap">
+        <p class="eyebrow">Find us</p>
+        <p class="addr">Parc Newydd Farm<br>Pyle<br>Bridgend<br>CF36 3EX</p>
         <div class="kvs here">
-          <div class="kv"><span>Email</span><b><a href="mailto:enquiries@adventureswales.co.uk">enquiries@adventureswales.co.uk</a></b></div>
           <div class="kv"><span>Parking</span><b>Free parking on site</b></div>
           
         </div>
+        <div class="row">
+          <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=CF36+3EX" target="_blank" rel="noopener">Directions</a>
+          <a class="btn ghost" href="tel:+441656782300">Call 01656 782 300</a>
+          <button class="btn ghost grpbtn" data-go="parties">Groups and parties</button>
         </div>
-      </div>
-      <!-- ---- part: flyin.html ----
+        <!-- ---- part: flyin.html ----
      The mount for the God's eye fly-in, dropped by the layout into the section
      that owns the ground. It is empty and hidden on purpose: flyin.js builds
      the stage, the HUD, the fact slabs, the attribution strip and the owner
@@ -2167,36 +2691,54 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
      a phone, a browser with no WebGL and a build with no token are all left
      with the static map and nothing half drawn. Reads no CONFIG. -->
 <div class="flyin" id="flyin" hidden aria-hidden="true"></div>
+      </div>
     </div>
-  </div>
-
-  <!-- FAQ: only the questions a sourced fact answers -->
-  <div class="band">
-    <div class="wrap">
-      <div class="sechead"><div><p class="eyebrow">Straight answers</p><h2>Before you <em>come</em></h2></div></div>
-      <div class="faq" id="faq">
-        
-        <details><summary>What can we do at Adventures Wales?</summary><div class="ans">Gorge walking; also paintball and laser tag, muddy assault course, canyoning, coasteering, surfing lessons, paddle boarding, white water rafting, surf kayaking, raft building, high ropes, rock climbing, quad biking, archery, axe throwing, four waterfalls walk, stag and hen weekends, school trips and residentials, kids parties, corporate and team building, charity abseiling, gift vouchers.</div></details>
-        
-        <details><summary>How much does it cost?</summary><div class="ans">Paintball, Play 200: £45 a player, 2 hours, minimum 6 players (200 paintballs, semi automatic marker, combat overalls, face mask and goggles, marshals). Paintball, Play 500: £60 a player, 2 hours, minimum 6 players (500 paintballs, semi automatic marker, combat overalls, face mask and goggles, marshals). Paintball Party: From £40 a child. Children's Laser Tag Party: £425 a group of up to 15. Muddy Assault Course Party: £35 a child, minimum 10 players.</div></details>
-        
-        <details><summary>Is there a minimum age?</summary><div class="ans">Laser tag from 5 and paintball from 12; quad bikes and high ropes from 7.</div></details>
-        
-        <details><summary>When are you open?</summary><div class="ans">Paintball can be booked online on Saturdays; groups can ask for other times.</div></details>
-        
-        <details><summary>What time should we arrive?</summary><div class="ans">Paintball sessions 10:00 to 12:00 and 13:30 to 15:30.</div></details>
-        
-        <details><summary>What is included?</summary><div class="ans">All specialist kit is supplied. Paintball includes a marker, overalls, face mask and marshals.</div></details>
-        
-        <details><summary>Can we book for a group or a party?</summary><div class="ans">Yes: kids' parties, stag and hen weekends, school trips and team days. A laser tag party is £425 for up to 15.</div></details>
-        
-        <details><summary>What is the site like?</summary><div class="ans">An outdoor activity centre at Parc Newydd Farm, Porthcawl. All-weather speedball arena for paintball; undercover arena for laser tag.</div></details>
-        
-        <details><summary>Where are you?</summary><div class="ans">Parc Newydd Farm, Pyle, Bridgend, CF36 3EX.</div></details>
-        
+    <div class="fin answers">
+      <div class="fask wrap">
+        <h2>Before you <em>come</em></h2>
+        <div class="faq" id="faq">
+          
+          <details><summary>What can we do at Adventures Wales?</summary><div class="ans">Gorge walking; also paintball and laser tag, muddy assault course, canyoning, coasteering, surfing lessons, paddle boarding, white water rafting, surf kayaking, raft building, high ropes, rock climbing, quad biking, archery, axe throwing, four waterfalls walk, stag and hen weekends, school trips and residentials, kids parties, corporate and team building, charity abseiling, gift vouchers.</div></details>
+          
+          <details><summary>How much does it cost?</summary><div class="ans">Paintball, Play 200: £45 a player, 2 hours, minimum 6 players (200 paintballs, semi automatic marker, combat overalls, face mask and goggles, marshals). Paintball, Play 500: £60 a player, 2 hours, minimum 6 players (500 paintballs, semi automatic marker, combat overalls, face mask and goggles, marshals). Paintball Party: From £40 a child. Children's Laser Tag Party: £425 a group of up to 15. Muddy Assault Course Party: £35 a child, minimum 10 players.</div></details>
+          
+          <details><summary>Is there a minimum age?</summary><div class="ans">Laser tag from 5 and paintball from 12; quad bikes and high ropes from 7.</div></details>
+          
+          <details><summary>When are you open?</summary><div class="ans">Paintball can be booked online on Saturdays; groups can ask for other times.</div></details>
+          
+          <details><summary>What time should we arrive?</summary><div class="ans">Paintball sessions 10:00 to 12:00 and 13:30 to 15:30.</div></details>
+          
+          <details><summary>What is included?</summary><div class="ans">All specialist kit is supplied. Paintball includes a marker, overalls, face mask and marshals.</div></details>
+          
+          <details><summary>Can we book for a group or a party?</summary><div class="ans">Yes: kids' parties, stag and hen weekends, school trips and team days. A laser tag party is £425 for up to 15.</div></details>
+          
+          <details><summary>What is the site like?</summary><div class="ans">An outdoor activity centre at Parc Newydd Farm, Porthcawl. All-weather speedball arena for paintball; undercover arena for laser tag.</div></details>
+          
+          <details><summary>Where are you?</summary><div class="ans">Parc Newydd Farm, Pyle, Bridgend, CF36 3EX.</div></details>
+          
+        </div>
+        <button class="btn primary lg finbook" data-go="book"><span>Book now <span class="arr" aria-hidden="true">&rarr;</span></span></button>
       </div>
     </div>
   </div>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </section>
 
 <!-- ============ GAME DAYS ============ -->
@@ -2378,43 +2920,43 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
       <div class="sechead"><div><p class="eyebrow">Prices</p><h2>What it costs</h2></div><p class="lede"><span>Every package, with what it includes.</span></p></div>
       <div class="pricecards pkgcards">
         
-        <article class="pricecard">
+        <article data-pkg-act="paintball" class="pricecard">
           <div class="top"><p class="eyebrow">paintball</p><h3>Paintball, Play 200</h3><p class="price">£45<small>a player</small></p></div>
           <ul><li>200 paintballs, semi automatic marker, combat overalls, face mask and goggles, marshals</li><li>2 hours</li><li>Minimum 6 players</li><li>12 and over</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="0">Book this</button><a class="btn ghost sm" href="tel:+441656782300" hidden>Ask 01656 782 300</a></div>
         </article>
         
-        <article class="pricecard">
+        <article data-pkg-act="paintball" class="pricecard">
           <div class="top"><p class="eyebrow">paintball</p><h3>Paintball, Play 500</h3><p class="price">£60<small>a player</small></p></div>
           <ul><li>500 paintballs, semi automatic marker, combat overalls, face mask and goggles, marshals</li><li>2 hours</li><li>Minimum 6 players</li><li>12 and over</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="1">Book this</button><a class="btn ghost sm" href="tel:+441656782300" hidden>Ask 01656 782 300</a></div>
         </article>
         
-        <article class="pricecard">
+        <article data-pkg-act="paintball" class="pricecard">
           <div class="top"><p class="eyebrow">paintball</p><h3>Paintball Party</h3><p class="price">From £40<small>a child</small></p></div>
           <ul><li>12 and over</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="2">Book this</button><a class="btn ghost sm" href="tel:+441656782300" hidden>Ask 01656 782 300</a></div>
         </article>
         
-        <article class="pricecard">
+        <article data-pkg-act="laser-tag" class="pricecard">
           <div class="top"><p class="eyebrow">laser tag</p><h3>Children's Laser Tag Party</h3><p class="price">£425<small>a group of up to 15</small></p></div>
           <ul></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="3">Book this</button><a class="btn ghost sm" href="tel:+441656782300" hidden>Ask 01656 782 300</a></div>
         </article>
         
-        <article class="pricecard">
+        <article data-pkg-act="muddy-assault-course" class="pricecard">
           <div class="top"><p class="eyebrow">muddy assault course</p><h3>Muddy Assault Course Party</h3><p class="price">£35<small>a child</small></p></div>
           <ul><li>Minimum 10 players</li><li>7 and over</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="4">Book this</button><a class="btn ghost sm" href="tel:+441656782300" hidden>Ask 01656 782 300</a></div>
         </article>
         
-        <article class="pricecard">
+        <article data-pkg-act="quad-biking" class="pricecard">
           <div class="top"><p class="eyebrow">quad biking</p><h3>Quad Bike Sessions</h3><p class="price">From £35<small>a person</small></p></div>
           <ul></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="5">Book this</button><a class="btn ghost sm" href="tel:+441656782300" hidden>Ask 01656 782 300</a></div>
         </article>
         
-        <article class="pricecard">
+        <article data-pkg-act="axe-throwing" class="pricecard">
           <div class="top"><p class="eyebrow">axe throwing</p><h3>Axe Throwing Activity Session</h3><p class="price">From £35<small>a person</small></p></div>
           <ul></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="6">Book this</button><a class="btn ghost sm" href="tel:+441656782300" hidden>Ask 01656 782 300</a></div>
@@ -2537,26 +3079,26 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
         <li><button data-go="members">Prices</button></li>
         <li><button data-go="parties">Groups and parties</button></li>
         </ul></div>
-      <div><h4>The site</h4><ul>
+      <div class="f-site"><h4>The site</h4><ul>
         <li>Free parking on site</li><li>Parc Newydd Farm, Pyle</li></ul></div>
-      <div><h4>Prices</h4><ul>
+      <div><div class="f-prices"><h4>Prices</h4><ul>
         
         
-        <li>Paintball, Play 200: £45<span> a player</span></li>
+        <li data-pkg-act="paintball">Paintball, Play 200: £45<span> a player</span></li>
         
-        <li>Paintball, Play 500: £60<span> a player</span></li>
+        <li data-pkg-act="paintball">Paintball, Play 500: £60<span> a player</span></li>
         
-        <li>Paintball Party: From £40<span> a child</span></li>
+        <li data-pkg-act="paintball">Paintball Party: From £40<span> a child</span></li>
         
-        <li>Children's Laser Tag Party: £425<span> a group of up to 15</span></li>
+        <li data-pkg-act="laser-tag">Children's Laser Tag Party: £425<span> a group of up to 15</span></li>
         
-        <li>Muddy Assault Course Party: £35<span> a child</span></li>
+        <li data-pkg-act="muddy-assault-course">Muddy Assault Course Party: £35<span> a child</span></li>
         
-        <li>Quad Bike Sessions: From £35<span> a person</span></li>
+        <li data-pkg-act="quad-biking">Quad Bike Sessions: From £35<span> a person</span></li>
         
-        <li>Axe Throwing Activity Session: From £35<span> a person</span></li>
-        </ul>
-        <h4 style="margin-top:18px">Follow</h4>
+        <li data-pkg-act="axe-throwing">Axe Throwing Activity Session: From £35<span> a person</span></li>
+        </ul></div>
+        <h4 class="f-follow">Follow</h4>
         <ul><li><a href="https://www.facebook.com/adventureswalesactivitycentre/">Facebook</a></li><li><a href="https://www.instagram.com/adventures_wales/">Instagram</a></li></ul>
       </div>
     </div>
@@ -2655,7 +3197,7 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
 /* One object, written by engine/build.mjs out of businesses/<slug>.json. Every
    engine part reads its business-specific values from here, so no part carries
    a client's name, price, date, copy or file name. */
-const CONFIG = {"groupDeposit":null,"labels":{"next":"Next date","day":"Date","book":"Book now"},"slug":"adventures-wales","layout":"editorial-split","business":{"name":"Adventures Wales","short":"Adventures Wales","legalName":"Adventures Wales","kind":"Outdoor activity centre","site":"https://adventureswales.co.uk","domain":"adventureswales.co.uk","phone":"01656 782 300","phoneE164":"+441656782300","street":"Parc Newydd Farm","town":"Pyle","county":"Bridgend","postcode":"CF36 3EX","address":"Parc Newydd Farm, Pyle, Bridgend, CF36 3EX","address_short":"Parc Newydd Farm &middot; Pyle &middot; CF36 3EX","address_lines":"Parc Newydd Farm<br>Pyle<br>Bridgend<br>CF36 3EX","place":"Parc Newydd Farm, Pyle","facebook":"https://www.facebook.com/adventureswalesactivitycentre/","email":"enquiries@adventureswales.co.uk","rating":"","reviews":"","geo":{"lat":"51.5023","lng":"-3.7149"},"addressLine":"Parc Newydd Farm, Pyle, Bridgend, CF36 3EX","postcodeUrl":"CF36+3EX"},"design":{"hero":"photograph","map":{"spots":{"gate":{"x":46,"y":82},"safe":{"x":38,"y":64},"field":{"x":30,"y":44},"wood":{"x":56,"y":32},"trench":{"x":70,"y":58},"village":{"x":20,"y":50},"street":{"x":52,"y":46},"unit":{"x":50,"y":50}}},"accent":"#F48E1E","notes":"Accent #F48E1E from the logo; the template's own palette otherwise.","opening":"half"},"brand":{"palette":{"paper":"#F9F9F9","ink":"#222222","accent":"#F48E1E","accent_ink":"#A66114","muted":"#727272"},"type":{"display":"Barlow Condensed","body":"Open Sans","source":"https://www.adventureswales.co.uk/","as_painted":{"display":"Roboto","body":"Open Sans"},"display_spec":"Barlow Condensed:wght@400;700;800;900"},"image":{"treatment":"as shot","grade":"colour","scrim":"left","source":"the template"},"shape":{"buttons":"rounded","source":"https://adventureswales.co.uk: buttons painted 5px round at 41px high"},"icons":"solid","composition":null,"spacing":null,"mark":"img-1.png","source":"https://www.adventureswales.co.uk/: Orange (#F48E1E) Adventures lettering in the logo, orange Book Now button and icons, black header, off-white page.","reviewed":"brand89, 2026-12-23","checked":{"ink_on_paper":15.11,"accent_ink_on_paper":4.59,"muted_on_paper":4.57,"scheme":"light"},"tone":"light ground, one accent, a condensed sans for the headlines"},"assets":{"logo":"assets/img-1.png","logo-2":"assets/img-1.png","logo-3":"assets/img-1.png","photo-5":"assets/img-6.jpg","photo-4":"assets/img-7.jpg","photo-9":"assets/img-7.jpg","photo-8":"assets/img-8.jpg","hero-1":"assets/img-9.jpg","hero-3":"assets/img-10.jpg","photo-3":"assets/img-10.jpg","hero-2":"assets/img-11.jpg","photo-6":"assets/img-11.jpg","photo-7":"assets/img-12.jpg","img-1":"assets/img-1.png","img-1.png":"assets/img-1.png","img-2":"assets/img-2.jpg","img-2.jpg":"assets/img-2.jpg","img-3":"assets/img-3.svg","img-3.svg":"assets/img-3.svg","img-4":"assets/img-4.jpg","img-4.jpg":"assets/img-4.jpg","img-5":"assets/img-5.jpg","img-5.jpg":"assets/img-5.jpg","img-6":"assets/img-6.jpg","img-6.jpg":"assets/img-6.jpg","img-7":"assets/img-7.jpg","img-7.jpg":"assets/img-7.jpg","img-8":"assets/img-8.jpg","img-8.jpg":"assets/img-8.jpg","img-9":"assets/img-9.jpg","img-9.jpg":"assets/img-9.jpg","img-10":"assets/img-10.jpg","img-10.jpg":"assets/img-10.jpg","img-11":"assets/img-11.jpg","img-11.jpg":"assets/img-11.jpg","img-12":"assets/img-12.jpg","img-12.jpg":"assets/img-12.jpg","img-13":"assets/img-13.jpg","img-13.jpg":"assets/img-13.jpg","img-14":"assets/img-14.jpg","img-14.jpg":"assets/img-14.jpg","img-15":"assets/img-15.webp","img-15.webp":"assets/img-15.webp"},"siteUrl":"https://thinkwork.info/airsoft/adventures-wales/","aocUrl":"","consoleUrl":"https://app.tryampd.com/demo/try/9593afcdeb7247ceb5f9afbb32ee1752","fares":{"walkon":{"full":{"n":25,"m":20},"half":{"n":15,"m":12}},"hire":{"full":{"n":45,"m":40},"half":{"n":30,"m":25}},"sample":true},"membership":{"price":40,"year":"January to December","yearEnd":"end of December","renewMonth":1,"note":"No membership is published on their site: hidden.","hidden":true,"sample":true},"schedule":{"times":["","10:00","12:00"],"lunch":"","regular":{"day":0,"dayName":"Sunday","label":"Game day","detail":"Paintball sessions 10:00 to 12:00 and 13:30 to 15:30.","count":12},"cap":60,"timesSample":false,"hoursText":"","timesFor":["paintball"],"timesBy":{"paintball":{"times":["","10:00","12:00"],"hoursText":""}},"timesDays":{},"timesSource":"https://widget.eola.co/675/activities/paintball","words":"Paintball can be booked online on Saturdays; groups can ask for other times.","short":"Paintball on Saturdays. Ask us for other times.","daysSource":"https://widget.eola.co/675/activities/paintball","weekly":[],"upcoming":[]},"events":[],"sports":["paintball","laser tag"],"packages":[{"key":"paintball-play-200","activity":"paintball","name":"Paintball, Play 200","price":45,"unit":"a player","per_player":true,"group_size":null,"includes":"200 paintballs, semi automatic marker, combat overalls, face mask and goggles, marshals","ages":"12 and over","min_group":6,"group":"minimum 6 players","duration":"2 hours","source":"https://www.adventureswales.co.uk/on-land/paintballing/","quote":"Paintball Games prices Play 200 With 200 paintballs £45","sample":false,"from":false,"unconfirmed":false,"price_text":"£45","days":[6],"dates":[],"booking":"by booking","times":null,"max_group":20,"membership":false,"addon":false,"members":false,"line":"£45 a player, 2 hours, minimum 6 players"},{"key":"paintball-play-500","activity":"paintball","name":"Paintball, Play 500","price":60,"unit":"a player","per_player":true,"group_size":null,"includes":"500 paintballs, semi automatic marker, combat overalls, face mask and goggles, marshals","ages":"12 and over","min_group":6,"group":"minimum 6 players","duration":"2 hours","source":"https://www.adventureswales.co.uk/on-land/paintballing/","quote":"Play 500 With 500 balls £60","sample":false,"from":false,"unconfirmed":false,"price_text":"£60","days":[6],"dates":[],"booking":"by booking","times":null,"max_group":20,"membership":false,"addon":false,"members":false,"line":"£60 a player, 2 hours, minimum 6 players"},{"key":"paintball-party","activity":"paintball","name":"Paintball Party","price":40,"unit":"a child","per_player":true,"group_size":null,"includes":"","ages":"12 and over","min_group":null,"group":"","duration":"","source":"https://www.adventureswales.co.uk/kids-parties-bridgend/","quote":"Paintball Party Children's Party from £40 per person ... Age Range: Suitable for 12+ years.","sample":false,"from":true,"unconfirmed":false,"price_text":"From £40","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"From £40 a child"},{"key":"children-s-laser-tag-party","activity":"laser tag","name":"Children's Laser Tag Party","price":425,"unit":"a group of up to 15","per_player":false,"group_size":15,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://www.adventureswales.co.uk/on-land/laser-tag-cardiff/","quote":"Children's Laser Tag Party Invite up to 15 persons £425.00","sample":false,"from":false,"unconfirmed":false,"price_text":"£425","days":[],"dates":[],"booking":"by booking","times":null,"max_group":15,"membership":false,"addon":false,"members":false,"line":"£425 a group of up to 15"},{"key":"muddy-assault-course-party","activity":"muddy assault course","name":"Muddy Assault Course Party","price":35,"unit":"a child","per_player":true,"group_size":null,"includes":"","ages":"7 and over","min_group":10,"group":"minimum 10 players","duration":"","source":"https://www.adventureswales.co.uk/kids-parties-bridgend/","quote":"Muddy Assault Course Party from only £35 per person ... Special Rates: Only £35pp for groups of 10+ children.","sample":false,"from":false,"unconfirmed":false,"price_text":"£35","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£35 a child, minimum 10 players"},{"key":"quad-bike-sessions","activity":"quad biking","name":"Quad Bike Sessions","price":35,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://www.adventureswales.co.uk/on-land/quad-biking/","quote":"Our Quad Bike Sessions Sessions from £35.00pp","sample":false,"from":true,"unconfirmed":false,"price_text":"From £35","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"From £35 a person"},{"key":"axe-throwing-activity-session","activity":"axe throwing","name":"Axe Throwing Activity Session","price":35,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://www.adventureswales.co.uk/on-land/axe-throwing-cardiff/","quote":"Our Axe Throwing experience starts from £35pp ... Axe Throwing Activity Session £35","sample":false,"from":true,"unconfirmed":false,"price_text":"From £35","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"From £35 a person"}],"usePackages":true,"fareKind":{"walkon.full.n":"sample","walkon.full.m":"sample","walkon.half.n":"sample","walkon.half.m":"sample","hire.full.n":"sample","hire.full.m":"sample","hire.half.n":"sample","hire.half.m":"sample"},"lead":"gorge walking","activities":["muddy assault course","canyoning","gorge walking","coasteering","surfing lessons","paddle boarding","white water rafting","surf kayaking","raft building","high ropes","rock climbing","quad biking","archery","axe throwing","four waterfalls walk","stag and hen weekends","school trips and residentials","kids parties","corporate and team building","charity abseiling","gift vouchers"],"mode":"proposal","ref":"AW","copy":{"todayTake":"Sample take so far today.","breakEven":"Sample break-even line for a Sunday.","renewToast":"Sample: membership renewal reminder.","sumOwn":"Walk-on","lineOwn":"Your place on the day.","sumMember":"Walk-on, member rate","lineMember":"Members pay less on every game day.","fareboard":{"sumOwn":"Walk-on","lineOwn":"Your place on the day.","sumMember":"Member walk-on","lineMember":"The member rate."},"band1":"Adventures since 2004.","band2":"On land and on water.","band3":"All ages and abilities.","shop_title":"Give someone an adventure","shop_line":"Gift vouchers for any of our activities, valid."},"sample":{"spaces":[],"fares":{"price_nonmember_walkon_full":25,"price_member_walkon_full":20,"price_nonmember_hire_full":45,"price_member_hire_full":40,"price_nonmember_walkon_half":15,"price_member_walkon_half":12,"price_nonmember_hire_half":30,"price_member_hire_half":25,"price_walkon_full":25,"price_walkon_day":25,"price_hire":20,"price_rental_full":45,"price_rental_day":45,"price_nerf":15,"price_taster":20},"addons":[],"block":{"price":200,"days":1,"dayRate":200,"label":"Private hire, up to 20 players","note":"Sample private hire price."},"products":[["BB pack, 0.20g, 2000",8,"BBs and gas"],["HPA fill",3,"BBs and gas"],["Buff / snood",12,"Clothing"],["Tracer BBs, 1000",10,"BBs and gas"]],"model":{"days":52,"addAvg":4,"groupAvg":6,"foodPer":6,"depositPct":20},"live":{"time":"11:00","day":"Sunday","game":2,"of":5,"next":"12:00","onSite":38,"inGate":4,"closed":""},"backend":{"names":["Alex Sample","Sam Sample","Jo Sample","Chris Sample","Pat Sample","Robin Sample","Ash Sample","Lee Sample"],"mix":[["walkon","full",false,4],["walkon","full",true,3],["hire","full",false,3]],"noWaiver":[2],"under18":[5],"pinName":"GATE-01","pre":{"lunch":{"n":10,"p":6,"label":"Hot lunch"},"balls":{"n":6,"p":5,"label":"Extra paintballs"}},"joinedToday":2,"lastYear":48,"lastYearPlayers":34,"walkups":3,"cardFees":1.5,"chronoTime":"09:15","bracketSize":8,"membersCount":60,"bookings":[],"members":[],"entrants":[],"moneyLines":[["Walk-on x24","£600"],["Hire x9","£405"],["Nerf x6","£90"]],"payouts":[["Top gun prize","£30"]],"annPost":"Posted to the gate noticeboard after each game day."},"blockOff":true},"content":{"labels":{"walkon":"Walk-on","hire":"Hire","half":"Half day","walkonLine":"Your place on the day.","eventKit":""},"jsonld":{"description":"Adventures Wales: outdoor activities on land and water in Porthcawl, for families, groups and schools.","fareLabels":{"walkon":"Walk-on","hire":"Hire"}}},"cesiumToken":"","faq":[{"key":"what","q":"What can we do at Adventures Wales?","a":"Gorge walking; also paintball and laser tag, muddy assault course, canyoning, coasteering, surfing lessons, paddle boarding, white water rafting, surf kayaking, raft building, high ropes, rock climbing, quad biking, archery, axe throwing, four waterfalls walk, stag and hen weekends, school trips and residentials, kids parties, corporate and team building, charity abseiling, gift vouchers."},{"key":"price","q":"How much does it cost?","a":"Paintball, Play 200: £45 a player, 2 hours, minimum 6 players (200 paintballs, semi automatic marker, combat overalls, face mask and goggles, marshals). Paintball, Play 500: £60 a player, 2 hours, minimum 6 players (500 paintballs, semi automatic marker, combat overalls, face mask and goggles, marshals). Paintball Party: From £40 a child. Children's Laser Tag Party: £425 a group of up to 15. Muddy Assault Course Party: £35 a child, minimum 10 players."},{"key":"age","q":"Is there a minimum age?","a":"Laser tag from 5 and paintball from 12; quad bikes and high ropes from 7."},{"key":"days","q":"When are you open?","a":"Paintball can be booked online on Saturdays; groups can ask for other times."},{"key":"arrive","q":"What time should we arrive?","a":"Paintball sessions 10:00 to 12:00 and 13:30 to 15:30."},{"key":"kit","q":"What is included?","a":"All specialist kit is supplied. Paintball includes a marker, overalls, face mask and marshals."},{"key":"groups","q":"Can we book for a group or a party?","a":"Yes: kids' parties, stag and hen weekends, school trips and team days. A laser tag party is £425 for up to 15."},{"key":"site","q":"What is the site like?","a":"An outdoor activity centre at Parc Newydd Farm, Porthcawl. All-weather speedball arena for paintball; undercover arena for laser tag."},{"key":"where","q":"Where are you?","a":"Parc Newydd Farm, Pyle, Bridgend, CF36 3EX."}]};
+const CONFIG = {"groupDeposit":null,"labels":{"next":"Next date","day":"Date","book":"Book now"},"slug":"adventures-wales","layout":"editorial-split","business":{"name":"Adventures Wales","short":"Adventures Wales","legalName":"Adventures Wales","kind":"Outdoor activity centre","site":"https://adventureswales.co.uk","domain":"adventureswales.co.uk","phone":"01656 782 300","phoneE164":"+441656782300","street":"Parc Newydd Farm","town":"Pyle","county":"Bridgend","postcode":"CF36 3EX","address":"Parc Newydd Farm, Pyle, Bridgend, CF36 3EX","address_short":"Parc Newydd Farm &middot; Pyle &middot; CF36 3EX","address_lines":"Parc Newydd Farm<br>Pyle<br>Bridgend<br>CF36 3EX","place":"Parc Newydd Farm, Pyle","facebook":"https://www.facebook.com/adventureswalesactivitycentre/","email":"enquiries@adventureswales.co.uk","rating":"","reviews":"","geo":{"lat":"51.5023","lng":"-3.7149"},"addressLine":"Parc Newydd Farm, Pyle, Bridgend, CF36 3EX","postcodeUrl":"CF36+3EX"},"design":{"hero":"photograph","map":{"spots":{"gate":{"x":46,"y":82},"safe":{"x":38,"y":64},"field":{"x":30,"y":44},"wood":{"x":56,"y":32},"trench":{"x":70,"y":58},"village":{"x":20,"y":50},"street":{"x":52,"y":46},"unit":{"x":50,"y":50}}},"accent":"#F48E1E","notes":"Accent #F48E1E from the logo; the template's own palette otherwise.","opening":"half","arrange":"multi-a"},"brand":{"palette":{"paper":"#F9F9F9","ink":"#222222","accent":"#F48E1E","accent_ink":"#A66114","muted":"#727272"},"type":{"display":"Barlow Condensed","body":"Open Sans","source":"https://www.adventureswales.co.uk/","as_painted":{"display":"Roboto","body":"Open Sans"},"display_spec":"Barlow Condensed:wght@400;700;800;900"},"image":{"treatment":"as shot","grade":"colour","scrim":"left","source":"the template"},"shape":{"buttons":"rounded","source":"https://adventureswales.co.uk: buttons painted 5px round at 41px high"},"icons":"solid","composition":null,"spacing":null,"mark":"img-1.png","source":"https://www.adventureswales.co.uk/: Orange (#F48E1E) Adventures lettering in the logo, orange Book Now button and icons, black header, off-white page.","reviewed":"brand89, 2026-12-23","checked":{"ink_on_paper":15.11,"accent_ink_on_paper":4.59,"muted_on_paper":4.57,"scheme":"light"},"tone":"light ground, one accent, a condensed sans for the headlines"},"assets":{"logo":"assets/img-1.png","logo-2":"assets/img-1.png","logo-3":"assets/img-1.png","photo-5":"assets/img-6.jpg","photo-4":"assets/img-7.jpg","photo-9":"assets/img-7.jpg","photo-8":"assets/img-8.jpg","hero-1":"assets/img-9.jpg","hero-3":"assets/img-10.jpg","photo-3":"assets/img-10.jpg","hero-2":"assets/img-11.jpg","photo-6":"assets/img-11.jpg","photo-7":"assets/img-12.jpg","img-1":"assets/img-1.png","img-1.png":"assets/img-1.png","img-2":"assets/img-2.jpg","img-2.jpg":"assets/img-2.jpg","img-3":"assets/img-3.svg","img-3.svg":"assets/img-3.svg","img-4":"assets/img-4.jpg","img-4.jpg":"assets/img-4.jpg","img-5":"assets/img-5.jpg","img-5.jpg":"assets/img-5.jpg","img-6":"assets/img-6.jpg","img-6.jpg":"assets/img-6.jpg","img-7":"assets/img-7.jpg","img-7.jpg":"assets/img-7.jpg","img-8":"assets/img-8.jpg","img-8.jpg":"assets/img-8.jpg","img-9":"assets/img-9.jpg","img-9.jpg":"assets/img-9.jpg","img-10":"assets/img-10.jpg","img-10.jpg":"assets/img-10.jpg","img-11":"assets/img-11.jpg","img-11.jpg":"assets/img-11.jpg","img-12":"assets/img-12.jpg","img-12.jpg":"assets/img-12.jpg","img-13":"assets/img-13.jpg","img-13.jpg":"assets/img-13.jpg","img-14":"assets/img-14.jpg","img-14.jpg":"assets/img-14.jpg","img-15":"assets/img-15.webp","img-15.webp":"assets/img-15.webp"},"siteUrl":"https://thinkwork.info/airsoft/adventures-wales/","aocUrl":"","consoleUrl":"https://app.tryampd.com/demo/try/9593afcdeb7247ceb5f9afbb32ee1752","fares":{"walkon":{"full":{"n":25,"m":20},"half":{"n":15,"m":12}},"hire":{"full":{"n":45,"m":40},"half":{"n":30,"m":25}},"sample":true},"membership":{"price":40,"year":"January to December","yearEnd":"end of December","renewMonth":1,"note":"No membership is published on their site: hidden.","hidden":true,"sample":true},"schedule":{"times":["","10:00","12:00"],"lunch":"","regular":{"day":0,"dayName":"Sunday","label":"Game day","detail":"Paintball sessions 10:00 to 12:00 and 13:30 to 15:30.","count":12},"cap":60,"timesSample":false,"hoursText":"","timesFor":["paintball"],"timesBy":{"paintball":{"times":["","10:00","12:00"],"hoursText":""}},"timesDays":{},"timesSource":"https://widget.eola.co/675/activities/paintball","words":"Paintball can be booked online on Saturdays; groups can ask for other times.","short":"Paintball on Saturdays. Ask us for other times.","daysSource":"https://widget.eola.co/675/activities/paintball","weekly":[],"upcoming":[]},"events":[],"sports":["paintball","laser tag"],"packages":[{"key":"paintball-play-200","activity":"paintball","name":"Paintball, Play 200","price":45,"unit":"a player","per_player":true,"group_size":null,"includes":"200 paintballs, semi automatic marker, combat overalls, face mask and goggles, marshals","ages":"12 and over","min_group":6,"group":"minimum 6 players","duration":"2 hours","source":"https://www.adventureswales.co.uk/on-land/paintballing/","quote":"Paintball Games prices Play 200 With 200 paintballs £45","sample":false,"from":false,"unconfirmed":false,"price_text":"£45","days":[6],"dates":[],"booking":"by booking","times":null,"max_group":20,"membership":false,"addon":false,"members":false,"line":"£45 a player, 2 hours, minimum 6 players","act":"paintball"},{"key":"paintball-play-500","activity":"paintball","name":"Paintball, Play 500","price":60,"unit":"a player","per_player":true,"group_size":null,"includes":"500 paintballs, semi automatic marker, combat overalls, face mask and goggles, marshals","ages":"12 and over","min_group":6,"group":"minimum 6 players","duration":"2 hours","source":"https://www.adventureswales.co.uk/on-land/paintballing/","quote":"Play 500 With 500 balls £60","sample":false,"from":false,"unconfirmed":false,"price_text":"£60","days":[6],"dates":[],"booking":"by booking","times":null,"max_group":20,"membership":false,"addon":false,"members":false,"line":"£60 a player, 2 hours, minimum 6 players","act":"paintball"},{"key":"paintball-party","activity":"paintball","name":"Paintball Party","price":40,"unit":"a child","per_player":true,"group_size":null,"includes":"","ages":"12 and over","min_group":null,"group":"","duration":"","source":"https://www.adventureswales.co.uk/kids-parties-bridgend/","quote":"Paintball Party Children's Party from £40 per person ... Age Range: Suitable for 12+ years.","sample":false,"from":true,"unconfirmed":false,"price_text":"From £40","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"From £40 a child","act":"paintball"},{"key":"children-s-laser-tag-party","activity":"laser tag","name":"Children's Laser Tag Party","price":425,"unit":"a group of up to 15","per_player":false,"group_size":15,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://www.adventureswales.co.uk/on-land/laser-tag-cardiff/","quote":"Children's Laser Tag Party Invite up to 15 persons £425.00","sample":false,"from":false,"unconfirmed":false,"price_text":"£425","days":[],"dates":[],"booking":"by booking","times":null,"max_group":15,"membership":false,"addon":false,"members":false,"line":"£425 a group of up to 15","act":"laser-tag"},{"key":"muddy-assault-course-party","activity":"muddy assault course","name":"Muddy Assault Course Party","price":35,"unit":"a child","per_player":true,"group_size":null,"includes":"","ages":"7 and over","min_group":10,"group":"minimum 10 players","duration":"","source":"https://www.adventureswales.co.uk/kids-parties-bridgend/","quote":"Muddy Assault Course Party from only £35 per person ... Special Rates: Only £35pp for groups of 10+ children.","sample":false,"from":false,"unconfirmed":false,"price_text":"£35","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£35 a child, minimum 10 players","act":"muddy-assault-course"},{"key":"quad-bike-sessions","activity":"quad biking","name":"Quad Bike Sessions","price":35,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://www.adventureswales.co.uk/on-land/quad-biking/","quote":"Our Quad Bike Sessions Sessions from £35.00pp","sample":false,"from":true,"unconfirmed":false,"price_text":"From £35","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"From £35 a person","act":"quad-biking"},{"key":"axe-throwing-activity-session","activity":"axe throwing","name":"Axe Throwing Activity Session","price":35,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://www.adventureswales.co.uk/on-land/axe-throwing-cardiff/","quote":"Our Axe Throwing experience starts from £35pp ... Axe Throwing Activity Session £35","sample":false,"from":true,"unconfirmed":false,"price_text":"From £35","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"From £35 a person","act":"axe-throwing"}],"usePackages":true,"fareKind":{"walkon.full.n":"sample","walkon.full.m":"sample","walkon.half.n":"sample","walkon.half.m":"sample","hire.full.n":"sample","hire.full.m":"sample","hire.half.n":"sample","hire.half.m":"sample"},"activityGroups":[{"key":"paintball","activity":"paintball","name":"Paintball","price":"From £45","unit":"a player","line":"From £45 a player","ages":"12 and over","count":3,"photo":"","ask":false},{"key":"laser-tag","activity":"laser tag","name":"Laser tag","price":"£425","unit":"a group of up to 15","line":"£425 a group of up to 15","ages":"","count":1,"photo":"","ask":false},{"key":"muddy-assault-course","activity":"muddy assault course","name":"Muddy assault course","price":"£35","unit":"a child","line":"£35 a child","ages":"7 and over","count":1,"photo":"","ask":false},{"key":"quad-biking","activity":"quad biking","name":"Quad biking","price":"From £35","unit":"a person","line":"From £35 a person","ages":"","count":1,"photo":"assets/img-9.jpg","ask":false},{"key":"axe-throwing","activity":"axe throwing","name":"Axe throwing","price":"From £35","unit":"a person","line":"From £35 a person","ages":"","count":1,"photo":"","ask":false}],"lead":"gorge walking","activities":["muddy assault course","canyoning","gorge walking","coasteering","surfing lessons","paddle boarding","white water rafting","surf kayaking","raft building","high ropes","rock climbing","quad biking","archery","axe throwing","four waterfalls walk","stag and hen weekends","school trips and residentials","kids parties","corporate and team building","charity abseiling","gift vouchers"],"mode":"proposal","ref":"AW","copy":{"todayTake":"Sample take so far today.","breakEven":"Sample break-even line for a Sunday.","renewToast":"Sample: membership renewal reminder.","sumOwn":"Walk-on","lineOwn":"Your place on the day.","sumMember":"Walk-on, member rate","lineMember":"Members pay less on every game day.","fareboard":{"sumOwn":"Walk-on","lineOwn":"Your place on the day.","sumMember":"Member walk-on","lineMember":"The member rate."},"band1":"Adventures since 2004.","band2":"On land and on water.","band3":"All ages and abilities.","shop_title":"Give someone an adventure","shop_line":"Gift vouchers for any of our activities, valid."},"sample":{"spaces":[],"fares":{"price_nonmember_walkon_full":25,"price_member_walkon_full":20,"price_nonmember_hire_full":45,"price_member_hire_full":40,"price_nonmember_walkon_half":15,"price_member_walkon_half":12,"price_nonmember_hire_half":30,"price_member_hire_half":25,"price_walkon_full":25,"price_walkon_day":25,"price_hire":20,"price_rental_full":45,"price_rental_day":45,"price_nerf":15,"price_taster":20},"addons":[],"block":{"price":200,"days":1,"dayRate":200,"label":"Private hire, up to 20 players","note":"Sample private hire price."},"products":[["BB pack, 0.20g, 2000",8,"BBs and gas"],["HPA fill",3,"BBs and gas"],["Buff / snood",12,"Clothing"],["Tracer BBs, 1000",10,"BBs and gas"]],"model":{"days":52,"addAvg":4,"groupAvg":6,"foodPer":6,"depositPct":20},"live":{"time":"11:00","day":"Sunday","game":2,"of":5,"next":"12:00","onSite":38,"inGate":4,"closed":""},"backend":{"names":["Alex Sample","Sam Sample","Jo Sample","Chris Sample","Pat Sample","Robin Sample","Ash Sample","Lee Sample"],"mix":[["walkon","full",false,4],["walkon","full",true,3],["hire","full",false,3]],"noWaiver":[2],"under18":[5],"pinName":"GATE-01","pre":{"lunch":{"n":10,"p":6,"label":"Hot lunch"},"balls":{"n":6,"p":5,"label":"Extra paintballs"}},"joinedToday":2,"lastYear":48,"lastYearPlayers":34,"walkups":3,"cardFees":1.5,"chronoTime":"09:15","bracketSize":8,"membersCount":60,"bookings":[],"members":[],"entrants":[],"moneyLines":[["Walk-on x24","£600"],["Hire x9","£405"],["Nerf x6","£90"]],"payouts":[["Top gun prize","£30"]],"annPost":"Posted to the gate noticeboard after each game day."},"blockOff":true},"content":{"labels":{"walkon":"Walk-on","hire":"Hire","half":"Half day","walkonLine":"Your place on the day.","eventKit":""},"jsonld":{"description":"Adventures Wales: outdoor activities on land and water in Porthcawl, for families, groups and schools.","fareLabels":{"walkon":"Walk-on","hire":"Hire"}}},"cesiumToken":"","faq":[{"key":"what","q":"What can we do at Adventures Wales?","a":"Gorge walking; also paintball and laser tag, muddy assault course, canyoning, coasteering, surfing lessons, paddle boarding, white water rafting, surf kayaking, raft building, high ropes, rock climbing, quad biking, archery, axe throwing, four waterfalls walk, stag and hen weekends, school trips and residentials, kids parties, corporate and team building, charity abseiling, gift vouchers."},{"key":"price","q":"How much does it cost?","a":"Paintball, Play 200: £45 a player, 2 hours, minimum 6 players (200 paintballs, semi automatic marker, combat overalls, face mask and goggles, marshals). Paintball, Play 500: £60 a player, 2 hours, minimum 6 players (500 paintballs, semi automatic marker, combat overalls, face mask and goggles, marshals). Paintball Party: From £40 a child. Children's Laser Tag Party: £425 a group of up to 15. Muddy Assault Course Party: £35 a child, minimum 10 players."},{"key":"age","q":"Is there a minimum age?","a":"Laser tag from 5 and paintball from 12; quad bikes and high ropes from 7."},{"key":"days","q":"When are you open?","a":"Paintball can be booked online on Saturdays; groups can ask for other times."},{"key":"arrive","q":"What time should we arrive?","a":"Paintball sessions 10:00 to 12:00 and 13:30 to 15:30."},{"key":"kit","q":"What is included?","a":"All specialist kit is supplied. Paintball includes a marker, overalls, face mask and marshals."},{"key":"groups","q":"Can we book for a group or a party?","a":"Yes: kids' parties, stag and hen weekends, school trips and team days. A laser tag party is £425 for up to 15."},{"key":"site","q":"What is the site like?","a":"An outdoor activity centre at Parc Newydd Farm, Porthcawl. All-weather speedball arena for paintball; undercover arena for laser tag."},{"key":"where","q":"Where are you?","a":"Parc Newydd Farm, Pyle, Bridgend, CF36 3EX."}]};
 /* ---- part: store.js ----
    The demo's shared state. The site and its console are the same origin, so one localStorage record carries what the
    owner changes and what a visitor books between them: book on the site and it is in the console; publish an event or
@@ -3379,7 +3921,21 @@ DATES.forEach(d=>{if(d.n!==DLBL.day||DLBL.day!=="Date"||d.none)return;const acts
   /* a day with no package of its own (every package "by booking", messingham) takes the sports of the business's own packages; a sport
      inside another ("low-impact paintball" in "paintball") is that sport */
   let A=acts;if(!A.length){const all=[...new Set(PKGS.filter(p=>!p.addon&&!p.membership).map(p=>String(p.activity||"").trim().toLowerCase()).filter(Boolean))];A=all.filter(a=>!all.some(b=>b!==a&&a.includes(b)));}
-  if(A.length&&A.length<=2){const t=A.join(" and ");d.n=t.charAt(0).toUpperCase()+t.slice(1);}});
+  /* a business of several activities says all that run that day, up to three (24 Dec) */
+  if(A.length&&A.length<=((CONFIG.activityGroups||[]).length>1?3:2)){const t=A.length>1?A.slice(0,-1).join(", ")+" and "+A[A.length-1]:A[0];d.n=t.charAt(0).toUpperCase()+t.slice(1);}});
+/* ---------- several activities (24 Dec) ---------- which of them a date is for, and the next date of each */
+const ACTG=((CONFIG.activityGroups||[]).length>1?CONFIG.activityGroups:[]).filter(a=>!a.ask);
+const actsOn=d=>ACTG.filter(a=>PKGS.some(p=>p.act===a.key&&priceOf(p)&&!p.addon&&(d.none?!pkgDated(p):!d.tba&&runsOn(p,d))));
+/* one card for each activity, lead first: a business that sells paintball and airsoft never opens on one of them alone. An activity
+   with no dates of its own is by booking, and its card says so */
+function actCards(rows){return ACTG.slice(0,8).map((a,i)=>{
+  const r=rows.find(d=>actsOn(d).includes(a)&&!noSale(d)),n=r?null:DATES.find(d=>d.none);if(!r&&!n)return "";
+  const own=r&&r.n!==DLBL.day&&!ACTG.some(x=>r.n.toLowerCase().includes(x.activity))?r.n:"";
+  const when=r?'<b class="dd">'+r.dt.toLocaleDateString("en-GB",{weekday:"long"})+'</b><span class="dm">'+r.dt.getDate()+' '+r.dt.toLocaleDateString("en-GB",{month:"long"})+'</span>':'<b class="dd">Your date</b><span class="dm">Pick it with us</span>';
+  const times=r&&actsOn(r).length===1&&(r.t||SCHED.hoursText)?'<p class="dt">'+(r.t?tShow(r.t).join(' · '):SCHED.hoursText)+'</p>':'';
+  const word=a.name.length<=12?a.name.charAt(0).toLowerCase()+a.name.slice(1):"this";
+  return '<article class="datecard act'+(i===0?" next":"")+(r?'':' anyday')+'"'+(r?' data-iso="'+isoDay(r.dt)+'"':'')+' data-act-card="'+a.key+'"><p class="eyebrow">'+a.name+'</p>'+when+
+    '<p class="dn">'+[own,a.line].filter(Boolean).join(' · ')+'</p>'+times+'<button class="btn primary sm" data-book="'+DATES.indexOf(r||n)+'" data-act="'+a.key+'">Book '+word+'</button></article>';}).join("");}
 /* a day they are open but sell nothing on (groups by arrangement, or past a package's last date) carries no Book button: Book on a date
    opens that date, never another (23 Dec: messingham, ultimate-indoor, s51) */
 /* a date's times are its own sport's (23 Dec: yorkshire's airsoft skirmish showed the paintball times, from a clause "for paintball"):
@@ -3434,11 +3990,11 @@ const fmtShort=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
     '<div class="a">'+(r.tba?'<span class="status tba">Date TBA</span>':busyBand(r)==="full"?'<span class="status tba">Full</span>':noSale(r)?'':'<button class="btn primary sm" data-book="'+DATES.indexOf(r)+'">Book</button>')+'</div>'+
   '</div>').join("");
   /* the next three as cards (TEMPLATES.md 19g: a dates section never opens as a heading and a lone button) */
-  const nc=$("#nextCards");if(nc){const anyWord=rows.slice(0,3).some(r=>busyWord(r));nc.querySelectorAll("article").forEach(a=>a.remove());if(WORDS)nc.insertAdjacentHTML("beforeend",'<article class="datecard next words">'+WORDS+'</article>');
+  const nc=$("#nextCards");if(nc){const anyWord=rows.slice(0,3).some(r=>busyWord(r));nc.querySelectorAll("article").forEach(a=>a.remove());if(WORDS&&ACTG.length>1)nc.insertAdjacentHTML("beforebegin",'<p class="dates-words act-words">'+SHORT+'</p>');else if(WORDS)nc.insertAdjacentHTML("beforeend",'<article class="datecard next words">'+WORDS+'</article>');
     /* their own days (their words, or the dates their booking page lists) are not sample dates: no "Example" label, and one card
        needs no "Swipe for more days" (pass 3) */
     if(SCHED.words){nc.querySelectorAll(":scope>.phtag").forEach(t=>t.remove());nc.removeAttribute("data-ph");nc.removeAttribute("data-ph-kind");}
-    {const hint=nc.parentElement&&nc.parentElement.querySelector(":scope>.swipehint");if(hint)hint.hidden=(WORDS?1:Math.min(3,rows.length))<2;}nc.insertAdjacentHTML("beforeend",rows.slice(0,3).map((r,i)=>'<article class="datecard'+(i===0?" next":"")+'" data-iso="'+isoDay(r.dt)+'">'+
+    {const hint=nc.parentElement&&nc.parentElement.querySelector(":scope>.swipehint");if(hint)hint.hidden=ACTG.length<2&&(WORDS?1:Math.min(3,rows.length))<2;}nc.insertAdjacentHTML("beforeend",ACTG.length>1?actCards(rows):rows.slice(0,3).map((r,i)=>'<article class="datecard'+(i===0?" next":"")+'" data-iso="'+isoDay(r.dt)+'">'+
     '<p class="eyebrow">'+(i===0?DLBL.next:(r.kind||DLBL.day))+'</p><b class="dd">'+r.dt.toLocaleDateString("en-GB",{weekday:"long"})+'</b><span class="dm">'+r.dt.getDate()+' '+r.dt.toLocaleDateString("en-GB",{month:"long"})+'</span>'+
     '<p class="dn">'+r.n+(r.price?' · '+gbp2(r.price):'')+'</p><p class="dt">'+(r.t?tShow(r.t).join(' · '):(SCHED.hoursText||tShow(SCHED.times).join(' · ')))+'</p>'+(anyWord?'<p class="dl">'+(busyWord(r)||"&nbsp;")+'</p>':'')+
     (busyBand(r)==="full"||noSale(r)?'':'<button class="btn primary sm" data-book="'+DATES.indexOf(r)+'">Book this day</button>')+'</article>').join(""));}
@@ -3471,7 +4027,7 @@ function renderDays(){
   /* no date to offer (their days in words, none listed): their words and the way to book, never a "TBA" card */
   if(!DATES.some(d=>!d.none&&!d.tba)){{const fb=document.querySelector('[data-fold="dayFold"]'),fo=$("#dayFold"),fl=$("#dayFilters");if(fo)fo.classList.add("open");if(fb)fb.hidden=true;if(fl)fl.hidden=true;}   /* nothing behind a fold or a lone "All" (23 Dec) */
     $("#dayList").innerHTML='<article class="day"><div class="info"><p>'+(SCHED.short||SCHED.words||"Date to agree with you")+'</p></div><div class="act"><button class="btn primary sm" data-go="book">'+(CONFIG.labels&&CONFIG.labels.book||"Book now")+'</button></div></article>';return;}
-  $("#dayList").innerHTML=DATES.filter(d=>!d.agree&&dateIsHere(d)&&(filter==="all"||d.kind===filter)).map(d=>{
+  $("#dayList").innerHTML=DATES.filter(d=>!d.agree&&dateIsHere(d)&&(filter==="all"||d.kind===filter||(filter.slice(0,4)==="act:"&&actsOn(d).some(a=>a.key===filter.slice(4))))).map(d=>{
     const band=busyBand(d);
     return '<article class="day"'+(d.tba?'':' data-iso="'+isoDay(d.dt)+'"')+'>'+
       '<div class="date"><b>'+(d.none?"TBA":d.tba?d.dt.toLocaleDateString("en-GB",{weekday:"short"}):d.dt.getDate())+'</b><span>'+(d.none?"":d.tba?d.dt.toLocaleDateString("en-GB",{month:"long"}):d.dt.toLocaleDateString("en-GB",{weekday:"short",month:"short"}))+'</span></div>'+
@@ -3486,6 +4042,9 @@ renderDays();
 (function(){const f=$("#dayFilters");if(f){$$("button[data-f]",f).forEach(b=>{const k=b.dataset.f;if(k==="all")return;const real=DATES.filter(d=>!d.tba&&!d.none),hit=real.filter(d=>d.kind===k||(k==="other"&&d.kind!==SCHED.regular.dayName));
       if(!hit.length||hit.length===real.length){b.remove();return;}   /* one that shows every date is "All" again (23 Dec: tactical-warfare, Saturdays only) */
       if(k!=="other"&&/^Other days$/i.test(b.textContent.trim()))b.textContent=k+"s";});if($$("button[data-f]",f).length<2)f.hidden=true;}
+  /* several activities: a chip for each that has dates of its own, in place of the weekday chips (24 Dec) */
+  if(f&&ACTG.length>1){const real=DATES.filter(d=>!d.tba&&!d.none),A=ACTG.filter(a=>real.some(d=>actsOn(d).includes(a)));
+    if(A.length>1){f.innerHTML='<button data-f="all" aria-pressed="true">All</button>'+A.map(a=>'<button data-f="act:'+a.key+'" aria-pressed="false">'+a.name+'</button>').join("");f.hidden=false;}}
   if(REAL_DAYS)["#heroRips","#dayList","#nextCards","#boardRows"].forEach(sel=>{const el=document.querySelector(sel);if(!el)return;const box=el.hasAttribute("data-ph")?el:(el.parentElement&&el.parentElement.hasAttribute("data-ph")?el.parentElement:null);if(!box)return;box.querySelectorAll(":scope>.phtag").forEach(t=>t.remove());box.removeAttribute("data-ph");box.removeAttribute("data-ph-kind");});})();
 $("#dayFilters").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;filter=b.dataset.f;$$("#dayFilters button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderDays();});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(!b)return;const i=+b.dataset.book,d=DATES[i];setDate(noSale(d)?FIRST_SUN:i);draw();go("book");});   /* a date nothing of theirs is sold on opens the booking where something is (23 Dec) */
@@ -3897,6 +4456,89 @@ function drawQR(sel,seed){
   finder(0,0);finder(N-7,0);finder(0,N-7);
 }
 
+/* ---- part: activities.js ----
+   A business that sells more than one activity (24 Dec): the visitor says what they want to do first, then sees that activity's
+   dates and tickets and nothing else.
+   CONFIG.activityGroups (build.mjs, lead activity first): {key,name,from,line,ask}. Fewer than two and this part does nothing.
+   - booking: "What do you want to book?" sits first on step 1; the date and the tickets wait for the answer. A tile on the page
+     ([data-act="<key>"]), a package's Book button and a date's Book button bring their answer with them.
+   - price lists ([data-pkg-act] cards, marked by the build): chips over the list, the lead activity first.
+   - the dates screen: chips beside the day filters, and each day says which activities run.
+   Runs after days.js and booking.js; reads PKG, DATES, state, draw, setDate, runsOn, pkgDated from them. */
+const ACTS=(CONFIG.activityGroups||[]);
+(function(){
+  if(ACTS.length<2||typeof PKG==="undefined"||!PKG.length)return;
+  document.documentElement.classList.add("multi-act");
+  const H=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+  const actOf=k=>ACTS.find(a=>a.key===k), ofAct=(p,k)=>p.act===k;
+  const sells=(k,d)=>d&&(d.none?PKG.some(p=>ofAct(p,k)&&p.price!==null&&!p.addon&&!pkgDated(p)):!d.tba&&PKG.some(p=>ofAct(p,k)&&p.price!==null&&!p.addon&&runsOn(p,d)));
+  const firstDate=k=>{let i=DATES.findIndex(d=>!d.none&&sells(k,d));if(i<0)i=DATES.findIndex(d=>sells(k,d));return i;};
+  /* the next date on every tile that asks for it */
+  $$("[data-act-next]").forEach(el=>{const i=firstDate(el.dataset.actNext),d=DATES[i];
+    el.textContent=!d?"":d.none?"Pick a date with us":"Next: "+d.dt.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});if(!el.textContent)el.remove();});
+
+  /* ---- the booking ---- */
+  const step=document.querySelector('section[data-screen="book"] [data-step="1"]'), dateSel=$("#bkDate"), dateField=dateSel&&dateSel.closest(".field"), list=$("#pkgRows");
+  if(step&&dateField&&list){
+    const ask=document.createElement("div");ask.className="act-ask";ask.id="actAsk";
+    ask.innerHTML='<p class="act-q" id="actQ">What do you want to book?</p><div class="act-opts" role="group" aria-labelledby="actQ">'+ACTS.map(a=>'<button type="button" data-act-pick="'+H(a.key)+'" aria-pressed="false"><b>'+H(a.name)+'</b><small>'+H(a.line||"Ask us")+'</small></button>').join("")+'</div><p class="act-note" id="actNote" hidden></p>';
+    step.insertBefore(ask,dateField);
+    /* their own priced tickets are not samples: no Example tag over the question */
+    if(!PKG.some(p=>p.sample)){const box=step.hasAttribute("data-ph")?step:step.closest("[data-ph]");if(box){box.querySelectorAll(":scope>.phtag").forEach(t=>{t.hidden=true;t.style.display="none";});box.removeAttribute("data-ph");box.removeAttribute("data-ph-kind");box.removeAttribute("data-fare-ph");box.removeAttribute("data-fares-ph");}}   /* the fare markers too: a layout takes a marked box with no sample tag off the page */
+    const note=$("#actNote"), all=[...dateSel.options].map(o=>({v:o.value,t:o.textContent}));
+    const B=CONFIG.business||{};
+    state.act=null;
+    const inner=draw;
+    draw=function(){
+      const ev=DATES[state.date]||{}, a=state.act&&actOf(state.act), own=!ev.dep;
+      inner();
+      $$("#actAsk [data-act-pick]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.actPick===state.act));
+      const has=!!(a&&!a.ask);
+      dateField.hidden=own&&!has;
+      if(own){list.hidden=!has;$$("#pkgRows .ticket.pkg").forEach(r=>{const p=PKG.find(q=>q.key===r.dataset.pkg);if(!p||!ofAct(p,state.act))r.hidden=true;});}
+      note.hidden=!(a&&a.ask);
+      if(a&&a.ask)note.innerHTML="Ask us about "+H(a.name.charAt(0).toLowerCase()+a.name.slice(1))+(B.phone?': <a href="tel:'+String(B.phoneE164||B.phone).replace(/[^+\d]/g,"")+'">'+H(B.phone)+"</a>":B.email?': <a href="mailto:'+H(B.email)+'">'+H(B.email)+"</a>":"")+".";
+      const nb=$("#nextBtn");if(nb&&state.step===1&&own)nb.disabled=!has||players()===0;
+      const sd=$("#sumDate");if(sd&&own&&!has)sd.textContent=a?a.name:"Pick an activity";
+      if(a&&has&&sd&&sd.textContent.indexOf(a.name)<0&&own)sd.textContent=a.name+", "+sd.textContent;
+    };
+    const clear=()=>PKG.forEach(p=>{state.pq[p.key]=0;});
+    /* the first ticket of that activity on that date, and no other activity's */
+    const pick=(k,keep)=>{state.act=k;const a=actOf(k);clear();
+      const opts=a&&!a.ask?all.filter(o=>sells(k,DATES[+o.v])):all;
+      dateSel.innerHTML=(opts.length?opts:all).map(o=>'<option value="'+o.v+'">'+H(o.t)+'</option>').join("");
+      if(a&&!a.ask){let i=keep!=null&&sells(k,DATES[keep])?keep:sells(k,DATES[state.date])&&keep!==undefined?state.date:firstDate(k);if(i<0)i=state.date;setDate(i);
+        draw();clear();const d=DATES[state.date];const runs=p=>d.none?!pkgDated(p):runsOn(p,d);
+        const f=PKG.find(p=>ofAct(p,k)&&p.price!==null&&!p.addon&&!p.members&&runs(p))||PKG.find(p=>ofAct(p,k)&&p.price!==null&&!p.addon&&runs(p));
+        if(f)state.pq[f.key]=f.per_player?(f.min_group||1):1;}
+      draw();};
+    const none=()=>{state.act=null;clear();dateSel.innerHTML=all.map(o=>'<option value="'+o.v+'">'+H(o.t)+'</option>').join("");dateSel.value=state.date;draw();};
+    ask.addEventListener("click",e=>{const b=e.target.closest("[data-act-pick]");if(b)pick(b.dataset.actPick,state.act?null:state.wantDate);});
+    /* where the visitor pressed says what they want: a tile, a package or a date. Set before the booking opens (capture), used when it does */
+    let want=null;
+    document.addEventListener("click",e=>{const t=e.target.closest("[data-act],[data-pkg-i],[data-book],[data-go='book'],#againBtn");if(!t||t.closest("#actAsk"))return;
+      if(t.dataset.pkgI!==undefined){const p=(CONFIG.packages||[])[+t.dataset.pkgI];want={act:p&&p.act,pkg:true};}
+      else if(t.dataset.book!==undefined){const i=+t.dataset.book,d=DATES[i],on=ACTS.filter(a=>!a.ask&&sells(a.key,d));want={date:i,dep:!!(d&&d.dep),act:t.dataset.act||(on.length===1?on[0].key:null)};}
+      else want={act:t.dataset.act||null};
+    },true);
+    const inReset=resetBook;
+    resetBook=function(){inReset();const w=want;want=null;state.wantDate=w&&w.date!=null?w.date:undefined;
+      if(w&&w.pkg){state.act=w.act;const k=w.act;setTimeout(()=>{const opts=all.filter(o=>sells(k,DATES[+o.v]));if(opts.length)dateSel.innerHTML=opts.map(o=>'<option value="'+o.v+'">'+H(o.t)+'</option>').join("");dateSel.value=state.date;draw();},0);draw();return;}
+      if(w&&w.dep){state.act=null;draw();return;}
+      if(w&&w.act)pick(w.act,w.date!=null?w.date:null);else none();};
+    /* a link may name the activity (?screen=book&act=airsoft); one that opens a later step starts on the lead activity, so the step has a booking in it */
+    {const q=new URLSearchParams(location.search),k=q.get("act");if(k&&actOf(k))pick(k,null);else if(q.get("step"))pick((ACTS.find(a=>!a.ask)||ACTS[0]).key,null);else none();}
+  }
+
+  /* ---- the price lists: one activity at a time, the lead first ---- */
+  const lists=[...new Set($$("[data-pkg-act]").map(c=>c.parentElement))].filter(l=>!l.closest('section[data-screen="parties"]')&&!l.closest("footer")&&l.tagName!=="UL");
+  lists.forEach(l=>{const cards=[...l.querySelectorAll(":scope>[data-pkg-act]")],keys=ACTS.map(a=>a.key).filter(k=>cards.some(c=>c.dataset.pkgAct===k));if(keys.length<2)return;
+    const bar=document.createElement("div");bar.className="act-chips";bar.setAttribute("role","group");bar.setAttribute("aria-label","Prices for");
+    bar.innerHTML=keys.map(k=>'<button type="button" data-act-show="'+H(k)+'" aria-pressed="false">'+H(actOf(k).name)+'</button>').join("");
+    const show=k=>{cards.forEach(c=>c.toggleAttribute("data-act-off",c.dataset.pkgAct!==k));bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.actShow===k));l.scrollLeft=0;l.dataset.actCount=cards.filter(c=>c.dataset.pkgAct===k).length;l.dispatchEvent(new CustomEvent("act:show",{bubbles:true,detail:k}));};
+    bar.addEventListener("click",e=>{const b=e.target.closest("[data-act-show]");if(b)show(b.dataset.actShow);});
+    l.parentElement.insertBefore(bar,l);show(keys[0]);});
+})();
 /* ---- part: calculators.js ----
    The three small working calculators the proposal turns on:
      1. the membership sum on the Fares screen (pay on the day against
@@ -5386,8 +6028,13 @@ CONFIG.events.forEach(e=>{
   if(ratio("var(--red)","var(--bg)")<3)document.body.classList.add("pale-accent");
   /* the accent's text ink must read as small text on the paper; where it does not, the fill (if it does) or the ink takes over */
   else if(ratio("var(--red-ink)","var(--bg)")<4.5)document.body.style.setProperty("--red-ink",ratio("var(--red)","var(--bg)")>=4.5?"var(--red)":"var(--text)");
-  /* the second cover: a business whose opening pictures are too small for a full-height phone opening */
-  if(((CONFIG.design||{}).opening)==="half")document.body.classList.add("open-half");
+  /* the accent as a block: light lettering on it reads at 4.5 to 1 or the block steps darker; the button on it is the lettering's own colour with the opposite ink */
+  {const st=document.documentElement.style,on=rgb("var(--on-red)");let f=rgb("var(--red)"),k=0;const rr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);},light=lum(on)>.4;
+    if(light)while(k++<24&&rr(f,on)<4.6)f=f.map(v=>v*.96);if(k)st.setProperty("--acc","rgb("+f.map(Math.round).join(",")+")");
+    st.setProperty("--acc-mix",light?"#000":"#fff");
+    st.setProperty("--acc-btn",(ratio("var(--text)","var(--on-red)")>=ratio("var(--bg)","var(--on-red)"))?"var(--text)":"var(--bg)");}
+  /* the split opens half photograph, half colour on every site that takes it */
+  if((document.documentElement.dataset.arrange||"solo-a")==="solo-a")document.body.classList.add("open-half");
   /* a display face taller than its line: a heading's letters may not reach into the line above or below it. Each pair that
      would touch is pushed apart by exactly the overlap, measured on the drawn letters; a face that fits changes nothing */
   const cv=document.createElement("canvas").getContext("2d");
@@ -5407,12 +6054,12 @@ CONFIG.events.forEach(e=>{
   let nq=0;addEventListener("scroll",()=>{if(nq)return;nq=1;setTimeout(()=>{nq=0;pairs.forEach(p=>nudge(...p));},16);},{passive:true});
   const declash=()=>{try{
     $$("[data-es-push]").forEach(el=>{el.style.marginTop="";delete el.dataset.esPush;});pairs=[];
-    const hero=$("[data-hero]");
+    const hero=$(".esplit[data-hero]");
     if(hero){const h1=hero.querySelector("h1"),em=h1&&h1.querySelector("em"),pl=hero.querySelector(".place");
       if(!document.body.classList.contains("open-half")||innerWidth>760)apart(pl,h1);
       if(em){const first=h1.querySelector(".rb");if(first&&!em.contains(first))apart(h1,em,em);}
       apart(h1,hero.querySelector(".lede"));}
-    $$("section[data-screen]:not([hidden]) h2, section[data-screen]:not([hidden]) h3, footer.site .masthead").forEach(h=>{
+    $$("section[data-screen]:not([hidden]) h2, section[data-screen]:not([hidden]) h3, footer.site .masthead").forEach(h=>{if(h.closest(".plist,.tgrid,.facing,.contentspage,.cover,.pickdate,.cmpwrap"))return;
       const p=h.previousElementSibling;if(p&&getComputedStyle(p).display!=="none")apart(p,h);
       const n=h.nextElementSibling;if(n&&getComputedStyle(n).display!=="none")apart(h,n);});
   }catch(e){}};
@@ -5453,7 +6100,7 @@ CONFIG.events.forEach(e=>{
   setTimeout(settle,700);setTimeout(settle,2000);addEventListener("resize",settle);
   new MutationObserver(()=>requestAnimationFrame(settle)).observe(document.body,{attributes:true,attributeFilter:["data-screen"]});
   if(!((CONFIG.fares||{}).sample)||CONFIG.usePackages)$$("[data-fare-ph]").forEach(el=>{if(el.hasAttribute("data-ph")){el.removeAttribute("data-ph");el.removeAttribute("data-ph-kind");const t=el.querySelector(":scope>.phtag");if(t)t.remove();}else el.remove();});
-  const hero=$("[data-hero]");
+  const hero=$(".esplit[data-hero]");
   if(hero){
     const stage=hero.querySelector(".stage"),slides=stage?[...stage.querySelectorAll("img.slide")]:[];
     const hold=parseFloat(getComputedStyle(hero).getPropertyValue("--hold"))||6,n=slides.length;
@@ -5495,7 +6142,7 @@ CONFIG.events.forEach(e=>{
       document.addEventListener("visibilitychange",()=>{if(document.hidden)v.pause();else on();});
     });
     /* the opening fills what is left of the first screen under whatever sits above the header */
-    const lead=()=>{const hd=$("#head");if(!hd)return;const bar=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar-h"))||0;
+    const lead=()=>{const hd=$("#head");if(!hd||scrollY>8)return;const bar=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar-h"))||0;
       const top=hd.getBoundingClientRect().top+scrollY;hero.style.setProperty("--lead",Math.max(0,Math.round(top-bar))+"px");hero.style.setProperty("--headh",Math.round(hd.offsetHeight)+"px");};
     lead();addEventListener("resize",lead);setTimeout(lead,600);
     /* the first screen holds the headline and the button: a long name or a short window steps the headline down, never under 44px,
@@ -5525,6 +6172,111 @@ CONFIG.events.forEach(e=>{
     $$(".rv,.rvw,[data-count]").forEach(el=>io.observe(el));
   }
 }catch(e){}})();
+
+/* ---- the four page plans: the parts of each that are drawn from the business's own dates and tickets ---- */
+(function(){try{
+  const home=$('section[data-screen="home"]'),plan=document.documentElement.dataset.arrange||"";if(!home)return;
+  const A=CONFIG.activityGroups||[],P=(CONFIG.packages||[]).filter(p=>!p.membership),of=k=>P.filter(p=>p.act===k&&!p.addon);
+  const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;},esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+  /* "From" set small beside its figure; a price that is not published reads as words */
+  home.querySelectorAll(".price,[data-price]").forEach(p=>{const t=p.firstChild;if(!t||t.nodeType!==3)return;const s=t.nodeValue.trim();
+    if(/^Ask for/.test(s)){p.classList.add("ask");return;}const m=s.match(/^From\s+(.+)$/);if(m){t.nodeValue=m[1];const f=el("span","from","From ");p.insertBefore(f,t);}});
+  /* an activity's ages are said only where every ticket of it says the same */
+  const agesOf=k=>{const L=of(k);const v=[...new Set(L.map(p=>p.ages||""))];return L.length&&v.length===1&&v[0]?v[0]:"";};
+  const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):"";
+  $$("[data-act-ages]").forEach(e=>{const t=agesOf(e.dataset.actAges);if(t){e.textContent=cap(t);e.hidden=false;}});
+  A.filter(a=>a.ask).forEach(a=>home.querySelectorAll('[data-act="'+a.key+'"] [data-verb]').forEach(v=>{v.textContent="Ask us";const b=v.closest("button");if(b)b.setAttribute("aria-label","Ask us about "+a.name);}));
+  /* the date line on a tile: a day of its own, or nothing on the contents page, where the line is for what differs */
+  home.querySelectorAll(".cmeta [data-act-next]").forEach(e=>{if(/^Pick/.test(e.textContent))e.remove();});
+  home.querySelectorAll(".fnext").forEach(p=>{if(!p.textContent.trim())p.textContent="Ask us for dates";});
+  /* the photographs: each one once on the page, the best left kept for the plate across it */
+  const src=i=>(i.getAttribute("src")||"").split("/").pop(),seen=new Set();
+  /* the opening's own picture is never one an activity already shows */
+  const actPics=new Set([...home.querySelectorAll(".fpic img,.cthumb img")].map(src));
+  home.querySelectorAll("[data-lead-pick]").forEach(b=>{const L=[...b.querySelectorAll(":scope>figure")],f=L.find(x=>!actPics.has(src(x.querySelector("img"))))||L[0];L.forEach(x=>{if(x!==f)x.remove();});});
+  home.querySelectorAll(".hero img").forEach((i,n)=>{if(!i.closest(".stage")||n===0||plan==="solo-a")seen.add(src(i));});
+  home.querySelectorAll("[data-wide-pick],[data-pics]").forEach(box=>{
+    const figs=[...box.querySelectorAll(":scope>figure")];
+    if(box.hasAttribute("data-wide-pick")){const f=figs.find(x=>!seen.has(src(x.querySelector("img"))))||figs[0];figs.forEach(x=>{if(x!==f)x.remove();});if(f)seen.add(src(f.querySelector("img")));return;}
+    let left=[];figs.forEach(f=>{const s=src(f.querySelector("img"));if(seen.has(s)){f.remove();return;}seen.add(s);left.push(f);});
+    const max=+box.dataset.pics||5;left.slice(max).forEach(f=>f.remove());left=left.slice(0,max);
+    box.classList.add("n"+left.length);left.forEach((f,i)=>f.classList.add("f"+(i+1)));
+    const band=box.closest(".essayband,.mosaicband,.railband");if(!left.length&&band&&!box.querySelector(".pull"))band.remove();
+    left.forEach(f=>{const i=f.querySelector("img"),r=()=>{if(i.naturalWidth)f.style.setProperty("--r",(i.naturalWidth/i.naturalHeight).toFixed(3));};i.complete?r():i.addEventListener("load",r,{once:true});});});
+  /* a photograph too small for the width of a large screen keeps its own size, with the words beside it */
+  const wide=home.querySelector(".wide"),wi=wide&&wide.querySelector("img");
+  if(wi){const fitW=()=>{if(!wi.naturalWidth)return;wide.classList.remove("cap");wide.style.setProperty("--pw",wi.naturalWidth+"px");wide.style.setProperty("--ph",wi.naturalHeight+"px");if(wide.offsetWidth>760&&wi.naturalWidth<wide.offsetWidth*.92)wide.classList.add("cap");};
+    wi.complete?fitW():wi.addEventListener("load",fitW,{once:true});addEventListener("resize",fitW);}
+  /* a line of type set as large as its box allows, in so many lines */
+  const fitTo=(e,max,min,lines)=>{if(!e||!e.offsetWidth)return max;const t=e.closest("h1,h2")||e;let s=max;
+    const bad=()=>{const r=document.createRange();r.selectNodeContents(e);const q=[...r.getClientRects()].filter(b=>b.width>1);if(!q.length)return false;const box=t.getBoundingClientRect();
+      const tops=[];q.forEach(b=>{if(!tops.some(y=>Math.abs(y-b.top)<b.height*.4))tops.push(b.top);});return tops.length>lines||q.some(b=>b.right>box.right+.5);};
+    t.style.fontSize=s+"px";while(s>min&&bad()){s-=1;t.style.fontSize=s+"px";}return s;};
+  home.querySelectorAll("[data-name-fit]").forEach(h=>{const t=h.firstChild;if(t&&t.nodeType===3){const n=el("span","nm");n.textContent=t.nodeValue.trim().replace(/\.$/,"");h.replaceChild(n,t);}});
+  home.querySelectorAll("[data-ribbon]").forEach(h=>{const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),ts=[];let t;while((t=w.nextNode()))if(t.textContent.trim())ts.push(t);ts.forEach(t=>{const s=el("span","rb");t.parentNode.insertBefore(s,t);s.appendChild(t);});});
+  const app=$("#app");
+  const fits=()=>{try{if(home.hidden)return;const W=app.offsetWidth,phone=W<=760;
+    const mast=home.querySelector(".mast h1");if(mast){const n=mast.querySelector(".nm"),words=n.textContent.trim().split(/\s+/).length,one=fitTo(n,Math.min(phone?150:Math.min(240,innerHeight*.24),W*.4),30,1);
+      if(words>1&&one<(phone?66:Math.min(110,innerHeight*.12)))fitTo(n,phone?100:Math.min(180,innerHeight*.14),30,2);if(words>2&&parseFloat(mast.style.fontSize)<(phone?52:90))fitTo(n,phone?84:Math.min(150,innerHeight*.1),30,3);}
+    const cm=home.querySelector(".cmast h1");if(cm){const n=cm.querySelector(".nm"),w=n.textContent.trim().split(/\s+/).length;fitTo(n,phone?44:Math.min(92,W*.07),22,Math.min(4,Math.max(2,w)));}
+    const set=home.querySelector("[data-fit-set]");if(set){const hs=[...set.querySelectorAll("[data-fit]")];hs.forEach(h=>h.style.fontSize="");const m=Math.min(...hs.map(h=>fitTo(h,phone?70:Math.min(104,W*.075,innerHeight*.1),20,2)));hs.forEach(h=>h.style.fontSize=m+"px");}
+    const lh=home.querySelector(".fplead h1"),lb=home.querySelector(".fplead");if(lh&&lb){lh.style.fontSize="";let s=parseFloat(getComputedStyle(lh).fontSize);const R=lb.getBoundingClientRect(),pic=lb.querySelector(".lpic");
+      const bad=()=>[...lh.querySelectorAll(".rb")].some(x=>[...x.getClientRects()].some(q=>q.right>R.right-6))||(phone&&pic&&lh.offsetHeight>lb.offsetHeight-30);while(s>20&&bad()){s-=1;lh.style.fontSize=s+"px";}}
+  }catch(e){}};
+  fits();if(document.fonts){document.fonts.ready.then(fits);document.fonts.addEventListener("loadingdone",fits);}addEventListener("resize",fits);setTimeout(fits,800);
+  new MutationObserver(()=>requestAnimationFrame(fits)).observe(document.body,{attributes:true,attributeFilter:["data-screen"]});
+  const fac=home.querySelector(".facing");if(fac){if(A.length>2)fac.classList.add("k3");fac.querySelectorAll(".fpage").forEach(p=>{const h=p.querySelector("h2");if(h)p.dataset.ini=h.textContent.trim().charAt(0).toUpperCase();});}
+  /* the first line down the opening's height */
+  const op=home.querySelector(".hero:not(.esplit)");
+  if(op){const lead=()=>{const hd=$("#head");if(!hd||scrollY>8)return;const bar=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar-h"))||0;op.style.setProperty("--lead",Math.max(0,Math.round(hd.getBoundingClientRect().top+scrollY-bar))+"px");op.style.setProperty("--headh",Math.round(hd.offsetHeight)+"px");};lead();addEventListener("resize",lead);setTimeout(lead,600);}
+  /* the running days, from the same list the booking uses */
+  const run=DATES.map((d,i)=>({d,i})).filter(x=>!x.d.none&&!x.d.tba&&x.d.dt&&!noSale(x.d));
+  const nd=home.querySelector("[data-next-day]");if(nd){if(run.length)nd.textContent="Next: "+run[0].d.dt.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});else nd.remove();}
+  home.querySelectorAll(".allbtn").forEach(b=>{if(document.querySelectorAll("#boardRows .r").length<(plan.indexOf("solo")===0?4:1))b.classList.add("none");});
+  /* the cover price: the least a day costs, off the tickets on the page */
+  const seal=home.querySelector("[data-cover-price]");
+  if(seal){const L=P.filter(p=>typeof p.price==="number"&&p.price>0&&!p.addon&&!p.members);if(L.length){const lo=L.reduce((a,b)=>b.price<a.price?b:a),from=lo.from||L.some(p=>p.price!==lo.price);
+    seal.innerHTML=(from?"<span>From</span>":"")+"<b>"+esc(String(lo.price_text||"").replace(/^From /,""))+"</b>"+(lo.unit?"<span>"+esc(lo.unit)+"</span>":"");seal.hidden=false;}}
+  /* the calendar: five weeks from the week of the next running day, every running day a button */
+  const cal=home.querySelector("[data-cal]");
+  if(cal&&run.length){const by={};run.forEach(x=>{by[x.d.dt.toDateString()]=x;});
+    const s=new Date(run[0].d.dt);s.setHours(8,0,0,0);s.setDate(s.getDate()-((s.getDay()+6)%7));const e=new Date(s);e.setDate(e.getDate()+34);
+    const mon=d=>d.toLocaleDateString("en-GB",{month:"long"}),ms=mon(s),me=mon(e);let h='<p class="caltitle">'+(ms===me?ms:ms+" to "+me)+" "+e.getFullYear()+'</p><div class="cald">'+["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(w=>'<span class="wd">'+w+'</span>').join("");
+    const now=new Date();now.setHours(0,0,0,0);
+    for(let i=0;i<35;i++){const d=new Date(s);d.setDate(d.getDate()+i);const x=by[d.toDateString()],m=d.toLocaleDateString("en-GB",{month:"short"});
+      h+=x?'<button type="button" class="c on'+(x===run[0]?" first":"")+'" data-book="'+x.i+'" aria-label="Book '+d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+'">'+d.getDate()+'<small>'+m+'</small></button>':'<span class="c'+(d<now?" past":"")+'">'+d.getDate()+(d.getDate()===1?'<small>'+m+'</small>':'')+'</span>';}
+    cal.innerHTML=h+'</div><p class="calkey">Press a coloured day to book it</p>';cal.hidden=false;}
+  /* tiles: a short last row fills its line */
+  home.querySelectorAll(".tgrid").forEach(g=>{const n=g.querySelectorAll(":scope>.tkt").length;g.style.setProperty("--tc",app.offsetWidth<=960?2:n%3===0?3:n===4?4:Math.min(n,n<4?n:3));});
+  /* the activities side by side */
+  const cmp=home.querySelector("[data-cmp]"),nc=$("#nextCards");
+  if(cmp&&A.length>1){const n=A.length;[cmp,nc].forEach(x=>x&&x.style.setProperty("--n",n));if(n>2)cmp.classList.add("k3");
+    const longs=k=>[...new Set(of(k).map(p=>p.duration).filter(Boolean))],ask="Ask us";
+    const ages=k=>{const L=of(k),v=[...new Set(L.map(p=>p.ages||""))];return v.length===1&&v[0]?[cap(v[0])]:v.some(Boolean)?["Depends on the ticket"]:[];};
+    const row=(cls,lab,cells)=>'<div class="cmprow '+cls+'" role="row"><span class="lab" role="rowheader">'+lab+'</span>'+cells.map(c=>'<span role="cell">'+c+'</span>').join("")+'</div>';
+    const lines=v=>v.length?v.length>3?"Depends on the ticket":v.map(x=>'<span class="line">'+esc(cap(x))+'</span>').join(""):ask;
+    let h=row("hd","Activity",A.map(a=>esc(a.name)))+row("pr","Price",A.map(a=>a.ask?'<span class="askc">'+ask+'</span>':(A.some(b=>/^From /.test(b.price))?'<small class="fr">'+(/^From /.test(a.price)?"From":"&nbsp;")+'</small>':"")+esc(a.price).replace(/^From /,"")+(a.unit?'<small>'+esc(a.unit)+'</small>':'')));
+    const AG=A.map(a=>ages(a.key)),LO=A.map(a=>longs(a.key));
+    if(AG.filter(x=>x.length).length*2>=n)h+=row("","Ages",AG.map(lines));
+    if(LO.filter(x=>x.length).length*2>=n)h+=row("","How long",LO.map(lines));
+    cmp.innerHTML=h;}
+  /* one date card for every activity, in the order of the page: one with no date of its own says so and asks */
+  const word=a=>a.name.length<=12?a.name.charAt(0).toLowerCase()+a.name.slice(1):"this";
+  const short=()=>nc&&nc.querySelectorAll(".datecard [data-book]").forEach(b=>{if(b.textContent.trim()==="Book this day"&&!b.closest(".next")){b.textContent="Book";b.setAttribute("aria-label","Book this day");}});
+  const cards=()=>{short();if(!nc||A.length<2||plan.indexOf("solo")===0)return;const have=[...nc.querySelectorAll("[data-act-card]")];
+    if(!have.length){if(cmp&&!cmp.querySelector(".go"))cmp.insertAdjacentHTML("beforeend",'<div class="cmprow go" role="row"><span class="lab" role="rowheader">Book it</span>'+A.map(a=>'<span role="cell"><button class="btn primary sm" type="button" data-go="book" data-act="'+esc(a.key)+'">'+(a.ask?"Ask us":"Book "+esc(word(a)))+'</button></span>').join("")+'</div>');
+      if(cmp)nc.classList.add("tt");return;}
+    A.forEach((a,i)=>{let c=nc.querySelector('[data-act-card="'+a.key+'"]');
+      if(!c){c=el("article","datecard act anyday",'<p class="eyebrow">'+esc(a.name)+'</p><b class="dd">'+(a.ask?"Ask us":"Your date")+'</b><span class="dm">'+(a.ask?"for the next date":"Pick it with us")+'</span><p class="dn">'+esc(a.line||"")+'</p><button class="btn primary sm" type="button" data-go="book" data-act="'+esc(a.key)+'">'+(a.ask?"Ask us":"Book "+esc(word(a)))+'</button>');c.dataset.actCard=a.key;
+        const nx=A.slice(i+1).map(b=>nc.querySelector('[data-act-card="'+b.key+'"]')).find(Boolean);nc.insertBefore(c,nx||null);}});
+    if(cmp)nc.classList.add("bycol");if(home.querySelector(".picks"))only();};
+  const only=()=>{const on=home.querySelector(".picks .act-chips [aria-pressed=true]"),k=on?on.dataset.actShow:(A[0]||{}).key;nc.querySelectorAll("[data-act-card]").forEach(c=>c.toggleAttribute("data-off",c.dataset.actCard!==k));
+    const pl=home.querySelector(".picks .plist");if(pl){let f=0;pl.querySelectorAll(".prow").forEach(r=>{r.classList.toggle("top1",!r.hasAttribute("data-act-off")&&!f);if(!r.hasAttribute("data-act-off"))f=1;});}};
+  cards();if(nc&&"MutationObserver" in window)new MutationObserver(cards).observe(nc,{childList:true});
+  home.addEventListener("act:show",e=>{if(home.querySelector(".picks"))only();hint();});
+  /* the swipe line shows only when there is something to swipe to */
+  const hint=()=>{const s=home.querySelector("[data-price-hint]");if(!s)return;const l=home.querySelector(".inkprices .pricecards");s.hidden=!l||[...l.querySelectorAll(".pricecard")].filter(c=>!c.hasAttribute("data-act-off")).length<2;s.style.display=s.hidden?"none":"";};hint();
+}catch(e){console.error("plans: "+(e&&e.message));}})();
 
 })();
 </script>

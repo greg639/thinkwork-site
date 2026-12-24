@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html data-arrange="multi-a" lang="en-GB">
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
@@ -542,16 +542,16 @@ body.grade #app img:not(.brandmark):not(.foot-mark):not([class*=mark]):not(.hero
 }
 .hero.poster{position:relative;overflow:clip;isolation:isolate;display:flex;flex-direction:column;min-height:calc(100svh - var(--chrome) - var(--head-h) - 2px);background:var(--surface)}
 .hero.poster .photo{position:absolute;inset:0;z-index:0}
-.hero.poster .stage{background:var(--surface)}
-.hero.poster .stage::after{content:none}
-.hero.poster .stage img.slide{filter:var(--photo-grade,none);transform-origin:var(--o,50% 50%)}
-.hero.poster .stage video.film{filter:var(--film-grade,none)}
+.hero.dpx .stage{background:var(--surface)}
+.hero.dpx .stage::after{content:none}
+.hero.dpx .stage img.slide{filter:var(--photo-grade,none);transform-origin:var(--o,50% 50%)}
+.hero.dpx .stage video.film{filter:var(--film-grade,none)}
 /* the slides: each holds, pushes in slowly from its own corner, crossfades; a stage of two to five, counted at run time */
-.hero.poster .stage.dp2 img.slide{animation:slide-cycle-dp2 calc(var(--hold)*2) linear infinite,dp-push-2 calc(var(--hold)*2) linear infinite;animation-delay:var(--at,0s)}
-.hero.poster .stage.dp3 img.slide{animation:slide-cycle-dp3 calc(var(--hold)*3) linear infinite,dp-push-3 calc(var(--hold)*3) linear infinite;animation-delay:var(--at,0s)}
-.hero.poster .stage.dp4 img.slide{animation:slide-cycle-dp4 calc(var(--hold)*4) linear infinite,dp-push-4 calc(var(--hold)*4) linear infinite;animation-delay:var(--at,0s)}
-.hero.poster .stage.dp5 img.slide{animation:slide-cycle-dp5 calc(var(--hold)*5) linear infinite,dp-push-5 calc(var(--hold)*5) linear infinite;animation-delay:var(--at,0s)}
-.hero.poster .stage.dp1 img.slide{opacity:1;animation:dp-push-1 calc(var(--hold)*3) ease-in-out infinite alternate}
+.hero.dpx .stage.dp2 img.slide{animation:slide-cycle-dp2 calc(var(--hold)*2) linear infinite,dp-push-2 calc(var(--hold)*2) linear infinite;animation-delay:var(--at,0s)}
+.hero.dpx .stage.dp3 img.slide{animation:slide-cycle-dp3 calc(var(--hold)*3) linear infinite,dp-push-3 calc(var(--hold)*3) linear infinite;animation-delay:var(--at,0s)}
+.hero.dpx .stage.dp4 img.slide{animation:slide-cycle-dp4 calc(var(--hold)*4) linear infinite,dp-push-4 calc(var(--hold)*4) linear infinite;animation-delay:var(--at,0s)}
+.hero.dpx .stage.dp5 img.slide{animation:slide-cycle-dp5 calc(var(--hold)*5) linear infinite,dp-push-5 calc(var(--hold)*5) linear infinite;animation-delay:var(--at,0s)}
+.hero.dpx .stage.dp1 img.slide{opacity:1;animation:dp-push-1 calc(var(--hold)*3) ease-in-out infinite alternate}
 @keyframes slide-cycle-dp2{0%{opacity:0}8%{opacity:1}50%{opacity:1}58%{opacity:0}100%{opacity:0}}
 @keyframes dp-push-2{0%{transform:scale(1.02)}58%{transform:scale(1.16)}58.01%{transform:scale(1.02)}100%{transform:scale(1.02)}}
 @keyframes slide-cycle-dp3{0%{opacity:0}6%{opacity:1}33.3%{opacity:1}39.5%{opacity:0}100%{opacity:0}}
@@ -570,16 +570,16 @@ body.grade #app img:not(.brandmark):not(.foot-mark):not([class*=mark]):not(.hero
 .hero.poster .place .eyebrow:empty{display:none}
 /* the name: one h1 (a line per <br>, every other line an <em>), set on slabs of paper and the accent that run off the left edge of the screen.
    The slabs are drawn behind the type by the layout's script, one per line, measured off the letters; with no script the name sits on one paper block. */
-.hero.poster{--hold:5.5s}
-.hero.poster .namewrap{position:relative;margin:clamp(14px,2.4vh,26px) 0 0;width:100%;min-width:0}
-.hero.poster .slabs{position:absolute;inset:0;z-index:0;pointer-events:none}
-.hero.poster .slabs br{display:none}
-.hero.poster .slabs i{position:absolute;display:block;background:var(--sunk);transform-origin:left center}
-.hero.poster .slabs i:nth-child(2n){background:var(--red)}
-.hero.poster h1{position:relative;z-index:1;font-size:var(--name-size,clamp(52px,13cqi,176px));line-height:1.13;max-width:none;margin:0;white-space:nowrap;text-wrap:nowrap;text-shadow:none;color:var(--red-ink)}
-.hero.poster h1:not(.slabbed){width:fit-content;background:var(--sunk);padding:0 .2em 0 0;box-shadow:-40vw 0 0 var(--sunk)}
-.hero.poster h1 em{font-style:normal}
-.hero.poster h1.slabbed em{color:var(--on-red)}
+.hero.dpx{--hold:5.5s}
+.hero.dpx .namewrap{position:relative;margin:clamp(14px,2.4vh,26px) 0 0;width:100%;min-width:0}
+.hero.dpx .slabs{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero.dpx .slabs br{display:none}
+.hero.dpx .slabs i{position:absolute;display:block;background:var(--sunk);transform-origin:left center}
+.hero.dpx .slabs i:nth-child(2n){background:var(--red)}
+.hero.dpx h1{position:relative;z-index:1;font-size:var(--name-size,clamp(52px,13cqi,176px));line-height:1.13;max-width:none;margin:0;white-space:nowrap;text-wrap:nowrap;text-shadow:none;color:var(--red-ink)}
+.hero.dpx h1:not(.slabbed){width:fit-content;background:var(--sunk);padding:0 .2em 0 0;box-shadow:-40vw 0 0 var(--sunk)}
+.hero.dpx h1 em{font-style:normal}
+.hero.dpx h1.slabbed em{color:var(--on-red)}
 /* three facts in paper chips under the name */
 .hero.poster .facts{list-style:none;margin:clamp(12px,2vh,20px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .hero.poster .facts li{background:var(--sunk);color:var(--text);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:7px 10px 6px;line-height:1.2}
@@ -597,9 +597,9 @@ body.grade #app img:not(.brandmark):not(.foot-mark):not([class*=mark]):not(.hero
 .hero.poster .bars i.done b{transform:scaleX(1)}
 .hero.poster .bars i.run b{animation:dp-bar var(--hold) linear forwards;animation-delay:var(--lag,0s)}
 @keyframes dp-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.hero.poster .photocredit{position:absolute;z-index:3;right:clamp(16px,4vw,40px);bottom:30px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);background:var(--sunk);padding:4px 7px 3px}
-.hero.poster .photocredit:empty{display:none}
-.hero.poster .brandmark,.hero.poster .splat{display:none}
+.hero.dpx .photocredit{position:absolute;z-index:3;right:clamp(16px,4vw,40px);bottom:30px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);background:var(--sunk);padding:4px 7px 3px}
+.hero.dpx .photocredit:empty{display:none}
+.hero.dpx .brandmark,.hero.poster .splat{display:none}
 /* on a wide screen the photograph stands in the right-hand part of the opening and the name sits over a field of the second
    colour on the left, so the people in every slide stay clear of the type whatever the shape of the screen */
 @container page (min-width:900px){
@@ -623,15 +623,15 @@ body.grade #app img:not(.brandmark):not(.foot-mark):not([class*=mark]):not(.hero
 .hero.poster .facts li{white-space:nowrap}
 /* the type arrives: each slab wipes in from the edge it runs off */
 @media (prefers-reduced-motion:no-preference){
-  .hero.poster .slabs i{animation:dp-wipe .85s cubic-bezier(.7,0,.2,1) both;animation-delay:calc(var(--i,0) * 120ms + 120ms)}
+  .hero.dpx .slabs i{animation:dp-wipe .85s cubic-bezier(.7,0,.2,1) both;animation-delay:calc(var(--i,0) * 120ms + 120ms)}
   .hero.poster .place .eyebrow,.hero.poster .facts li{animation:dp-rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 70ms + 420ms)}
 }
 @keyframes dp-wipe{from{transform:scaleX(0)}to{transform:none}}
 @keyframes dp-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
   .hero.poster .bars{display:none}
-  .hero.poster .stage[class] img.slide{animation:none;opacity:0;transform:none}
-  .hero.poster .stage[class] img.slide:first-of-type{opacity:1}
+  .hero.dpx .stage[class] img.slide{animation:none;opacity:0;transform:none}
+  .hero.dpx .stage[class] img.slide:first-of-type{opacity:1}
 }
 
 /* ---------- a full-bleed photograph behind a band: the picture as shot, the words on slabs where they are needed ---------- */
@@ -661,37 +661,9 @@ body.grade #app img:not(.brandmark):not(.foot-mark):not([class*=mark]):not(.hero
 .hero.poster .facts li.pop{background:var(--pop);color:var(--on-pop)}
 #app .tagband p.note{margin:0 20px 16px}
 
-/* ---------- swipe rows: on a phone the cards run off the right edge, the next one showing, and snap; on a wide screen they stand side by side ---------- */
-/* (the row itself is drawn for a phone below; on a wide screen the cards stand side by side in a grid) */
-.dates .datecards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.acts .swipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
-.swipehint{display:none;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2);margin:12px 0 0}
 .wrap{--gut:clamp(16px,4vw,40px)}
 
-/* ---------- the next dates: big date posters ---------- */
-#app .dates .datecards{gap:12px;align-items:stretch}
-#app .datecard{border:2px solid var(--text);background:var(--sunk);border-radius:var(--card-radius,0);padding:clamp(18px,2cqi,26px);gap:2px;min-height:clamp(380px,34cqi,460px)}
-#app .datecard::before{content:none}
-#app .datecard.next{--text:var(--oa0);--text-2:var(--oa0);--text-3:var(--oa0);background:var(--red);border-color:var(--red);color:var(--on-red)}
-#app .datecard:nth-of-type(2):not(.next),#app .datecard.next+.datecard{--text:var(--on-pop);--text-2:var(--on-pop);--text-3:var(--on-pop);background:var(--pop);border-color:var(--pop);color:var(--on-pop)}
-.datecard .eyebrow{color:var(--text-2)}
-.datecard .dd{order:-1;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-2);margin:0;line-height:1.2}
-.datecard .num{display:block;overflow:clip;font-family:var(--display);font-weight:400;font-size:clamp(130px,13cqi,210px);line-height:1.02;padding-top:.02em;margin-top:auto;color:var(--text);font-variant-numeric:tabular-nums}
-.datecard.next .num{color:var(--hi)}
-.datecard .mon{display:block;font-family:var(--display);font-size:clamp(28px,2.4cqi,38px);line-height:1.05;text-transform:uppercase;color:var(--text)}
-.datecard .dm{color:var(--text)}
-.datecard .dn{font-size:15.5px;margin-top:12px;color:var(--text)}
-.datecard .dt,.datecard .dl{color:var(--text-2)}
-#app .datecard .btn{margin-top:16px!important;align-self:stretch}
-#app .datecard.next .btn.primary{background:var(--pop);color:var(--on-pop);border-color:var(--pop)}
-#app .datecard.next+.datecard .btn.primary{background:var(--text);color:var(--pop);border-color:var(--text)}
-.dates .actions{margin:18px 0 0}
-
 /* ---------- prices: two or three price posters on a full-bleed photograph ---------- */
-.prices.pband{justify-content:flex-start}
-.prices .sechead .lede{display:none}
-.prices .sechead h2{display:table;background:var(--sunk);padding:.08em .24em 0;margin-left:-.24em}
-#app .prices .sechead .eyebrow{background:var(--pop);color:var(--on-pop)}
 #app .pricecards{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;background:transparent;overflow:visible}
 #app .pricecard{display:flex;flex-direction:column;border:0;border-radius:var(--card-radius,0);background:var(--sunk);color:var(--text);overflow:visible;min-height:clamp(340px,30cqi,420px)}
 #app .pricecard:nth-of-type(3n+1){--text:var(--oa0);--text-2:var(--oa0);--text-3:var(--oa0);background:var(--red);color:var(--on-red)}
@@ -718,49 +690,6 @@ body.grade #app img:not(.brandmark):not(.foot-mark):not([class*=mark]):not(.hero
 /* with no membership on the page, the member switch and the member sum go with it */
 .prices:not(:has([data-mem])) .lever,.prices:not(:has([data-mem])) .sumpanel{display:none}
 
-/* ---------- more to do: one swipe row of photo cards, a few words on each ---------- */
-.acts .actcard{margin:0;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(300px,30cqi,400px);overflow:hidden;background:var(--surface);color:var(--text);text-align:left}
-.acts .actcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.acts .actcard .slab{position:relative;z-index:1;font-size:clamp(24px,2.2cqi,32px);margin:0 0 14px 0;max-width:calc(100% - 14px)}
-.acts .actcard:nth-child(3n+1) .slab{background:var(--red);color:var(--hi)}
-.acts .actcard:nth-child(3n+2) .slab{background:var(--pop);color:var(--on-pop)}
-.acts .actcard:nth-child(3n) .slab{background:var(--sunk);color:var(--red-ink)}
-.acts .actions{margin-top:18px}
-.acts .actcard.wordcard{justify-content:space-between;padding:clamp(18px,2cqi,26px)}
-.acts .actcard.wordcard::before{content:"";display:block;width:clamp(44px,4cqi,64px);height:clamp(8px,.8cqi,12px);background:currentColor}
-#app .acts .actcard.wordcard .slab{display:block;width:100%;background:none;color:inherit;padding:0;margin:0;max-width:none;font-size:clamp(34px,3.4cqi,52px);line-height:1.12;overflow-wrap:normal;hyphens:manual}
-.acts .actcard.wordcard:nth-child(3n+1){background:var(--red);color:var(--on-red)}
-.acts .actcard.wordcard:nth-child(3n+2){background:var(--pop);color:var(--on-pop)}
-.acts .actcard.wordcard:nth-child(3n){background:var(--text);color:var(--bg)}
-
-/* ---------- the ground: your zone names running across a photograph, then a mosaic of your pictures ---------- */
-.ground.pband{justify-content:space-between}
-.ground .sechead{margin:0}
-.ground .sechead h2{display:table;background:var(--sunk);padding:.08em .24em 0;margin-left:-.24em}
-.zstrip{position:relative;overflow:hidden;background:var(--red);color:var(--hi);margin-top:auto}
-/* the strip scrolls sideways by hand; with motion allowed every name drifts left by one full set and starts again, so it never ends */
-.zstrip .ztrack{display:flex;overflow-x:auto;scrollbar-width:none;padding-block:16px}
-.zstrip .ztrack::-webkit-scrollbar{display:none}
-.zstrip .zset{display:contents;font-family:var(--display);font-size:clamp(34px,4cqi,60px);line-height:1.1;text-transform:uppercase}
-.zstrip .zset>*{flex:none;white-space:nowrap}
-.zstrip .zset>span{margin-right:.26em}
-.zstrip .zset>i{align-self:center;width:.3em;height:.3em;background:var(--sunk);margin:0 .6em 0 .34em}
-.zstrip .zset:first-child>span:first-child{margin-left:var(--gut,20px)}
-.zstrip .ztrack.run>.zset>*{animation:dp-zmove var(--tb-time,40s) linear infinite}
-.zstrip:hover .ztrack.run>.zset>*{animation-play-state:paused}
-@keyframes dp-zmove{to{transform:translateX(var(--zshift,0px))}}
-@media (prefers-reduced-motion:reduce){.zstrip .ztrack{flex-wrap:wrap;row-gap:6px;padding-inline:var(--gut,20px)}.zstrip .zset:first-child>span:first-child{margin-left:0}.zstrip .zset>i:last-child{display:none}}
-.mosaicband{padding-block:0!important}
-.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(160px,17cqi,280px);grid-auto-flow:dense;gap:6px;position:relative;background:var(--bg)}
-.mosaic .m{position:relative;margin:0;overflow:hidden;background:var(--surface)}
-.mosaic .m img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.mosaic .m:hover img{transform:scale(1.05)}
-.mosaic .m1{grid-column:span 2;grid-row:span 2}
-.mosaic .m-wide{grid-column:span 2}
-.mosaic .mfact{background:var(--pop);color:var(--on-pop);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(16px,2cqi,28px);grid-column:span 2}
-.mosaic .mfact b{font-family:var(--display);font-weight:400;font-size:clamp(64px,7cqi,120px);line-height:.98;text-transform:uppercase;padding-top:.06em}
-.mosaic .mfact span{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-top:10px}
-
 /* ---------- where you are: the postcode set as a poster, on a photograph ---------- */
 .where.pband{justify-content:flex-end}
 /* a tall display face's glyph box runs about a quarter of its size past a tight line: the label above the postcode sits in
@@ -772,11 +701,6 @@ body.grade #app img:not(.brandmark):not(.foot-mark):not([class*=mark]):not(.hero
 .where .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .where .row .btn.ghost{background:var(--sunk)}
 .where .tiny{display:table;margin-top:10px;background:var(--sunk);color:var(--text-2);padding:.3em .5em}
-
-@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
-  .mosaic .m img{animation:dp-drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
-  @keyframes dp-drift{from{transform:scale(1.12) translateY(-3%)}to{transform:scale(1.12) translateY(3%)}}
-}}
 
 /* ---------- the next event: an ink field ---------- */
 .nextev{border-top:0}
@@ -946,6 +870,24 @@ html.dp-rv .rv.d1{transition-delay:.08s}
   #app #pkgRows .ticket .pr{text-align:left}
   #app #pkgRows .ticket>.row>.stepper,#app #pkgRows .ticket>.row>.btn{justify-self:end}
 }
+/* ---- part: activities.css ----
+   The activity chooser (24 Dec): the booking's first question, the chips over a price list and over the dates.
+   Drawn by activities.js; only on a page whose business sells more than one activity. Colours are the template's own tokens. */
+.act-ask{margin:0 0 20px}
+.act-ask>.act-q{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.1;margin:0 0 12px;color:var(--text)}
+.act-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.act-opts button{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:76px;padding:13px 14px;text-align:left;border:2px solid var(--line-strong);border-radius:var(--btn-radius,8px);background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
+.act-opts button b{font-family:var(--display);font-weight:700;font-size:18px;line-height:1.1;overflow-wrap:anywhere}
+.act-opts button small{font-size:13px;line-height:1.3;color:var(--text-2)}
+.act-opts button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.act-opts button[aria-pressed="true"] small{color:var(--bg)}
+.act-opts button:focus-visible,.act-chips button:focus-visible{outline:3px solid var(--red-ink);outline-offset:2px}
+.act-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.act-chips button{min-height:44px;padding:9px 16px;border:2px solid currentColor;border-radius:var(--btn-radius,999px);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:15px;line-height:1.2;cursor:pointer}
+.act-chips button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.act-note{font-size:15px;color:var(--text-2);margin:14px 0 0}
+[data-act-off]{display:none!important}
+@container page (max-width:460px){.act-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tiers{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;align-items:start}
 .tier{display:flex;flex-direction:column}
 .tier .price{font-family:var(--display);font-size:60px;line-height:1;margin-top:10px;color:var(--red-ink)}
@@ -1006,6 +948,421 @@ body[data-screen="back"] nav.main,body[data-screen="back"] .headcta{display:none
 body[data-screen="back"] .deskbar{display:flex}
 .deskbar .eyebrow{color:var(--red-ink);white-space:nowrap}
 
+/* ---------- the four arrangements: each has an opening of its own, a way of showing dates of its own and a way of showing prices of its own.
+   Written for a phone first; the wide screen is in the container queries that follow each part ---------- */
+.popfield{--red-ink:var(--on-pop);--line:color-mix(in srgb,var(--on-pop) 24%,transparent);--line-soft:color-mix(in srgb,var(--on-pop) 14%,transparent);--line-strong:color-mix(in srgb,var(--on-pop) 45%,transparent);--bg:var(--pop);--text:var(--on-pop);--text-2:var(--on-pop);--text-3:var(--on-pop);--surface:color-mix(in srgb,var(--on-pop) 8%,var(--pop));--surface-2:color-mix(in srgb,var(--on-pop) 14%,var(--pop));--sunk:var(--pop);background:var(--bg);color:var(--text)}
+.popfield .btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.popfield .btn.ghost{border-color:var(--text);color:var(--text)}
+#app .band.popfield,#app .band.colorfield,#app .band.ink,#app .band.pics,#app .band.popfield+.band,#app .band.colorfield+.band,#app .band.ink+.band,#app .band.pics+.band,#app .band.da{border-top:0}
+section[data-screen="home"] h2{margin-top:0!important;text-wrap:balance}
+section[data-screen="home"] .more .eyebrow.red{display:inline-block;background:var(--red);color:var(--on-red);padding:6px 10px 5px;letter-spacing:.16em;margin:0 0 12px}
+#app .h-s{font-size:clamp(28px,3.4cqi,44px)}
+/* the print on a field: rays, dots or a wedge in a shade a step away from the letters, so nothing is lost off their contrast */
+.pr-rays{background-image:repeating-conic-gradient(from 0deg at var(--rx,82%) var(--ry,112%),var(--print) 0 7deg,transparent 7deg 14deg)}
+
+/* a name in lines, sized to its column (the layout's script) */
+[data-fit-lines]{display:block;font-family:var(--display);text-transform:uppercase;font-size:var(--name-size,56px);line-height:1.04;white-space:nowrap}
+.hero.dpx .stage::after{content:none}
+
+/* ---------- the ticket ---------- */
+.hero.tkhero{position:relative;overflow:clip;isolation:isolate;display:flex;flex-direction:column;background:var(--red);--print:var(--red-print,transparent);background-image:repeating-conic-gradient(from 0deg at 50% 118%,var(--print) 0 6deg,transparent 6deg 12deg)}
+.tkphoto{position:relative;height:clamp(230px,34svh,340px);overflow:hidden;background:var(--surface)}
+.tkplace{position:absolute;z-index:2;left:0;right:0;top:calc(var(--head-h) + 14px)}
+.tkplace span{display:inline-block;background:var(--red);color:var(--on-red);font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;padding:7px 11px 6px}
+.tkhero>.wrap{position:relative;z-index:2;margin-top:clamp(-96px,-10svh,-64px);padding-bottom:44px}
+.tkcard{--r:13px;min-width:0;display:flex;flex-direction:column;filter:drop-shadow(0 18px 26px rgba(0,0,0,.34));transform:rotate(-1.4deg);color:var(--text)}
+.tk-main,.tk-stub{box-sizing:border-box;width:100%;min-width:0;background:var(--sunk);padding:22px 20px}
+.hero.tkhero .namewrap{overflow:clip;overflow-clip-margin:6px}
+.tk-main{padding-top:30px;-webkit-mask:radial-gradient(circle 6px at 50% 0,transparent 97%,#000) 50% 0/18px 60px repeat-x,linear-gradient(#000,#000) 0 60px/100% calc(100% - 60px) no-repeat;mask:radial-gradient(circle 6px at 50% 0,transparent 97%,#000) 50% 0/18px 60px repeat-x,linear-gradient(#000,#000) 0 40px/100% calc(100% - 39.5px - var(--r)) no-repeat,radial-gradient(circle var(--r) at 0 100%,transparent 97%,#000) 0 100%/51% var(--r) no-repeat,radial-gradient(circle var(--r) at 100% 100%,transparent 97%,#000) 100% 100%/51% var(--r) no-repeat}
+.tk-stub{position:relative;margin-top:-1px;display:grid;grid-template-columns:1fr 74px;gap:14px 16px;align-items:end;padding-top:20px;padding-bottom:30px;-webkit-mask:linear-gradient(#000,#000);mask:radial-gradient(circle var(--r) at 0 0,transparent 97%,#000) 0 0/51% var(--r) no-repeat,radial-gradient(circle var(--r) at 100% 0,transparent 97%,#000) 100% 0/51% var(--r) no-repeat,linear-gradient(#000,#000) 0 calc(var(--r) - .5px)/100% calc(100% - var(--r) - 40px) no-repeat,radial-gradient(circle 6px at 50% 100%,transparent 97%,#000) 50% 100%/18px 60.5px repeat-x}
+.tk-stub::before{content:"";position:absolute;left:20px;right:20px;top:0;border-top:2px dashed var(--text)}
+.tk-top{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:12px;margin:0 0 12px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;color:var(--text)}
+.tk-top span{white-space:nowrap}
+.hero.tkhero .namewrap{margin:0;border-block:2px solid var(--text);padding:.2em 0 .1em}
+.hero.dpx.tkhero h1,.hero.dpx.tkhero h1:not(.slabbed){position:relative;font-size:var(--name-size,44px);line-height:1.06;margin:0;padding:0;max-width:none;white-space:nowrap;background:none;box-shadow:none;color:var(--red-ink);width:auto}
+.hero.dpx.tkhero h1 em{color:var(--red-ink)}
+.tk-date{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;align-items:center;margin-top:16px}
+.tk-date .tk-num{font-family:var(--display);font-weight:400;font-size:clamp(120px,38cqi,168px);line-height:.98;color:var(--text);text-box:trim-both cap alphabetic}
+.tk-date .tk-side{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tk-date .tk-lab{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.3;color:var(--text)}
+.tk-date .tk-day{font-family:var(--display);font-size:var(--day-size,34px);line-height:1.08;text-transform:uppercase;color:var(--text);white-space:nowrap}
+.tk-date .tk-what{grid-column:1/-1;margin:14px 0 0;font-size:15px;line-height:1.35;color:var(--text)}
+.tk-date .tk-what b{font-weight:700}
+.tk-date .tk-what span{white-space:nowrap}
+.tk-words{grid-column:1/-1;margin:2px 0 0;font-family:var(--display);font-size:clamp(30px,9cqi,44px);line-height:1.12;text-transform:uppercase;text-wrap:balance;color:var(--text)}
+.tk-price{grid-column:1;margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;font-family:var(--display);color:var(--red-ink)}
+.tk-price b{font-weight:400;font-size:clamp(42px,13cqi,58px);line-height:1;text-transform:uppercase;white-space:nowrap}
+em.fr{font-style:normal;font-size:.44em;vertical-align:.08em}
+.tk-price span{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text)}
+.tk-stub .btn{grid-column:1/-1;grid-row:2;width:100%;min-height:60px;font-size:17px}
+.tk-stub .btn svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tk-code{grid-column:2;grid-row:1;display:block;height:44px;align-self:center;background:
+  linear-gradient(90deg,var(--text) 0 3px,transparent 3px 5px,var(--text) 5px 6px,transparent 6px 9px,var(--text) 9px 13px,transparent 13px 15px,var(--text) 15px 16px,transparent 16px 18px,var(--text) 18px 20px,transparent 20px 24px) 0 0/24px 100%}
+.tk-price:empty{display:none}
+@container page (min-width:641px){.tkplace{top:22px}}
+@container page (min-width:900px){
+  .hero.tkhero{min-height:calc(100svh - var(--chrome) - var(--head-h) - 2px)}
+  .tkphoto{height:clamp(236px,39svh,500px)}
+  .tkplace{top:24px}
+  .tkhero>.wrap{margin-top:-150px;padding-bottom:72px}
+  .tkcard{margin-inline:-30px;flex-direction:row;align-items:stretch;transform:rotate(-1deg)}
+  .tk-main{flex:1 1 auto;min-width:0;padding:38px 48px 36px 30px;-webkit-mask:none;mask:radial-gradient(circle 8px at 0 50%,transparent 97%,#000) 0 50%/60px 24px repeat-y,linear-gradient(#000,#000) 40px 0/calc(100% - 39.5px - var(--r)) 100% no-repeat,radial-gradient(circle var(--r) at 100% 0,transparent 97%,#000) 100% 0/calc(var(--r) + 1px) 51% no-repeat,radial-gradient(circle var(--r) at 100% 100%,transparent 97%,#000) 100% 100%/calc(var(--r) + 1px) 51% no-repeat}
+  .tk-stub{flex:0 0 330px;width:auto;margin:0 0 0 -1px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:18px;padding:38px 36px 36px 40px;-webkit-mask:none;mask:radial-gradient(circle var(--r) at 0 0,transparent 97%,#000) 0 0/calc(var(--r) + 1px) 51% no-repeat,radial-gradient(circle var(--r) at 0 100%,transparent 97%,#000) 0 100%/calc(var(--r) + 1px) 51% no-repeat,linear-gradient(#000,#000) calc(var(--r) - .5px) 0/calc(100% - var(--r) - 40px) 100% no-repeat,radial-gradient(circle 8px at 100% 50%,transparent 97%,#000) 100% 50%/60.5px 24px repeat-y}
+  .tk-stub::before{left:0;right:auto;top:24px;bottom:24px;border-top:0;border-left:2px dashed var(--text)}
+  .tk-code{order:-1;width:100%;height:64px;align-self:auto;margin-bottom:auto}
+  .tk-price b{font-size:72px}
+  .tk-date{gap:0 32px;margin-top:26px}
+  .tk-date .tk-num{font-size:190px}
+  .tk-date .tk-what{font-size:18px;margin-top:20px}
+  .tk-words{font-size:clamp(40px,4.4cqi,60px)}
+}
+
+/* ---------- the double bill: the name as the banner, a poster each ---------- */
+.hero.billhero{position:relative;overflow:clip;display:flex;flex-direction:column;background:var(--text)}
+.billhero .banner{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(210px,30svh,290px);background:var(--surface);overflow:hidden;isolation:isolate}
+.billhero .banner .photo{position:absolute;inset:0;z-index:0}
+.billhero .banner .wrap{position:relative;z-index:2;padding-block:80px 18px}
+.hero.billhero .namewrap{margin:0}
+.bills{display:grid;grid-template-columns:minmax(0,1fr);position:relative;z-index:2}
+.bill{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;width:100%;min-height:max(252px,calc((100svh - var(--chrome) - clamp(210px,30svh,290px)) / 2));padding:20px clamp(16px,4vw,40px) 18px;text-align:left;font:inherit;color:var(--fg);background:var(--fill);overflow:hidden;cursor:pointer;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.bill:nth-child(3n+1){--fill:var(--red);--fg:var(--on-red);--big:var(--hi);--chip:var(--pop);--chipfg:var(--on-pop);--print:var(--red-print,transparent)}
+.bill:nth-child(3n+2){--fill:var(--pop);--fg:var(--on-pop);--big:var(--on-pop);--chip:var(--red);--chipfg:var(--on-red);--print:var(--pop-print,transparent)}
+.bill:nth-child(3n){--fill:var(--i0);--fg:var(--p0);--big:var(--p0);--chip:var(--red);--chipfg:var(--on-red);--print:var(--ink-print,transparent)}
+.bill::before{content:"";position:absolute;inset:0;z-index:-1;background-image:repeating-conic-gradient(from 0deg at 88% 108%,var(--print) 0 7deg,transparent 7deg 14deg)}
+.bill:nth-child(3n+2)::before{background-image:radial-gradient(circle,var(--print) 0 38%,transparent 40%);background-size:22px 22px;-webkit-mask:linear-gradient(200deg,#000 10%,transparent 78%);mask:linear-gradient(200deg,#000 10%,transparent 78%)}
+.bill:nth-child(3n)::before{background-image:repeating-conic-gradient(from 0deg at -6% -10%,var(--print) 0 7deg,transparent 7deg 14deg)}
+.bill:has(>img)::before{content:none}
+.bill>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.bill:hover>img{transform:scale(1.04)}
+.bl-name{color:var(--big)}
+.bill:has(>img) .bl-name{align-self:flex-start;background:var(--fill);padding:.1em .2em .04em;margin-left:-.2em}
+.bl-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.bl-facts{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.bill:has(>img) .bl-facts{background:var(--fill);padding:9px 12px 8px}
+.bl-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.bl-price b{white-space:nowrap;font-family:var(--display);font-weight:400;font-size:clamp(28px,8.4cqi,38px);line-height:1.05;text-transform:uppercase}
+.bl-price small{font-family:var(--ui);font-size:15px;font-weight:700}
+.bl-next{font-size:14.5px;line-height:1.3;font-weight:600}
+.bl-go{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:12px 18px;background:var(--chip);color:var(--chipfg);border-radius:var(--btn-radius,0);font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.bl-go svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.bill:hover .bl-go svg{transform:translateX(4px)}
+.bill:focus-visible,.lu:focus-visible,.dayb:focus-visible,.st:focus-visible{outline:4px solid var(--fg,var(--text));outline-offset:-8px}
+@container page (min-width:641px){
+  .billhero .banner{min-height:clamp(240px,38svh,400px)}
+  .billhero .banner .wrap{padding-block:48px 28px}
+  .bills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bill:last-child:nth-child(odd){grid-column:1/-1}
+  .bill{min-height:max(340px,calc(100svh - var(--chrome) - var(--head-h) - clamp(240px,38svh,400px) - 2px));padding:32px clamp(24px,2.6cqi,44px) 30px}
+  .bl-price b{font-size:clamp(34px,3.2cqi,52px)}
+}
+
+@container page (min-width:900px){.bills{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.bill:last-child:nth-child(odd){grid-column:auto}}
+
+/* ---------- the line-up: rows on one poster, sizes stepping down, the edges lining up ---------- */
+.hero.lineup{position:relative;overflow:clip;isolation:isolate;display:flex;flex-direction:column;min-height:calc(100svh - var(--chrome));background:var(--red);color:var(--on-red);--print:var(--red-print,transparent);background-image:repeating-conic-gradient(from 0deg at 50% 0%,var(--print) 0 6deg,transparent 6deg 12deg)}
+.lineup>.wrap{flex:1 1 auto;display:flex;flex-direction:column;padding-block:calc(var(--head-h) + 12px) 20px}
+.hero.lineup .namewrap{margin:0}
+.hero.lineup .slabs i:nth-child(2n){background:var(--i0)}
+.hero.dpx.lineup h1.slabbed em{color:var(--p0)}
+.lu-ask{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:16px 0 0;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:var(--on-red)}
+.lu-list{flex:1 1 auto;display:flex;flex-direction:column;margin-top:12px}
+.lu{position:relative;flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n p" "x x";align-content:center;align-items:center;gap:2px 14px;width:100%;min-height:62px;padding:8px 0;border:0;border-top:2px solid var(--on-red);text-align:left;font:inherit;color:var(--on-red);background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lu-name{grid-area:n;font-family:var(--display);font-size:var(--lu-size,34px);line-height:1.04;text-transform:uppercase;text-wrap:balance}
+.lu-price{grid-area:p;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.lu-price b{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.1;text-transform:uppercase;white-space:nowrap}
+.lu-price small{font-family:var(--ui);font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap}
+.lu-price.ask b{font-size:15px;max-width:7em;white-space:normal}
+.lu-next{white-space:nowrap;grid-area:x;font-size:13.5px;font-weight:600;line-height:1.3}
+.lu:not(:first-child) .lu-next.any{display:none}
+.lu:first-child{flex:2 1 auto;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n n" "x p";gap:8px 14px;padding:16px 0 14px;border-top:0;color:var(--on-pop);--fg:var(--on-pop)}
+.lu:first-child{background:var(--pop);box-shadow:0 0 0 100vmax var(--pop);clip-path:inset(0 -100vmax)}
+.lu:first-child .lu-price{flex-direction:row;align-items:baseline;gap:8px}
+.lu:first-child .lu-price b{font-size:26px}
+.lu:first-child .lu-price small{font-size:15px}
+.lu:first-child .lu-next{font-size:15px}
+.lu:nth-child(2){border-top:0}
+@container page (min-width:641px){
+  .hero.lineup{min-height:calc(100svh - var(--chrome) - var(--head-h) - 2px)}
+  .lineup>.wrap{padding-block:32px 28px}
+  .lu-ask{font-size:14px;margin-top:20px}
+  .lu{grid-template-columns:minmax(0,1fr) 150px 190px;grid-template-areas:"n x p";gap:4px 24px;min-height:64px;transition:padding .25s cubic-bezier(.2,.7,.2,1)}
+  .lu:hover{padding-inline-start:18px}
+  .lu:first-child{grid-template-columns:minmax(0,1fr) 150px 190px;grid-template-areas:"n x p";gap:4px 24px;padding:20px 0}
+  .lu-next,.lu:first-child .lu-next{font-size:16px;text-align:left}
+  .lu:not(:first-child) .lu-next.any{display:block}
+  .lu-price,.lu:first-child .lu-price{flex-direction:column;align-items:flex-end;min-width:150px;gap:2px}
+  .lu-price b{font-size:32px}.lu:first-child .lu-price b{font-size:34px}
+  .lu-price small{font-size:15px}
+  .lu-price.ask b{font-size:19px}
+}
+@container page (min-width:1000px){.lu,.lu:first-child{grid-template-columns:minmax(0,1fr) 180px 290px}.lu:first-child .lu-price b{font-size:48px}}
+
+/* ---------- dates 1: one poster the width of the screen, then a slim list ---------- */
+#app .band.da{padding-block:0 40px;background:var(--bg)}
+.da-top{background:var(--pop);color:var(--on-pop)}
+.da-top h2{color:inherit;font-size:clamp(34px,10cqi,64px);padding-block:.34em .2em}
+.dates .datecard .num,.dates .datecard .mon{font-family:var(--display);font-weight:400;text-transform:uppercase;font-variant-numeric:normal}
+#app .dates .datecard::before{content:none}
+/* a tall face's empty line box runs over its neighbours: the numeral and the words beside it never take the pointer */
+.dates .datecard :is(.eyebrow,.dg,.num,.mon,.dd,.dm,.dn,.dt,.dprice){pointer-events:none}
+#app .da .datecards{display:block}
+#app .da .datecard::after{content:none}
+#app .da .datecard.lead{--print:var(--red-print,transparent);display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;border:0;border-radius:0;color:var(--on-red);padding:24px max(clamp(16px,4vw,40px),calc((100cqi - 1160px)/2 + 40px)) 26px;background:var(--red) repeating-conic-gradient(from 0deg at 96% 104%,var(--print) 0 6deg,transparent 6deg 12deg);overflow:clip}
+#app .da .datecard.lead>*{color:inherit}
+#app .da .lead .eyebrow{align-self:flex-start;order:-2;margin:0 0 14px;padding:7px 11px 6px;background:var(--pop);color:var(--on-pop)}
+#app .da .lead .dd{order:-1;font-family:var(--display);font-weight:400;font-size:var(--word,56px);letter-spacing:0;line-height:1.08}
+#app .da .lead .num{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin:12px 0 0;padding:0;overflow:visible;font-size:var(--num,220px);line-height:1;color:var(--hi)}
+#app .da .lead .num .dg{font-style:normal;line-height:1;text-box:trim-both cap alphabetic}
+#app .da .lead .num .mon{font-size:var(--word,56px);line-height:1.08;color:var(--on-red)}
+#app .da .lead .dn{margin:16px 0 0;font-size:18px;font-weight:700}
+#app .da .lead .dt{margin:3px 0 0;font-size:14px;color:inherit}
+#app .da .lead .dprice{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:20px 0 0;font-family:var(--display);line-height:1}
+#app .da .lead .dprice b{font-weight:400;font-size:clamp(46px,14cqi,64px);text-transform:uppercase;color:var(--hi)}
+#app .da .lead .dprice span{font-family:var(--ui);font-weight:700;font-size:16px}
+#app .da .lead .btn{align-self:stretch;margin:14px 0 0!important;min-height:62px;font-size:17px;background:var(--pop);color:var(--on-pop);border-color:var(--pop)}
+#app .da .lead.words .dates-words{font-family:var(--display);font-weight:400;font-size:clamp(42px,12.4cqi,84px);line-height:1.1;max-width:17ch;text-transform:uppercase;color:var(--hi)}
+#app .da .datecard:not(.lead),#app .dm .datecard{--text:var(--i0);--text-2:var(--i0);--text-3:var(--i0);display:grid;align-items:center;min-height:76px;border:0;border-bottom:2px solid var(--text);border-radius:0;background:none;color:var(--text);padding:12px 0;overflow:visible}
+#app .da .datecard:not(.lead){grid-template-columns:78px minmax(0,1fr) auto;grid-template-areas:"m d b" "m n b" "m t b";gap:0 14px;margin-inline:max(clamp(16px,4vw,40px),calc((100cqi - 1160px)/2 + 40px))}
+#app .da .datecard:not(.lead) .eyebrow,#app .da .datecard:not(.lead) .dl{display:none}
+#app .da .datecard:not(.lead) .dd{grid-area:d;order:0;font-size:12px;letter-spacing:.1em}
+#app .da .datecard:not(.lead) .dm{grid-area:m;line-height:1}
+#app .da .datecard:not(.lead) .num{display:block;margin:0;padding:0;overflow:visible;font-size:44px;line-height:1.02;color:var(--red-ink)}
+#app .da .datecard:not(.lead) .dg{display:block;font-style:normal}
+#app .da .datecard:not(.lead) .mon{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;line-height:1.2;color:var(--text)}
+#app .da .datecard:not(.lead) .dn{grid-area:n;margin:2px 0 0;font-size:16px;line-height:1.25}
+#app .da .datecard:not(.lead) .dt{grid-area:t;font-size:13px;margin:2px 0 0}
+#app .da .datecard:not(.lead) .btn,#app .da .datecard:not(.lead).next+.datecard .btn.primary{grid-area:b;margin:0!important;align-self:center;min-height:46px;padding:10px 16px;font-size:14px;white-space:nowrap;background:var(--red);color:var(--on-red);border-color:var(--red)}
+#app .da .datecard:not(.lead) .dt{white-space:nowrap}
+.dates .actions[hidden]{display:none!important}
+.da .da-all .actions{margin:20px 0 0}
+@container page (min-width:900px){
+  #app .da .datecard.lead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto 1fr auto;column-gap:56px;padding-block:44px 48px;align-items:end;min-height:min(66svh,600px)}
+  #app .da .lead .eyebrow{grid-column:2/-1;grid-row:1;align-self:start;justify-self:start}
+  #app .da .lead .dm{grid-column:1;grid-row:1/-1;align-self:center}
+  #app .da .lead .num{margin:0;display:block}
+  #app .da .lead .num .dg{display:block}
+  #app .da .lead .num .mon{display:none}
+  #app .da .lead .dd{grid-column:2/-1;grid-row:2}
+  #app .da .lead .dd::after{content:attr(data-mon);display:block}
+  #app .da .lead .dn{grid-column:2;grid-row:3;align-self:end;font-size:22px}
+  #app .da .lead .dt{grid-column:2;grid-row:4;font-size:17px;align-self:start}
+  #app .da .lead .dprice{grid-column:3;grid-row:3;align-self:end;margin:0}
+  #app .da .lead .dprice b{font-size:76px}
+  #app .da .lead .btn{grid-column:3;grid-row:4;min-width:300px}
+  #app .da .lead.words{grid-template-columns:minmax(0,1fr) auto}
+  #app .da .lead.words .dates-words{grid-column:1;grid-row:1/-1;align-self:center;max-width:22ch}
+  #app .da .lead.words .dt{grid-column:2;grid-row:2}
+  #app .da .lead.words .dprice{grid-column:2}
+  #app .da .lead.words .btn{grid-column:2}
+}
+
+/* ---------- dates 2: small stubs, two to a row ---------- */
+#app .band.db{padding-block:36px 40px}
+.db .h-s{margin-bottom:18px!important}
+#app .db .datecards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#app .db .datecard.lead{display:none!important}
+#app .db .datecard:not(.lead),#app .db .datecard.next+.datecard{--text:var(--on-pop);--text-2:var(--on-pop);--text-3:var(--on-pop);--r:9px;display:flex;min-height:0;border:0;border-radius:0;gap:0;background:var(--pop);color:var(--on-pop);padding:16px 14px 14px;-webkit-mask:radial-gradient(circle var(--r) at 0 50%,transparent 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--r) at 100% 50%,transparent 97%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle var(--r) at 0 50%,transparent 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--r) at 100% 50%,transparent 97%,#000) 100% 0/51% 100% no-repeat}
+#app .db .datecard:nth-last-child(1 of :not(.lead)):nth-child(1 of :not(.lead)){grid-column:1/-1}
+#app .db .datecard::after{content:none}
+#app .db .datecard .eyebrow,#app .db .datecard .dl{display:none}
+#app .db .datecard .dd{font-size:12px;letter-spacing:.1em}
+#app .db .datecard .num{margin:4px 0 0;padding:0;overflow:visible;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-size:64px;line-height:1.05;color:var(--on-pop)}
+#app .db .datecard .dg{font-style:normal}
+#app .db .datecard .mon{flex-basis:100%;font-size:22px;line-height:1.1}
+#app .db .datecard .dn{font-size:14.5px;line-height:1.3;margin:6px 0 0}
+#app .db .datecard .dt{font-size:12px;letter-spacing:-.03em;word-spacing:-.28em;white-space:nowrap;margin:4px 0 0}
+#app .db .datecard .btn,#app .db .datecard.next+.datecard .btn.primary{margin:14px 0 0!important;margin-top:auto!important;align-self:stretch;min-height:46px;background:var(--on-pop);color:var(--pop);border-color:var(--on-pop)}
+#app .db .datecard .btn::before{content:none}
+#app .db .datecard:has(.btn) .dt{margin-bottom:14px}
+.db .actions{margin:18px 0 0}
+#app .db .datecards{padding-top:0}
+@container page (min-width:900px){
+  #app .db .datecard:not(.lead),#app .db .datecard.next+.datecard:not(.lead){display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"m d b" "m n b" "m t b";align-content:center;gap:0 24px;padding:20px 32px}
+  #app .db .datecard .dd{grid-area:d;order:0}#app .db .datecard .dm{grid-area:m}#app .db .datecard .dn{grid-area:n}#app .db .datecard .dt{grid-area:t;margin-bottom:0!important}
+  #app .db .datecard .num{font-size:84px;margin:0}
+  #app .db .datecard .btn.btn,#app .db .datecard.next+.datecard .btn.primary.btn{grid-area:b;align-self:center;margin:0!important}
+}
+
+/* ---------- dates 3: a strip of days, then a row per activity booked on a date of your own ---------- */
+#app .band.dm{padding-block:44px}
+.daystrip{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;margin:20px calc(-1 * var(--gut)) 0;padding-inline:var(--gut);scroll-padding-inline:var(--gut)}
+.daystrip::-webkit-scrollbar{display:none}
+.daystrip[hidden]{display:none}
+.dayb{flex:0 0 104px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:148px;padding:14px 12px 12px;border:0;text-align:left;font:inherit;cursor:pointer;background:var(--pop);color:var(--on-pop);border-radius:var(--card-radius,0)}
+.dayb:nth-child(odd){background:var(--red);color:var(--on-red);--fg:var(--on-red)}
+.dayb small{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
+.dayb b{font-family:var(--display);font-weight:400;font-size:58px;line-height:1.04}
+.dayb>*,.lu>*,.bill>*,.prow .price,.coupon .price,.tk-date>*,.tk-price{pointer-events:none}
+.dayb span{margin-top:auto;font-size:12.5px;font-weight:700;line-height:1.2}
+#app .dm .datecards{display:block;margin-top:18px;border-top:2px solid var(--text)}
+#app .dm .datecards:not(:has(>.datecard:not([hidden]))){display:none}
+#app .dm .datecard{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n b" "w b";gap:1px 14px}
+#app .dm .datecard[hidden]{display:none}
+#app .dm .datecard::after{content:none}
+#app .dm .datecard .eyebrow{grid-area:n;order:0;font-family:var(--display);font-size:clamp(23px,6.6cqi,34px);letter-spacing:0;line-height:1.08;text-transform:uppercase;color:var(--text)}
+#app .dm .datecard .dd,#app .dm .datecard .dn,#app .dm .datecard .dt{display:none}
+#app .dm .datecard .dm{grid-area:w;font-family:var(--ui);font-size:15px;letter-spacing:0;text-transform:none;line-height:1.35;color:var(--text)}
+#app .dm .datecard .btn,#app .dm .datecard.next+.datecard .btn.primary,#app .dm .datecard.next .btn.primary{grid-area:b;margin:0!important;align-self:center;min-height:48px;padding:10px 16px;font-size:14px;background:var(--red);color:var(--on-red);border-color:var(--red)}
+#app .dm .datecard.words{display:block;background:none;padding:18px 0}
+#app .dm .datecard.words .dates-words{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(28px,8cqi,48px);line-height:1.12;color:var(--text)}
+#app .dm .datecard.words .dt{display:block}
+#app .dm .datecards .datecard.words .btn.primary{margin:16px 0 0!important}
+.dm .own-q{margin:26px 0 0;font-size:18px;font-weight:700;line-height:1.3}
+#app .dm .datecards.pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;border-top:0}
+#app .dm .pills .datecard:nth-last-child(1 of :not([hidden])):nth-child(odd of :not([hidden]):not(.phtag)){grid-column:1/-1}
+html[data-arrange="multi-a"] .act-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-arrange="multi-a"] .act-chips button:last-child:nth-child(odd){grid-column:1/-1}
+#app .dm .pills .datecard{display:block;min-height:0;padding:0;border:0}
+#app .dm .pills .datecard>:not(.btn){display:none}
+#app .dm .pills .datecard .btn,#app .dm .pills .datecard.next+.datecard .btn.primary,#app .dm .pills .datecard.next .btn.primary{width:100%;height:100%;min-height:54px;padding:10px 12px;font-size:15px;line-height:1.2;white-space:normal;background:var(--pop);color:var(--on-pop);border-color:var(--pop)}
+.dm .dates-words.act-words{margin:12px 0 0;font-size:18px;line-height:1.4;font-weight:600;max-width:40ch}
+.dm .actions{margin:20px 0 0}
+.dm .actions .btn{width:100%;min-height:54px}
+.dm .actions+.actions{margin-top:10px}
+@container page (min-width:641px){.dm .actions{display:inline-block;margin-right:10px}.dm .actions .btn{width:auto}}
+@container page (min-width:900px){
+  #app .dm .datecards.pills{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}#app .dm .pills .datecard:nth-last-child(1 of :not([hidden])):nth-child(odd of :not([hidden]):not(.phtag)){grid-column:auto}
+  html[data-arrange="multi-a"] .act-chips{display:flex}
+  .daystrip{margin-inline:0;padding-inline:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+  .daystrip .dayb:nth-child(n+9){display:none}
+  .dayb b{font-size:70px}.dayb{min-height:180px;padding:18px 16px 16px}
+  #app .dm .datecard .eyebrow{font-size:25px}
+  #app .dm .datecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 48px}
+  #app .dm .datecards:not(:has(>.datecard:not([hidden])~.datecard:not([hidden]))){grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---------- prices 1: a printed list ---------- */
+#app .band.plist{padding-block:44px}
+html[data-arrange="solo-a"] .plist,html[data-arrange="duo-a"] .plist{background:var(--surface)}
+.plist h2{margin-bottom:18px!important}
+.prows{border-top:3px solid var(--text)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"w p" "w f";gap:6px 18px;align-items:start;padding:13px 0;border-bottom:2px solid var(--text)}
+.pr-what{grid-area:w}
+.prow h3{margin:0;font-size:20px;line-height:1.2;color:var(--text)}
+.prow ul,.coupon ul{list-style:none;margin:7px 0 0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:15px;line-height:1.4;color:var(--text-2)}
+.prow .price{grid-area:p;margin:0;text-align:right;font-family:var(--display);font-size:clamp(38px,11cqi,60px);line-height:1;color:var(--red-ink)}
+.prow .price small{display:block;font-family:var(--ui);font-size:14px;font-weight:600;line-height:1.3;color:var(--text);max-width:12em;margin-left:auto}
+.prow .foot{grid-area:f;justify-self:end}
+.prow .foot .btn{min-width:104px;min-height:44px}
+.prow:has(.price.ask){grid-template-areas:"w f";align-items:center}
+.prow .price.ask{display:none}
+.prow:has(.price.ask):not(:has(.foot *)){grid-template-areas:"w p"}
+.prow:has(.price.ask):not(:has(.foot *)) .price.ask{display:block;justify-self:end;font-size:20px;max-width:7em;color:var(--text)}
+@container page (min-width:900px){
+  .prow{grid-template-columns:minmax(0,1fr) auto 150px;grid-template-areas:"w p f";align-items:center;gap:8px 36px;padding:20px 0}
+  .prow:has(.price.ask){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"w f"}
+  .prow h3{font-size:24px}
+  .prow .foot{justify-self:stretch}.prow .foot .btn{width:100%}
+}
+.act-chips{gap:8px}
+.act-chips button{border-radius:var(--btn-radius,0);min-height:48px;font-weight:800}
+.act-opts button b{text-transform:uppercase;font-weight:400;font-size:var(--ao,21px);overflow-wrap:normal}
+@container page (max-width:460px){.act-opts button:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* ---------- prices 2: coupons to swipe ---------- */
+#app .band.pcoup{padding-block:44px 48px}
+.pcoup h2{margin-bottom:20px!important}
+.coupons{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut);scroll-padding-inline:var(--gut)}
+.coupons::-webkit-scrollbar{display:none}
+.coupon{--r:12px;flex:0 0 min(68%,290px);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--p0);color:var(--i0);--text:var(--i0);--text-2:var(--i0);padding:22px 20px 20px;-webkit-mask:radial-gradient(circle var(--r) at 0 104px,transparent 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--r) at 100% 104px,transparent 97%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle var(--r) at 0 104px,transparent 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--r) at 100% 104px,transparent 97%,#000) 100% 0/51% 100% no-repeat}
+.coupon:only-of-type,.coupon:not([data-act-off]):not(:has(~.coupon:not([data-act-off]))):not(.coupon:not([data-act-off])~.coupon){flex-basis:100%}
+.coupon .price{box-sizing:border-box;height:82px;margin:0 0 22px;padding:0 0 10px;border-bottom:2px dashed var(--i0);display:flex;align-items:flex-end;flex-wrap:nowrap;gap:0 10px;font-family:var(--display);font-size:60px;line-height:1;color:var(--ai0)}
+.coupon .price small{font-family:var(--ui);font-size:14px;font-weight:700;line-height:1.2;color:var(--i0);padding-bottom:8px;max-width:9em}
+.coupon .price.ask{font-size:26px;line-height:1.1}
+.coupon h3{margin:0;font-size:20px;line-height:1.2;color:var(--i0)}
+.coupon .foot{margin-top:auto;padding-top:18px}
+.coupon .foot .btn,.colorfield .coupon .foot .btn.primary{width:100%;background:var(--a0);color:var(--oa0);border-color:var(--a0)}
+@container page (min-width:900px){
+  .coupons{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-inline:0;padding-inline:0;gap:18px}
+}
+
+/* ---------- pictures: a wall edge to edge, a contact sheet, a strip. The script leaves each with a count that fills its rows ---------- */
+#app .band.pics{padding-block:0}
+.wall,.sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;position:relative}
+.wall .m,.sheet .m{margin:0;overflow:hidden;background:var(--surface);aspect-ratio:1/1}
+.wall .m img,.sheet .m img,.st img{display:block;width:100%;height:100%;object-fit:cover}
+.wall .m:first-of-type{grid-column:1/-1;aspect-ratio:5/4}
+.wall[data-n="1"] .m,.wall[data-n="2"] .m,.wall:not(.four)[data-n="4"] .m:last-of-type{grid-column:1/-1;aspect-ratio:3/2}
+.wall.four .m,.wall.four .m:first-of-type{grid-column:auto;aspect-ratio:1/1}
+.wall.four[data-n="1"] .m,.wall.four[data-n="3"] .m:first-of-type{grid-column:1/-1;aspect-ratio:3/2}
+#app .band.contact{padding-block:40px 44px}
+.contact h2{font-size:clamp(34px,10cqi,72px);margin-bottom:20px!important}
+.roll{background:var(--i0);padding-block:26px;background:linear-gradient(90deg,var(--p0) 0 11px,transparent 11px) 5px 6px/22px 12px repeat-x,linear-gradient(90deg,var(--p0) 0 11px,transparent 11px) 5px calc(100% - 6px)/22px 12px repeat-x,var(--i0)}
+.sheet{counter-reset:fr;gap:12px 10px;padding-inline:10px}
+.sheet .m{counter-increment:fr;aspect-ratio:auto;overflow:visible;background:none}
+.sheet .m img{aspect-ratio:3/2;height:auto}
+.sheet .m::after{content:counter(fr,decimal-leading-zero);display:block;margin-top:6px;font-family:var(--mono);font-size:12px;line-height:1.2;letter-spacing:.1em;color:var(--p0)}
+.sheet[data-n="1"] .m,.sheet[data-n="2"] .m,.sheet[data-n="3"] .m:first-of-type,.sheet[data-n="5"] .m:first-of-type{grid-column:1/-1}
+.reel{display:flex;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;position:relative;background:var(--bg);padding-block:4px}
+.reel::-webkit-scrollbar{display:none}
+.st{position:relative;flex:0 0 46%;height:clamp(250px,34svh,320px);margin:0;padding:0;border:0;overflow:hidden;scroll-snap-align:center;background:var(--surface);cursor:default}
+button.st{cursor:pointer}
+.st .slab{position:absolute;left:0;bottom:14px;font-size:20px;max-width:calc(100% - 12px);text-align:left}
+.st:nth-of-type(2n+1) .slab{background:var(--red);color:var(--on-red)}
+.st:nth-of-type(2n) .slab{background:var(--pop);color:var(--on-pop)}
+@container page (min-width:641px){
+  .wall{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .wall .m,.wall .m:first-of-type{grid-column:auto;aspect-ratio:auto;height:clamp(190px,21cqi,340px)}
+  .wall .m:first-of-type{grid-column:span 2;grid-row:span 2;height:auto}
+  .wall[data-n="1"] .m{grid-column:1/-1;grid-row:auto;height:46cqi}
+  .wall[data-n="2"] .m{grid-column:span 2;grid-row:auto;height:34cqi}
+  .wall:not(.four)[data-n="3"] .m:not(:first-of-type){grid-column:span 2}
+  .wall:not(.four)[data-n="4"] .m:last-of-type{grid-column:span 2;aspect-ratio:auto}
+  .wall.four .m,.wall.four .m:first-of-type{grid-column:auto;grid-row:auto;aspect-ratio:1/1;height:auto}
+  .wall.four[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}.wall.four[data-n="3"] .m:first-of-type{grid-column:auto;aspect-ratio:1/1}
+  .wall.four[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.wall.four[data-n="2"] .m{height:34cqi;aspect-ratio:auto}
+  .sheet{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 16px;padding-inline:max(16px,calc((100cqi - 1240px)/2))}
+  .sheet .m,.sheet[data-n="3"] .m:first-of-type{grid-column:span 2}
+  .sheet[data-n="4"] .m,.sheet[data-n="2"] .m,.sheet[data-n="5"] .m:nth-of-type(-n+2){grid-column:span 3}
+  .st{flex:0 0 30%;height:clamp(320px,34cqi,480px)}
+}
+
+@container page (min-width:900px){.st{flex:1 1 0;min-width:0}.st .slab{font-size:clamp(15px,1.55cqi,22px)}}
+
+/* ---------- words set big: the three lines, what else there is, where you are ---------- */
+#app .band.bigwords{padding-block:40px}
+.bigwords p{margin:0;font-family:var(--display);text-transform:uppercase;font-size:clamp(34px,10.4cqi,92px);line-height:1.08;text-wrap:balance}
+.bigwords p+p{margin-top:.34em;padding-top:.34em;border-top:2px solid var(--text)}
+#app .band.more{padding-block:44px}
+.more h2{margin-bottom:16px!important}
+.runon{margin:0;font-family:var(--display);text-transform:uppercase;font-size:clamp(20px,5.8cqi,42px);line-height:1.3;color:var(--red-ink)}
+.runon span:nth-of-type(2n){color:var(--text)}
+.runon i{display:inline-block;width:.32em;height:.32em;margin:0 .1em .12em .42em;background:var(--red)}
+.runon u{text-decoration:none;white-space:nowrap}
+html:is([data-arrange="solo-a"],[data-arrange="solo-b"]) .more .eyebrow{display:none!important}
+.more .actions{margin:20px 0 0}
+#app .band.wheret{padding-block:44px 48px}
+.wheret .pc,.where .pc,.wheret .eyebrow,.where .chipline{pointer-events:none}
+.wheret .eyebrow{display:inline-block;background:var(--text);color:var(--bg);padding:6px 10px 5px;letter-spacing:.16em;margin:0 0 6px}
+.wheret .pc{font-size:clamp(64px,21cqi,230px);line-height:1.16;white-space:nowrap;max-width:none}
+.wheret .addr{margin:10px 0 18px;font-size:19px;font-weight:700;line-height:1.35}
+.wheret .row,.where .row{display:flex;gap:10px;flex-wrap:wrap}
+.answers .actions{margin:18px 0 0}
+@container page (max-width:640px){footer.site .fp{display:none}footer.site .bigname{margin-bottom:22px}}
+#app .band.answers{padding-block:44px 52px}
+.answers h2{margin-bottom:22px!important}
+#app .band.where.pband{padding-block:0}
+#app .band.da:not(:has(.datecard:not(.lead))):has(.da-all .actions[hidden]){padding-bottom:0}
+#app .band.da:not(:has(.datecard:not(.lead))) .da-all:has(.actions[hidden]){display:none}
+#app .where.pband:has(>.ph-img){min-height:min(64svh,560px)}
+#app .tagband .pband>.wrap{width:min(1160px,100%)}
+#app .tagband .tb-lines .slab{margin-inline:0;max-width:100%;width:fit-content;display:block;font-size:clamp(30px,9.4cqi,72px);line-height:1.1;text-wrap:balance}
+@container page (max-width:899px){.hero.poster.t-bottom .grow.ga{max-height:calc(52svh - 112px)}}
+@container page (max-width:640px){
+  #app .tagband .pband:has(>.ph-img){min-height:min(60svh,500px)}
+  #app .band.where.pband{padding-block:0}
+#app .band.da:not(:has(.datecard:not(.lead))):has(.da-all .actions[hidden]){padding-bottom:0}
+#app .band.da:not(:has(.datecard:not(.lead))) .da-all:has(.actions[hidden]){display:none}
+#app .where.pband:has(>.ph-img){min-height:min(54svh,440px)}
+  html:is([data-arrange="solo-b"],[data-arrange="duo-a"],[data-arrange="multi-a"]) .hero .namewrap{width:100%}
+}
+@media (prefers-reduced-motion:no-preference){
+  .tkcard{animation:tk-lay .9s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes tk-lay{from{opacity:0;transform:translateY(60px) rotate(4deg)}}
+  .bill,.lu{animation:dp-rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .bill:nth-child(2),.lu:nth-child(2){animation-delay:.09s}.bill:nth-child(3),.lu:nth-child(3){animation-delay:.18s}.lu:nth-child(4){animation-delay:.26s}.lu:nth-child(5){animation-delay:.33s}.lu:nth-child(n+6){animation-delay:.4s}
+}
+
 /* ---------- the slim Book bar on a phone, once the opening has scrolled away ---------- */
 .bookbar{display:none}
 @media (max-width:640px){
@@ -1037,9 +1394,6 @@ body[data-screen="back"] .deskbar{display:flex}
   .day{grid-template-columns:90px 1fr;grid-template-areas:"d i" "c c" "a a";row-gap:12px}
   .day .date{grid-area:d}.day .info{grid-area:i}.day .cap{grid-area:c}.day .act{grid-area:a}
   .day .price{text-align:left}
-  .mosaic{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .mosaic .m-wide{grid-column:span 1}
-  .mosaic .m-wide:last-child{grid-column:span 3}
 }
 @container page (max-width:1140px){
   nav.main{display:none}
@@ -1081,7 +1435,7 @@ body[data-screen="back"] .deskbar{display:flex}
   .hero.poster.t-bottom .cta{margin-top:0;padding-top:clamp(16px,2.4vh,24px)}
   .hero.poster .cta .btn{flex:1 1 100%}
   .hero.poster .bars{bottom:16px;gap:5px}
-  .hero.poster .photocredit{bottom:26px}
+  .hero.dpx .photocredit{bottom:26px}
   .footgrid{grid-template-columns:1fr 1fr;gap:28px 18px}
   .footgrid>div:first-child{grid-column:1/-1}
   #prodGrid{grid-template-columns:1fr}
@@ -1092,25 +1446,14 @@ body[data-screen="back"] .deskbar{display:flex}
   h3{font-size:19px}
   .sechead .lede,.sechead>p{font-size:16.5px}
   /* swipe rows: the cards run off the right edge with the next one showing, and snap */
-  .swipe,#app .pricecards,.dates .datecards.swipe,.acts .swipe{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut);scroll-padding-inline:var(--gut);padding-bottom:4px}
-  .swipe::-webkit-scrollbar,#app .pricecards::-webkit-scrollbar{display:none}
-  .swipe>:not(.phtag),#app .pricecards>:not(.phtag),.dates .datecards.swipe>:not(.phtag),.acts .swipe>:not(.phtag){flex:0 0 80%;min-width:0;scroll-snap-align:start}
-  .swipehint{display:block}
+  #app .pricecards{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut);scroll-padding-inline:var(--gut);padding-bottom:4px}
+  #app .pricecards::-webkit-scrollbar{display:none}
+  #app .pricecards>:not(.phtag){flex:0 0 80%;min-width:0;scroll-snap-align:start}
   .pband{min-height:min(84svh,720px)}
   #app .tagband .tb-lines{font-size:clamp(32px,10.4cqi,44px)}
-  #app .datecard{min-height:min(62svh,440px)}
-  .datecard .num{font-size:clamp(150px,46cqi,200px)}
-  .datecard .mon{font-size:32px}
-  .datecard .dn{font-size:15px}
   #app .pricecard{min-height:min(64svh,440px)}
   .pricecard .price{font-size:clamp(84px,27cqi,116px)}
   .pricecard .price.ask{font-size:clamp(32px,10cqi,42px)}
-  .acts .actcard{min-height:min(60svh,400px)}
-  .zstrip .zset{font-size:40px}
-  .mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(130px,40cqi,190px);gap:4px}
-  .mosaic .m1{grid-column:span 2;grid-row:span 2}
-  .mosaic .m-wide,.mosaic .m-wide:last-child{grid-column:span 1}
-  .mosaic .mfact{grid-column:span 2;min-height:170px}
   .where .pc{font-size:clamp(44px,14.5cqi,64px)}
   .fare th,.fare td{padding:12px 8px}
   .fare tbody th{font-size:19px}
@@ -1611,8 +1954,8 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
 .prop-steps li{margin:0 0 6px}
 .prop-foot{margin-top:26px;opacity:.7}
 .prop .prop-cta{margin:26px 0 0;max-width:none}
-.prop .prop-cta .prop-book{display:block;max-width:460px;padding:16px 20px;border-radius:12px;background:#CF3A30!important;color:#fff!important;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.22)}
-.prop .prop-cta .prop-book b,.prop .prop-cta .prop-book span{display:block;color:#fff!important}
+#app section[data-screen="prop"] .prop-cta a.prop-book{display:block;max-width:460px;padding:16px 20px;border-radius:12px;background:#CF3A30;color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+#app section[data-screen="prop"] .prop-cta a.prop-book :is(b,span){display:block;color:#fff}
 .prop .prop-cta .prop-book b{font-size:19px;line-height:1.25;font-weight:700}
 .prop .prop-cta .prop-book span{font-size:14.5px;line-height:1.4;margin-top:4px}
 .prop .prop-cta .prop-book:focus-visible{outline:3px solid #fff;outline-offset:-6px}
@@ -1731,62 +2074,94 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
   </div>
 </header>
 
-<!-- ============ HOME ============ -->
+<!-- ============ HOME: the sections below are put together four ways (arrangements.json) ============ -->
 <section data-screen="home">
 
-  <div class="hero poster">
-    <div class="photo" aria-hidden="true">
-      <div class="stage dp5" data-stage aria-hidden="true">
-        <img class="slide" src="assets/img-22.jpg" alt="" fetchpriority="high" decoding="async" style="object-position:100% 50%;--pos:100% 50%;--o:50% 62%">
-        <img class="slide" src="assets/img-6.jpg" alt="" decoding="async" style="--pos:50% 50%;--o:45% 60%">
-        <img class="slide" src="assets/img-23.jpg" alt="" decoding="async" style="--pos:50% 50%;--o:40% 70%">
-        
-        
-        
-      </div>
-    </div>
-    <div class="bars" data-bars aria-hidden="true"></div>
+  <!-- the opening: everything there is to do, set like a festival line-up. Each row is a button -->
+  <div class="hero dpx lineup">
     <div class="wrap">
-      <div class="copy">
-        <div class="place">
-          <span class="eyebrow" style="--i:0">Middletown</span>
-        </div>
-        <i class="grow ga" aria-hidden="true"></i>
+      <div class="lu-top">
         <div class="namewrap"><h1 data-poster-name>Border Quad Trekking</h1></div>
-        <ul class="facts">
-          <li class="pop" style="--i:2">Quad trekking and paintball</li>
-          
-          
-        </ul>
-        <p class="lede"><span>Quads, Rage Buggies, paintball, archery and laser clays at our family-run hill farm.</span></p>
-        <i class="grow gb" aria-hidden="true"></i>
-        <div class="row cta">
-          <button class="btn primary lg" data-go="book"><span>Book now</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        </div>
+        <p class="lu-ask"><span>What do you fancy?</span><span>Middletown</span></p>
       </div>
-      <p class="note"><b>Why</b><span>The opening screen: photographs from your site, full screen and as shot, moving from one to the next; your name set big on slabs of your colours, and one button.</span></p>
+      <div class="lu-list" data-first-book>
+        
+        <button type="button" class="lu" data-go="book" data-act="quad-trekking">
+          <span class="lu-name">Quad trekking</span>
+          <span class="lu-price"><b>From £35</b><small>a child</small></span>
+          <span class="lu-next" data-act-next="quad-trekking"></span>
+        </button>
+        
+        <button type="button" class="lu" data-go="book" data-act="paintball">
+          <span class="lu-name">Paintball</span>
+          <span class="lu-price"><b>£30</b><small>a person</small></span>
+          <span class="lu-next" data-act-next="paintball"></span>
+        </button>
+        
+        <button type="button" class="lu" data-go="book" data-act="rage-buggies">
+          <span class="lu-name">Rage buggies</span>
+          <span class="lu-price"><b>£80</b><small>a person</small></span>
+          <span class="lu-next" data-act-next="rage-buggies"></span>
+        </button>
+        
+        <button type="button" class="lu" data-go="book" data-act="laser-clay-shooting">
+          <span class="lu-name">Laser clay shooting</span>
+          <span class="lu-price"><b>From £35</b><small>a person</small></span>
+          <span class="lu-next" data-act-next="laser-clay-shooting"></span>
+        </button>
+        
+        <button type="button" class="lu" data-go="book" data-act="archery">
+          <span class="lu-name">Archery</span>
+          <span class="lu-price"><b>From £35</b><small>a person</small></span>
+          <span class="lu-next" data-act-next="archery"></span>
+        </button>
+        
+        <button type="button" class="lu" data-go="book" data-act="multi-activity">
+          <span class="lu-name">Three to five activities</span>
+          <span class="lu-price"><b>From £99</b><small>a person</small></span>
+          <span class="lu-next" data-act-next="multi-activity"></span>
+        </button>
+        
+        <button type="button" class="lu" data-go="book" data-act="parties">
+          <span class="lu-name">Parties</span>
+          <span class="lu-price"><b>Ask for a price</b></span>
+          <span class="lu-next" data-act-next="parties"></span>
+        </button>
+        
+      </div>
     </div>
   </div>
 
-  <!-- three short lines on a photograph -->
-  <div class="tagband"><div class="pband" style="--pos:50% 30%">
-    
-    <div class="wrap">
-      <div class="tb-lines rv">
-        <p class="slab paper">Quads from age 6.</p>
-        <p class="slab fill">Paintball from 12.</p>
-        <p class="slab pop">Open all year round.</p>
-      </div>
-      <p class="note"><b>Why</b><span>Three short lines on a photograph from your site.</span></p>
+  <!-- a strip of pictures the height of a poster: the activities with a photograph of their own first, each a way in -->
+  <div class="band pics" data-wall-band>
+    <div class="reel" data-photos="7" data-reel data-ph="1" data-ph-kind="photo"><span class="phtag">Your own photographs</span>
+      <figure class="m"><img src="assets/img-11.jpg" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="m"><img src="assets/img-7.jpg" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="m"><img src="assets/img-5.jpg" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="m"><img src="assets/img-26.jpg" alt="" loading="lazy" decoding="async"></figure>
+      
+      
+      
+      <figure class="m"><img src="assets/img-16.jpg" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="m"><img src="assets/img-21.jpg" alt="" loading="lazy" decoding="async"></figure>
+      
+      
+      <figure class="m"><img src="assets/img-6.jpg" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="m"><img src="assets/img-23.jpg" alt="" loading="lazy" decoding="async"></figure>
+      
+      
+      
+      
     </div>
-  </div></div>
+  </div>
 
-  <!-- the next dates: a swipe row of date posters -->
-  <div class="band dates">
+  <!-- a strip of days to pick from (the booking then asks which activity), and a row for each activity booked on a date of your own -->
+  <div class="band dates dm">
     <div class="wrap">
-      <div class="sechead rv"><div><p class="eyebrow red">The next dates</p><h2>Pick a date.</h2></div></div>
-      <div class="datecards swipe rv d1" id="nextCards" data-ph="1" data-ph-kind="unconfirmed"><span class="phtag">Sample dates: yours come from your bookings</span></div>
-      <p class="swipehint" aria-hidden="true">Swipe for more days</p>
+      <h2>Pick a date.</h2>
+      <div class="daystrip" data-daystrip hidden></div>
+      <div class="datecards" id="nextCards" data-ph="1" data-ph-kind="unconfirmed"><span class="phtag">Sample dates: yours come from your bookings</span></div>
+      <p class="actions" data-book-any><button class="btn primary" data-go="book">Book now</button></p>
       <p class="actions"><button class="btn ghost" data-fold="boardFold" data-show="See all dates" data-hide="Hide the full list" aria-expanded="false">See all dates</button></p>
       <div class="fold" id="boardFold"><div class="board" id="board" data-ph="1" data-ph-kind="unconfirmed" style="margin-top:18px"><span class="phtag">Sample calendar: your booking platform's availability replaces every row</span>
         <div class="hd"><span>Day</span><span>Running</span><span>Opens</span><span>Starts</span><span>Finish</span><span></span></div>
@@ -1795,177 +2170,140 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
     </div>
   </div>
 
-  <!-- prices: price posters on a photograph -->
-  <div class="band prices pband" id="prices" style="--pos:50% 50%">
-    <figure class="ph-img" aria-hidden="true"><img src="assets/img-21.jpg" alt="" loading="lazy" decoding="async"></figure>
+  <!-- prices as a strip of tear-off coupons, on a field of the accent -->
+  <div id="prices">
+  <div class="band colorfield pcoup">
     <div class="wrap">
-      <div class="sechead rv"><div><p class="eyebrow">Prices</p><h2>Ways to play.</h2></div></div>
-      <div class="rv d1"><div class="pricecards" data-pkgs>
+      <h2>Ways to play.</h2>
+      <div class="coupons" data-pkgs>
         
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">quad trekking</p><h3>Bronze quad trek</h3><p class="price"><span class="flap">£45</span><small>a person</small></p></div>
+        <article data-pkg-act="quad-trekking" class="coupon pkg">
+          <p class="price"><span class="flap">£45</span><small>a person</small></p>
+          <h3>Bronze quad trek</h3>
           <ul><li>40 minutes</li><li>Ages 16 and over</li><li>Minimum 2 players</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="0">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">quad trekking</p><h3>Silver quad trek</h3><p class="price"><span class="flap">£55</span><small>a person</small></p></div>
+        <article data-pkg-act="quad-trekking" class="coupon pkg">
+          <p class="price"><span class="flap">£55</span><small>a person</small></p>
+          <h3>Silver quad trek</h3>
           <ul><li>1 hour</li><li>Ages 16 and over</li><li>Minimum 2 players</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="1">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">quad trekking</p><h3>Gold quad trek</h3><p class="price"><span class="flap">£65</span><small>a person</small></p></div>
+        <article data-pkg-act="quad-trekking" class="coupon pkg">
+          <p class="price"><span class="flap">£65</span><small>a person</small></p>
+          <h3>Gold quad trek</h3>
           <ul><li>1 hour 30 minutes</li><li>Ages 16 and over</li><li>Minimum 2 players</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="2">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">quad trekking</p><h3>Bronze quad trek, juniors</h3><p class="price"><span class="flap">£35</span><small>a child</small></p></div>
+        <article data-pkg-act="quad-trekking" class="coupon pkg">
+          <p class="price"><span class="flap">£35</span><small>a child</small></p>
+          <h3>Bronze quad trek, juniors</h3>
           <ul><li>40 minutes</li><li>Ages 6 to 15</li><li>Minimum 2 players</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="3">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">quad trekking</p><h3>Silver quad trek, juniors</h3><p class="price"><span class="flap">£45</span><small>a child</small></p></div>
+        <article data-pkg-act="quad-trekking" class="coupon pkg">
+          <p class="price"><span class="flap">£45</span><small>a child</small></p>
+          <h3>Silver quad trek, juniors</h3>
           <ul><li>1 hour</li><li>Ages 6 to 15</li><li>Minimum 2 players</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="4">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">quad trekking</p><h3>Gold quad trek, juniors</h3><p class="price"><span class="flap">£55</span><small>a child</small></p></div>
+        <article data-pkg-act="quad-trekking" class="coupon pkg">
+          <p class="price"><span class="flap">£55</span><small>a child</small></p>
+          <h3>Gold quad trek, juniors</h3>
           <ul><li>1 hour 30 minutes</li><li>Ages 6 to 15</li><li>Minimum 2 players</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="5">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">paintball</p><h3>Paintball half day</h3><p class="price"><span class="flap">£30</span><small>a person</small></p></div>
+        <article data-pkg-act="paintball" class="coupon pkg">
+          <p class="price"><span class="flap">£30</span><small>a person</small></p>
+          <h3>Paintball half day</h3>
           <ul><li>200 paintballs, uniform, mask, body armour, gun and hot drinks</li><li>About 3 hours</li><li>Ages 12 and over</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="6">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">paintball</p><h3>Extra paintballs</h3><p class="price"><span class="flap">From £11</span><small>per 100</small></p></div>
+        <article data-pkg-act="paintball" class="coupon pkg">
+          <p class="price"><span class="flap">From £11</span><small>per 100</small></p>
+          <h3>Extra paintballs</h3>
           <ul></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="7">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">rage buggies</p><h3>Rage Buggies with laser clays or archery</h3><p class="price"><span class="flap">£80</span><small>a person</small></p></div>
+        <article data-pkg-act="rage-buggies" class="coupon pkg">
+          <p class="price"><span class="flap">£80</span><small>a person</small></p>
+          <h3>Rage Buggies with laser clays or archery</h3>
           <ul><li>About 2 hours</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="8">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">laser clay shooting</p><h3>Laser clays, 1 hour</h3><p class="price"><span class="flap">From £35</span><small>a person</small></p></div>
+        <article data-pkg-act="laser-clay-shooting" class="coupon pkg">
+          <p class="price"><span class="flap">From £35</span><small>a person</small></p>
+          <h3>Laser clays, 1 hour</h3>
           <ul><li>1 hour</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="9">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">laser clay shooting</p><h3>Laser clays, 2 hours</h3><p class="price"><span class="flap">£60</span><small>a person</small></p></div>
+        <article data-pkg-act="laser-clay-shooting" class="coupon pkg">
+          <p class="price"><span class="flap">£60</span><small>a person</small></p>
+          <h3>Laser clays, 2 hours</h3>
           <ul><li>2 hours</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="10">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">archery</p><h3>Archery, 1 hour</h3><p class="price"><span class="flap">From £35</span><small>a person</small></p></div>
+        <article data-pkg-act="archery" class="coupon pkg">
+          <p class="price"><span class="flap">From £35</span><small>a person</small></p>
+          <h3>Archery, 1 hour</h3>
           <ul><li>1 hour</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="11">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">archery</p><h3>Archery, 2 hours</h3><p class="price"><span class="flap">£60</span><small>a person</small></p></div>
+        <article data-pkg-act="archery" class="coupon pkg">
+          <p class="price"><span class="flap">£60</span><small>a person</small></p>
+          <h3>Archery, 2 hours</h3>
           <ul><li>2 hours</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="12">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">multi-activity</p><h3>Three activities with a chip shop lunch</h3><p class="price"><span class="flap">£99</span><small>a person</small></p></div>
+        <article data-pkg-act="multi-activity" class="coupon pkg">
+          <p class="price"><span class="flap">£99</span><small>a person</small></p>
+          <h3>Three activities with a chip shop lunch</h3>
           <ul><li>Minimum 2 players</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="13">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">multi-activity</p><h3>Four activities with a chip shop lunch</h3><p class="price"><span class="flap">£145</span><small>a person</small></p></div>
+        <article data-pkg-act="multi-activity" class="coupon pkg">
+          <p class="price"><span class="flap">£145</span><small>a person</small></p>
+          <h3>Four activities with a chip shop lunch</h3>
           <ul><li>Minimum 2 players</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="14">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">multi-activity</p><h3>Five activities with a chip shop lunch</h3><p class="price"><span class="flap">£195</span><small>a person</small></p></div>
+        <article data-pkg-act="multi-activity" class="coupon pkg">
+          <p class="price"><span class="flap">£195</span><small>a person</small></p>
+          <h3>Five activities with a chip shop lunch</h3>
           <ul><li>Minimum 2 players</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="15">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">parties</p><h3>Birthday parties and team building</h3><p class="price"><span class="flap">Ask for a price</span></p></div>
+        <article data-pkg-act="parties" class="coupon pkg">
+          <p class="price"><span class="flap">Ask for a price</span></p>
+          <h3>Birthday parties and team building</h3>
           <ul></ul>
           <div class="foot"><a class="btn primary sm" href="tel:+441743884694">Ask: 01743 884694</a></div>
         </article>
         
-      </div></div>
-      
-      
-      <div class="fold" id="sumFold"><div class="farewrap" style="margin-top:18px">
-        <div>
-          
-          <div class="lever" style="margin-top:14px" role="group" aria-label="Member or not">
-            <button id="levNon" aria-pressed="true">Not a member<small>Pay as you play</small></button>
-            <button id="levMem" aria-pressed="false">Member<small>The member rate</small></button>
-          </div>
-        </div>
-        <div>
-          <div class="enamel sumpanel">
-            <div class="pad">
-              <p class="eyebrow" style="color:var(--text-2)">The sum</p>
-              <p class="sumline" style="margin-top:8px" id="sumFig">Prices.</p>
-              <p style="margin-top:14px;font-size:15px" id="sumLine">Your place on the day.</p>
-            </div>
-          </div>
-        </div>
-      </div></div>
-      <p class="note"><b>&pound;</b><span>A price on the page is the first thing a first-timer looks for. A price read from your site shows as it is; a sample one carries an Example tag.</span></p>
-    </div>
-  </div>
-
-  <!-- more to do: a swipe row of photo cards, one per activity your site names -->
-  <div class="band acts">
-    <div class="wrap">
-      <div class="sechead rv"><div><p class="eyebrow red">Also here</p><h2>More to do.</h2></div></div>
-      <div class="swipe rv d1" data-acts data-words="team building, stag and hen parties, children's birthday parties, quad trekking, Rage Buggies, laser clay shooting, archery, mobile activities, plus more">
-        
-        
-        
-        
-        
-        
-        <img data-pool src="assets/img-7.jpg" alt="" hidden>
-        <img data-pool src="assets/img-26.jpg" alt="" hidden>
       </div>
-      <p class="swipehint" aria-hidden="true">Swipe for more</p>
-      <p class="actions"><button class="btn primary" data-go="parties">Groups and parties</button></p>
     </div>
   </div>
-
-  <!-- the ground: the zone names running across a photograph, then the mosaic -->
-  <div class="band ground pband" style="--pos:50% 55%">
-    <figure class="ph-img" aria-hidden="true"><img src="assets/img-16.jpg" alt="" loading="lazy" decoding="async"></figure>
-    <div class="wrap"><div class="sechead rv"><div><p class="eyebrow">The ground</p><h2>See it in daylight.</h2></div></div></div>
-    
-  </div>
-  <div class="band mosaicband">
-    <div class="mosaic rv" data-ph="1" data-ph-kind="photo"><span class="phtag">Your own photographs of the ground</span>
-      <figure class="m m1"><img src="assets/img-11.jpg" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="m"><img src="assets/img-7.jpg" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="m"><img src="assets/img-5.jpg" alt="" loading="lazy" decoding="async"></figure>
-      
-      <figure class="m m-wide"><img src="assets/img-26.jpg" alt="" loading="lazy" decoding="async"></figure>
-      
-    </div>
   </div>
 
-  <!-- the next event: read off the calendar, so an event added in the console takes this band over by itself; with nothing in the diary the band is not shown -->
+  <!-- a site whose prices are the walk-on and hire ladder: three price posters and the member sum -->
+  
+
   <div class="band ink nextev" data-evband hidden>
     <div class="wrap">
       <div class="nxgrid">
@@ -1981,10 +2319,26 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
     </div>
   </div>
 
-  <!-- reviews, word for word, when there are any -->
+  <!-- the same three lines as type alone, on the second colour -->
+  <div class="band popfield bigwords">
+    <div class="wrap"><div class="rv">
+      <p>Quads from age 6.</p>
+      <p>Paintball from 12.</p>
+      <p>Open all year round.</p>
+    </div></div>
+  </div>
+
+  <!-- what else there is, run on as type -->
+  <div class="band more">
+    <div class="wrap">
+      <p class="eyebrow red">Also here</p><h2>More to do.</h2>
+      <p class="runon rv" data-runon>team building, stag and hen parties, children's birthday parties, quad trekking, Rage Buggies, laser clay shooting, archery, mobile activities, plus more</p>
+      <p class="actions"><button class="btn ghost" data-go="parties">Groups and parties</button></p>
+    </div>
+  </div>
+
   
 
-  <!-- where you are -->
   <div class="band where pband" id="where" style="--pos:50% 40%">
     
     <div class="wrap">
@@ -2000,10 +2354,9 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
     </div>
   </div>
 
-  <!-- FAQ -->
-  <div class="band">
+  <div class="band answers">
     <div class="wrap">
-      <div class="sechead rv"><div><p class="eyebrow">Straight answers</p><h2>Before you come.</h2></div><p class="lede">The short answer first.</p></div>
+      <h2>Before you come.</h2>
       <div class="faq" id="faq">
         
         <details><summary>What can we do at Border Quad Trekking?</summary>
@@ -2033,6 +2386,27 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
       </div>
     </div>
   </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </section>
 
 <!-- ============ GAME DAYS ============ -->
@@ -2214,103 +2588,103 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
       <div class="sechead"><div><p class="eyebrow">Prices</p><h2>What it costs</h2></div><p class="lede"><span>Every package, with what it includes. </span></p></div>
       <div class="rv d1" style="margin-bottom:22px"><div class="pricecards" data-pkgs>
         
-        <article class="pricecard pkg">
+        <article data-pkg-act="quad-trekking" class="pricecard pkg">
           <div class="top"><p class="eyebrow">quad trekking</p><h3>Bronze quad trek</h3><p class="price"><span class="flap">£45</span><small>a person</small></p></div>
           <ul><li>40 minutes</li><li>Ages 16 and over</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="0">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
+        <article data-pkg-act="quad-trekking" class="pricecard pkg">
           <div class="top"><p class="eyebrow">quad trekking</p><h3>Silver quad trek</h3><p class="price"><span class="flap">£55</span><small>a person</small></p></div>
           <ul><li>1 hour</li><li>Ages 16 and over</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="1">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
+        <article data-pkg-act="quad-trekking" class="pricecard pkg">
           <div class="top"><p class="eyebrow">quad trekking</p><h3>Gold quad trek</h3><p class="price"><span class="flap">£65</span><small>a person</small></p></div>
           <ul><li>1 hour 30 minutes</li><li>Ages 16 and over</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="2">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
+        <article data-pkg-act="quad-trekking" class="pricecard pkg">
           <div class="top"><p class="eyebrow">quad trekking</p><h3>Bronze quad trek, juniors</h3><p class="price"><span class="flap">£35</span><small>a child</small></p></div>
           <ul><li>40 minutes</li><li>Ages 6 to 15</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="3">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
+        <article data-pkg-act="quad-trekking" class="pricecard pkg">
           <div class="top"><p class="eyebrow">quad trekking</p><h3>Silver quad trek, juniors</h3><p class="price"><span class="flap">£45</span><small>a child</small></p></div>
           <ul><li>1 hour</li><li>Ages 6 to 15</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="4">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
+        <article data-pkg-act="quad-trekking" class="pricecard pkg">
           <div class="top"><p class="eyebrow">quad trekking</p><h3>Gold quad trek, juniors</h3><p class="price"><span class="flap">£55</span><small>a child</small></p></div>
           <ul><li>1 hour 30 minutes</li><li>Ages 6 to 15</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="5">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
+        <article data-pkg-act="paintball" class="pricecard pkg">
           <div class="top"><p class="eyebrow">paintball</p><h3>Paintball half day</h3><p class="price"><span class="flap">£30</span><small>a person</small></p></div>
           <ul><li>200 paintballs, uniform, mask, body armour, gun and hot drinks</li><li>About 3 hours</li><li>Ages 12 and over</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="6">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
+        <article data-pkg-act="paintball" class="pricecard pkg">
           <div class="top"><p class="eyebrow">paintball</p><h3>Extra paintballs</h3><p class="price"><span class="flap">From £11</span><small>per 100</small></p></div>
           <ul></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="7">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
+        <article data-pkg-act="rage-buggies" class="pricecard pkg">
           <div class="top"><p class="eyebrow">rage buggies</p><h3>Rage Buggies with laser clays or archery</h3><p class="price"><span class="flap">£80</span><small>a person</small></p></div>
           <ul><li>About 2 hours</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="8">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
+        <article data-pkg-act="laser-clay-shooting" class="pricecard pkg">
           <div class="top"><p class="eyebrow">laser clay shooting</p><h3>Laser clays, 1 hour</h3><p class="price"><span class="flap">From £35</span><small>a person</small></p></div>
           <ul><li>1 hour</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="9">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
+        <article data-pkg-act="laser-clay-shooting" class="pricecard pkg">
           <div class="top"><p class="eyebrow">laser clay shooting</p><h3>Laser clays, 2 hours</h3><p class="price"><span class="flap">£60</span><small>a person</small></p></div>
           <ul><li>2 hours</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="10">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
+        <article data-pkg-act="archery" class="pricecard pkg">
           <div class="top"><p class="eyebrow">archery</p><h3>Archery, 1 hour</h3><p class="price"><span class="flap">From £35</span><small>a person</small></p></div>
           <ul><li>1 hour</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="11">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
+        <article data-pkg-act="archery" class="pricecard pkg">
           <div class="top"><p class="eyebrow">archery</p><h3>Archery, 2 hours</h3><p class="price"><span class="flap">£60</span><small>a person</small></p></div>
           <ul><li>2 hours</li></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="12">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
+        <article data-pkg-act="multi-activity" class="pricecard pkg">
           <div class="top"><p class="eyebrow">multi-activity</p><h3>Three activities with a chip shop lunch</h3><p class="price"><span class="flap">£99</span><small>a person</small></p></div>
           <ul></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="13">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
+        <article data-pkg-act="multi-activity" class="pricecard pkg">
           <div class="top"><p class="eyebrow">multi-activity</p><h3>Four activities with a chip shop lunch</h3><p class="price"><span class="flap">£145</span><small>a person</small></p></div>
           <ul></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="14">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
+        <article data-pkg-act="multi-activity" class="pricecard pkg">
           <div class="top"><p class="eyebrow">multi-activity</p><h3>Five activities with a chip shop lunch</h3><p class="price"><span class="flap">£195</span><small>a person</small></p></div>
           <ul></ul>
           <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="15">Book</button></div>
         </article>
         
-        <article class="pricecard pkg">
+        <article data-pkg-act="parties" class="pricecard pkg">
           <div class="top"><p class="eyebrow">parties</p><h3>Birthday parties and team building</h3><p class="price"><span class="flap">Ask for a price</span></p></div>
           <ul></ul>
           <div class="foot"><a class="btn primary sm" href="tel:+441743884694">Ask: 01743 884694</a></div>
@@ -2427,15 +2801,15 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
         
         <li><button data-go="parties">Groups and parties</button></li>
         </ul></div>
-      <div><h4>Prices</h4><ul>
-        <li>Bronze quad trek: £45</li><li>Silver quad trek: £55</li><li>Gold quad trek: £65</li><li>Bronze quad trek, juniors: £35</li><li>Silver quad trek, juniors: £45</li><li>Gold quad trek, juniors: £55</li><li>Paintball half day: £30</li><li>Extra paintballs: From £11</li><li>Rage Buggies with laser clays or archery: £80</li><li>Laser clays, 1 hour: From £35</li><li>Laser clays, 2 hours: £60</li><li>Archery, 1 hour: From £35</li><li>Archery, 2 hours: £60</li><li>Three activities with a chip shop lunch: £99</li><li>Four activities with a chip shop lunch: £145</li><li>Five activities with a chip shop lunch: £195</li><li>Birthday parties and team building: Ask for a price</li></ul>
+      <div><div class="fp"><h4>Prices</h4><ul>
+        <li data-pkg-act="quad-trekking">Bronze quad trek: £45</li><li data-pkg-act="quad-trekking">Silver quad trek: £55</li><li data-pkg-act="quad-trekking">Gold quad trek: £65</li><li data-pkg-act="quad-trekking">Bronze quad trek, juniors: £35</li><li data-pkg-act="quad-trekking">Silver quad trek, juniors: £45</li><li data-pkg-act="quad-trekking">Gold quad trek, juniors: £55</li><li data-pkg-act="paintball">Paintball half day: £30</li><li data-pkg-act="paintball">Extra paintballs: From £11</li><li data-pkg-act="rage-buggies">Rage Buggies with laser clays or archery: £80</li><li data-pkg-act="laser-clay-shooting">Laser clays, 1 hour: From £35</li><li data-pkg-act="laser-clay-shooting">Laser clays, 2 hours: £60</li><li data-pkg-act="archery">Archery, 1 hour: From £35</li><li data-pkg-act="archery">Archery, 2 hours: £60</li><li data-pkg-act="multi-activity">Three activities with a chip shop lunch: £99</li><li data-pkg-act="multi-activity">Four activities with a chip shop lunch: £145</li><li data-pkg-act="multi-activity">Five activities with a chip shop lunch: £195</li><li data-pkg-act="parties">Birthday parties and team building: Ask for a price</li></ul></div>
         
         <ul></ul>
       </div>
     </div>
     <p style="margin-top:18px;font-family:var(--mono);font-size:13px"><a href="https://app.tryampd.com/demo/try/6c262cc8cdb144d3a5dd31cd85191279" target="_blank" rel="noopener">Console: try it, no sign-in</a></p>
     <div class="legal">
-      <span>Design proposal by Ampd for discussion with you at Border Quad Trekking, built 23 Dec 2026 10:37. Facts with a source were read from borderquadtrekking.com; anything tagged Example is a sample. A generated picture says so on the picture. Not the live site. No live payments.</span>
+      <span>Design proposal by Ampd for discussion with you at Border Quad Trekking, built 24 Dec 2026 04:19. Facts with a source were read from borderquadtrekking.com; anything tagged Example is a sample. A generated picture says so on the picture. Not the live site. No live payments.</span>
       <span class="mono">tryampd.com</span>
     </div>
   </div>
@@ -2542,7 +2916,7 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
 /* One object, written by engine/build.mjs out of businesses/<slug>.json. Every
    engine part reads its business-specific values from here, so no part carries
    a client's name, price, date, copy or file name. */
-const CONFIG = {"groupDeposit":null,"labels":{"next":"Next date","day":"Date","book":"Book now"},"slug":"border-quad-trekking","layout":"daylight-poster","business":{"name":"Border Quad Trekking","short":"Border Quad Trekking","legalName":"Border Quad Trekking","kind":"Outdoor activity centre","site":"https://borderquadtrekking.com","domain":"borderquadtrekking.com","phone":"01743 884694","phoneE164":"+441743884694","street":"Bulthy Hill Farm","town":"Middletown","county":"","postcode":"SY21 8ER","address":"Bulthy Hill Farm, Middletown, SY21 8ER","address_short":"Bulthy Hill Farm &middot; Middletown &middot; SY21 8ER","address_lines":"Bulthy Hill Farm<br>Middletown<br>SY21 8ER","place":"Bulthy Hill Farm, Middletown","facebook":"","email":"info@commandopaintball.com","rating":"","reviews":"","geo":{"lat":"","lng":""},"addressLine":"Bulthy Hill Farm, Middletown, SY21 8ER","postcodeUrl":"SY21+8ER"},"design":{"hero":"photograph","map":{"spots":{"gate":{"x":46,"y":82},"safe":{"x":38,"y":64},"field":{"x":30,"y":44},"wood":{"x":56,"y":32},"trench":{"x":70,"y":58},"village":{"x":20,"y":50},"street":{"x":52,"y":46},"unit":{"x":50,"y":50}}},"accent":"#046BD2","notes":"Accent #046BD2 from the logo; the template's own palette otherwise.","hero_title":"bottom","activity_photos":{"team building":"img-23.jpg","stag and hen parties":"img-19.jpg","children's birthday parties":"none","quad trekking":"img-8.jpg","Rage Buggies":"img-13.jpg","laser clay shooting":"img-9.jpg","archery":"img-6.jpg","mobile activities":"none","plus more":"none"}},"brand":{"type":{"display":"Londrina Solid","body":"Poppins","source":"https://borderquadtrekking.com","as_painted":{"display":"Roboto","body":"Poppins"},"display_spec":"Londrina Solid:wght@400;900"},"image":{"treatment":"as shot","grade":"colour","scrim":"left","source":"the template"},"shape":{"buttons":"square","cards":"none","source":"https://borderquadtrekking.com: buttons painted 0px round at 40px high"},"icons":"solid","composition":null,"spacing":null,"mark":"img-17.svg","source":"https://borderquadtrekking.com: Seen from the banner logo we hold: white lettering on bright blue #00A5D3 with a rainbow paint splat, whose clearest second colour is yellow #FBEE16. Their gift voucher poster uses the same blue, white and splat.","palette_dropped":{"paper":"#FFFFFF","ink":"#54595F","accent":"#008435","accent_ink":"#008435","muted":"#737578"},"palette":{"paper":"#FFFFFF","ink":"#1A1A1A","accent":"#00A5D3","accent_2":"#FBEE16","accent_ink":"#007DA0","muted":"#757575"},"reviewed":"brand89, 2026-12-23","checked":{"ink_on_paper":17.4,"accent_ink_on_paper":4.73,"muted_on_paper":4.61,"scheme":"light"},"tone":"light ground, one accent, a sans for the headlines"},"assets":{"photo-4":"assets/img-5.jpg","hero-2":"assets/img-6.jpg","photo-3":"assets/img-7.jpg","photo-1":"assets/img-11.jpg","photo-8":"assets/img-16.jpg","photo-5":"assets/img-21.jpg","hero-1":"assets/img-22.jpg","hero-3":"assets/img-23.jpg","photo-6":"assets/img-26.jpg","logo-none":"assets/logo-none","img-1":"assets/img-1.jpg","img-1.jpg":"assets/img-1.jpg","img-2":"assets/img-2.jpg","img-2.jpg":"assets/img-2.jpg","img-3":"assets/img-3.jpg","img-3.jpg":"assets/img-3.jpg","img-4":"assets/img-4.jpg","img-4.jpg":"assets/img-4.jpg","img-5":"assets/img-5.jpg","img-5.jpg":"assets/img-5.jpg","img-6":"assets/img-6.jpg","img-6.jpg":"assets/img-6.jpg","img-7":"assets/img-7.jpg","img-7.jpg":"assets/img-7.jpg","img-8":"assets/img-8.jpg","img-8.jpg":"assets/img-8.jpg","img-9":"assets/img-9.jpg","img-9.jpg":"assets/img-9.jpg","img-10":"assets/img-10.jpg","img-10.jpg":"assets/img-10.jpg","img-11":"assets/img-11.jpg","img-11.jpg":"assets/img-11.jpg","img-12":"assets/img-12.jpg","img-12.jpg":"assets/img-12.jpg","img-13":"assets/img-13.jpg","img-13.jpg":"assets/img-13.jpg","img-14":"assets/img-14.jpg","img-14.jpg":"assets/img-14.jpg","img-15":"assets/img-15.jpg","img-15.jpg":"assets/img-15.jpg","img-16":"assets/img-16.jpg","img-16.jpg":"assets/img-16.jpg","img-17":"assets/img-17.svg","img-17.svg":"assets/img-17.svg","img-18":"assets/img-18.jpg","img-18.jpg":"assets/img-18.jpg","img-19":"assets/img-19.jpg","img-19.jpg":"assets/img-19.jpg","img-20":"assets/img-20.jpg","img-20.jpg":"assets/img-20.jpg","img-21":"assets/img-21.jpg","img-21.jpg":"assets/img-21.jpg","img-22":"assets/img-22.jpg","img-22.jpg":"assets/img-22.jpg","img-23":"assets/img-23.jpg","img-23.jpg":"assets/img-23.jpg","img-24":"assets/img-24.jpg","img-24.jpg":"assets/img-24.jpg","img-25":"assets/img-25.jpg","img-25.jpg":"assets/img-25.jpg","img-26":"assets/img-26.jpg","img-26.jpg":"assets/img-26.jpg"},"siteUrl":"https://thinkwork.info/airsoft/border-quad-trekking/","aocUrl":"","consoleUrl":"https://app.tryampd.com/demo/try/6c262cc8cdb144d3a5dd31cd85191279","fares":{"walkon":{"full":{"n":25,"m":20},"half":{"n":30,"m":12}},"hire":{"full":{"n":45,"m":40},"half":{"n":30,"m":25}},"sample":true},"membership":{"price":40,"year":"January to December","yearEnd":"end of December","renewMonth":1,"note":"No membership is published on their site: hidden.","hidden":true,"sample":true},"schedule":{"times":[],"lunch":"","regular":{"day":0,"dayName":"Sunday","label":"Game day","detail":"","count":12},"cap":60,"timesSample":true,"hoursText":"","words":"Open all year round, by booking.","short":"Open all year round, by booking.","daysSource":"https://www.borderquadtrekking.com/faq/","weekly":[],"upcoming":[]},"events":[],"sports":["paintball"],"packages":[{"key":"bronze-quad-trek","activity":"quad trekking","name":"Bronze quad trek","price":45,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"16 and over","min_group":2,"group":"minimum 2 players","duration":"40 minutes","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Adults 16yrs + Bronze Trek @ £45 each, 40 minutes","sample":false,"from":false,"unconfirmed":false,"price_text":"£45","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£45 a person, 40 minutes, minimum 2 players"},{"key":"silver-quad-trek","activity":"quad trekking","name":"Silver quad trek","price":55,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"16 and over","min_group":2,"group":"minimum 2 players","duration":"1 hour","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Adults 16yrs + Silver Trek @ £55 each, 1 hour","sample":false,"from":false,"unconfirmed":false,"price_text":"£55","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£55 a person, 1 hour, minimum 2 players"},{"key":"gold-quad-trek","activity":"quad trekking","name":"Gold quad trek","price":65,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"16 and over","min_group":2,"group":"minimum 2 players","duration":"1 hour 30 minutes","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Adults 16yrs + Gold Trek @ £65 each, 1 hour 30 minutes","sample":false,"from":false,"unconfirmed":false,"price_text":"£65","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£65 a person, 1 hour 30 minutes, minimum 2 players"},{"key":"bronze-quad-trek-juniors","activity":"quad trekking","name":"Bronze quad trek, juniors","price":35,"unit":"a child","per_player":true,"group_size":null,"includes":"","ages":"6 to 15","min_group":2,"group":"minimum 2 players","duration":"40 minutes","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Juniors 6-15 years Bronze Trek @ £35 each, 40 minutes","sample":false,"from":false,"unconfirmed":false,"price_text":"£35","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£35 a child, 40 minutes, minimum 2 players"},{"key":"silver-quad-trek-juniors","activity":"quad trekking","name":"Silver quad trek, juniors","price":45,"unit":"a child","per_player":true,"group_size":null,"includes":"","ages":"6 to 15","min_group":2,"group":"minimum 2 players","duration":"1 hour","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Juniors 6-15 years Silver Trek @ £45 each, 1 hour","sample":false,"from":false,"unconfirmed":false,"price_text":"£45","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£45 a child, 1 hour, minimum 2 players"},{"key":"gold-quad-trek-juniors","activity":"quad trekking","name":"Gold quad trek, juniors","price":55,"unit":"a child","per_player":true,"group_size":null,"includes":"","ages":"6 to 15","min_group":2,"group":"minimum 2 players","duration":"1 hour 30 minutes","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Juniors 6-15 years Gold Trek @ £55 each, 1 hour 30 minutes","sample":false,"from":false,"unconfirmed":false,"price_text":"£55","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£55 a child, 1 hour 30 minutes, minimum 2 players"},{"key":"paintball-half-day","activity":"paintball","name":"Paintball half day","price":30,"unit":"a person","per_player":true,"group_size":null,"includes":"200 paintballs, uniform, mask, body armour, gun and hot drinks","ages":"12 and over","min_group":null,"group":"","duration":"about 3 hours","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Half day - £30 per person ... 200 paintballs ... uniform, mask, body armour, gun ... hot drinks","sample":false,"from":false,"unconfirmed":false,"price_text":"£30","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£30 a person, about 3 hours"},{"key":"extra-paintballs","activity":"paintball","name":"Extra paintballs","price":11,"unit":"per 100","per_player":false,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://www.borderquadtrekking.com/paintball/","quote":"Extra paintballs from £11 per 100","sample":false,"from":true,"unconfirmed":false,"price_text":"From £11","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":true,"members":false,"line":"From £11 per 100"},{"key":"rage-buggies-with-laser-clays-or-archery","activity":"rage buggies","name":"Rage Buggies with laser clays or archery","price":80,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"about 2 hours","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Rage Buggies with laser clays or archery £80 per person, approx 2 hours","sample":false,"from":false,"unconfirmed":false,"price_text":"£80","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£80 a person, about 2 hours"},{"key":"laser-clays-1-hour","activity":"laser clay shooting","name":"Laser clays, 1 hour","price":35,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"1 hour","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Laser clays from £35 for 1 hour","sample":false,"from":true,"unconfirmed":false,"price_text":"From £35","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"From £35 a person, 1 hour"},{"key":"laser-clays-2-hours","activity":"laser clay shooting","name":"Laser clays, 2 hours","price":60,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"2 hours","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"or £60 for 2 hours","sample":false,"from":false,"unconfirmed":false,"price_text":"£60","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£60 a person, 2 hours"},{"key":"archery-1-hour","activity":"archery","name":"Archery, 1 hour","price":35,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"1 hour","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Archery from £35 for 1 hour","sample":false,"from":true,"unconfirmed":false,"price_text":"From £35","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"From £35 a person, 1 hour"},{"key":"archery-2-hours","activity":"archery","name":"Archery, 2 hours","price":60,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"2 hours","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"or £60 for 2 hours","sample":false,"from":false,"unconfirmed":false,"price_text":"£60","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£60 a person, 2 hours"},{"key":"three-activities-with-a-chip-shop-lunch","activity":"multi-activity","name":"Three activities with a chip shop lunch","price":99,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":2,"group":"minimum 2 players","duration":"","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"3 activities with chip shop lunch £99 per person","sample":false,"from":false,"unconfirmed":false,"price_text":"£99","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£99 a person, minimum 2 players"},{"key":"four-activities-with-a-chip-shop-lunch","activity":"multi-activity","name":"Four activities with a chip shop lunch","price":145,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":2,"group":"minimum 2 players","duration":"","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"4 activities with chip shop lunch £145 per person","sample":false,"from":false,"unconfirmed":false,"price_text":"£145","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£145 a person, minimum 2 players"},{"key":"five-activities-with-a-chip-shop-lunch","activity":"multi-activity","name":"Five activities with a chip shop lunch","price":195,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":2,"group":"minimum 2 players","duration":"","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"5 activities with chip shop lunch £195 per person","sample":false,"from":false,"unconfirmed":false,"price_text":"£195","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£195 a person, minimum 2 players"},{"key":"birthday-parties-and-team-building","activity":"parties","name":"Birthday parties and team building","price":null,"unit":"","per_player":false,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Please call","sample":false,"from":false,"unconfirmed":false,"price_text":"Ask for a price","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"Ask for a price"}],"usePackages":true,"fareKind":{"walkon.full.n":"sample","walkon.full.m":"sample","walkon.half.n":"fact","walkon.half.m":"sample","hire.full.n":"sample","hire.full.m":"sample","hire.half.n":"sample","hire.half.m":"sample"},"lead":"quad trekking","activities":["quad trekking","Rage Buggies","laser clay shooting","archery","team building","mobile activities","stag and hen parties","children's birthday parties","holiday lodge","gift vouchers"],"mode":"proposal","ref":"BQT","copy":{"todayTake":"Sample take so far today.","breakEven":"Sample break-even line for a Sunday.","renewToast":"Sample: membership renewal reminder.","sumOwn":"Walk-on","lineOwn":"Your place on the day.","sumMember":"Walk-on, member rate","lineMember":"Members pay less on every game day.","fareboard":{"sumOwn":"Walk-on","lineOwn":"Your place on the day.","sumMember":"Member walk-on","lineMember":"The member rate."},"band1":"Quads from age 6.","band2":"Paintball from 12.","band3":"Open all year round.","shop_title":"Give someone a day out","shop_line":"Gift vouchers for quads, paintball, archery and more."},"sample":{"spaces":[],"fares":{"price_nonmember_walkon_full":25,"price_member_walkon_full":20,"price_nonmember_hire_full":45,"price_member_hire_full":40,"price_nonmember_walkon_half":15,"price_member_walkon_half":12,"price_nonmember_hire_half":30,"price_member_hire_half":25,"price_walkon_full":25,"price_walkon_day":25,"price_hire":20,"price_rental_full":45,"price_rental_day":45,"price_nerf":15,"price_taster":20},"addons":[{"id":"balls","n":"Extra paintballs","s":"Top up between games","p":11,"per":false,"on":false,"sport":"paintball"}],"block":{"price":200,"days":1,"dayRate":200,"label":"Private hire, up to 20 players","note":"Sample private hire price."},"products":[["BB pack, 0.20g, 2000",8,"BBs and gas"],["HPA fill",3,"BBs and gas"],["Buff / snood",12,"Clothing"],["Tracer BBs, 1000",10,"BBs and gas"]],"model":{"days":52,"addAvg":4,"groupAvg":6,"foodPer":6,"depositPct":20},"live":{"time":"11:00","day":"Sunday","game":2,"of":5,"next":"12:00","onSite":38,"inGate":4,"closed":""},"backend":{"names":["Alex Sample","Sam Sample","Jo Sample","Chris Sample","Pat Sample","Robin Sample","Ash Sample","Lee Sample"],"mix":[["walkon","full",false,4],["walkon","full",true,3],["hire","full",false,3]],"noWaiver":[2],"under18":[5],"pinName":"GATE-01","pre":{"lunch":{"n":10,"p":6,"label":"Hot lunch"},"balls":{"n":6,"p":5,"label":"Extra paintballs"}},"joinedToday":2,"lastYear":48,"lastYearPlayers":34,"walkups":3,"cardFees":1.5,"chronoTime":"09:15","bracketSize":8,"membersCount":60,"bookings":[],"members":[],"entrants":[],"moneyLines":[["Walk-on x24","£600"],["Hire x9","£405"],["Nerf x6","£90"]],"payouts":[["Top gun prize","£30"]],"annPost":"Posted to the gate noticeboard after each game day."},"blockOff":true},"content":{"labels":{"walkon":"Walk-on","hire":"Hire","half":"Half day","walkonLine":"Your place on the day.","eventKit":""},"jsonld":{"description":"Border Quad Trekking: quad biking, Rage Buggies, paintball, archery and laser clays near Welshpool, all year round.","fareLabels":{"walkon":"Walk-on","hire":"Hire"}}},"cesiumToken":"","faq":[{"key":"what","q":"What can we do at Border Quad Trekking?","a":"Quad trekking; also paintball, Rage Buggies, laser clay shooting, archery, team building, mobile activities, stag and hen parties, children's birthday parties, holiday lodge, gift vouchers."},{"key":"price","q":"How much does it cost?","a":"Bronze quad trek: £45 a person, 40 minutes, minimum 2 players. Silver quad trek: £55 a person, 1 hour, minimum 2 players. Gold quad trek: £65 a person, 1 hour 30 minutes, minimum 2 players. Bronze quad trek, juniors: £35 a child, 40 minutes, minimum 2 players. Silver quad trek, juniors: £45 a child, 1 hour, minimum 2 players."},{"key":"age","q":"Is there a minimum age?","a":"Quad trekking from 6 and paintball from 12; adult treks from 16; archery from 10."},{"key":"days","q":"When are you open?","a":"Open all year round, by booking."},{"key":"kit","q":"What is included?","a":"Paintball comes with a uniform, mask, visor, body armour, gun, 200 paintballs and hot drinks. For quads we lend you a helmet; bring boots, waterproofs and gloves."},{"key":"groups","q":"Can we book for a group or a party?","a":"Yes. Team building takes 10 to 100 people. Call us about birthday parties and stag and hen groups."},{"key":"site","q":"What is the site like?","a":"Bulthy Hill Farm, on the Shropshire and Mid Wales border near Welshpool. Paintball is played in a maze of trenches, sandbags and camps."},{"key":"where","q":"Where are you?","a":"Bulthy Hill Farm, Middletown, SY21 8ER."}]};
+const CONFIG = {"groupDeposit":null,"labels":{"next":"Next date","day":"Date","book":"Book now"},"slug":"border-quad-trekking","layout":"daylight-poster","business":{"name":"Border Quad Trekking","short":"Border Quad Trekking","legalName":"Border Quad Trekking","kind":"Outdoor activity centre","site":"https://borderquadtrekking.com","domain":"borderquadtrekking.com","phone":"01743 884694","phoneE164":"+441743884694","street":"Bulthy Hill Farm","town":"Middletown","county":"","postcode":"SY21 8ER","address":"Bulthy Hill Farm, Middletown, SY21 8ER","address_short":"Bulthy Hill Farm &middot; Middletown &middot; SY21 8ER","address_lines":"Bulthy Hill Farm<br>Middletown<br>SY21 8ER","place":"Bulthy Hill Farm, Middletown","facebook":"","email":"info@commandopaintball.com","rating":"","reviews":"","geo":{"lat":"","lng":""},"addressLine":"Bulthy Hill Farm, Middletown, SY21 8ER","postcodeUrl":"SY21+8ER"},"design":{"hero":"photograph","map":{"spots":{"gate":{"x":46,"y":82},"safe":{"x":38,"y":64},"field":{"x":30,"y":44},"wood":{"x":56,"y":32},"trench":{"x":70,"y":58},"village":{"x":20,"y":50},"street":{"x":52,"y":46},"unit":{"x":50,"y":50}}},"accent":"#046BD2","notes":"Accent #046BD2 from the logo; the template's own palette otherwise.","hero_title":"bottom","activity_photos":{"team building":"img-23.jpg","stag and hen parties":"img-19.jpg","children's birthday parties":"none","quad trekking":"img-8.jpg","Rage Buggies":"img-13.jpg","laser clay shooting":"img-9.jpg","archery":"img-6.jpg","mobile activities":"none","plus more":"none"},"arrange":"multi-a"},"brand":{"type":{"display":"Londrina Solid","body":"Poppins","source":"https://borderquadtrekking.com","as_painted":{"display":"Roboto","body":"Poppins"},"display_spec":"Londrina Solid:wght@400;900"},"image":{"treatment":"as shot","grade":"colour","scrim":"left","source":"the template"},"shape":{"buttons":"square","cards":"none","source":"https://borderquadtrekking.com: buttons painted 0px round at 40px high"},"icons":"solid","composition":null,"spacing":null,"mark":"img-17.svg","source":"https://borderquadtrekking.com: Seen from the banner logo we hold: white lettering on bright blue #00A5D3 with a rainbow paint splat, whose clearest second colour is yellow #FBEE16. Their gift voucher poster uses the same blue, white and splat.","palette_dropped":{"paper":"#FFFFFF","ink":"#54595F","accent":"#008435","accent_ink":"#008435","muted":"#737578"},"palette":{"paper":"#FFFFFF","ink":"#1A1A1A","accent":"#00A5D3","accent_2":"#FBEE16","accent_ink":"#007DA0","muted":"#757575"},"reviewed":"brand89, 2026-12-23","checked":{"ink_on_paper":17.4,"accent_ink_on_paper":4.73,"muted_on_paper":4.61,"scheme":"light"},"tone":"light ground, one accent, a sans for the headlines"},"assets":{"photo-4":"assets/img-5.jpg","hero-2":"assets/img-6.jpg","photo-3":"assets/img-7.jpg","photo-1":"assets/img-11.jpg","photo-8":"assets/img-16.jpg","photo-5":"assets/img-21.jpg","hero-1":"assets/img-22.jpg","hero-3":"assets/img-23.jpg","photo-6":"assets/img-26.jpg","logo-none":"assets/logo-none","img-1":"assets/img-1.jpg","img-1.jpg":"assets/img-1.jpg","img-2":"assets/img-2.jpg","img-2.jpg":"assets/img-2.jpg","img-3":"assets/img-3.jpg","img-3.jpg":"assets/img-3.jpg","img-4":"assets/img-4.jpg","img-4.jpg":"assets/img-4.jpg","img-5":"assets/img-5.jpg","img-5.jpg":"assets/img-5.jpg","img-6":"assets/img-6.jpg","img-6.jpg":"assets/img-6.jpg","img-7":"assets/img-7.jpg","img-7.jpg":"assets/img-7.jpg","img-8":"assets/img-8.jpg","img-8.jpg":"assets/img-8.jpg","img-9":"assets/img-9.jpg","img-9.jpg":"assets/img-9.jpg","img-10":"assets/img-10.jpg","img-10.jpg":"assets/img-10.jpg","img-11":"assets/img-11.jpg","img-11.jpg":"assets/img-11.jpg","img-12":"assets/img-12.jpg","img-12.jpg":"assets/img-12.jpg","img-13":"assets/img-13.jpg","img-13.jpg":"assets/img-13.jpg","img-14":"assets/img-14.jpg","img-14.jpg":"assets/img-14.jpg","img-15":"assets/img-15.jpg","img-15.jpg":"assets/img-15.jpg","img-16":"assets/img-16.jpg","img-16.jpg":"assets/img-16.jpg","img-17":"assets/img-17.svg","img-17.svg":"assets/img-17.svg","img-18":"assets/img-18.jpg","img-18.jpg":"assets/img-18.jpg","img-19":"assets/img-19.jpg","img-19.jpg":"assets/img-19.jpg","img-20":"assets/img-20.jpg","img-20.jpg":"assets/img-20.jpg","img-21":"assets/img-21.jpg","img-21.jpg":"assets/img-21.jpg","img-22":"assets/img-22.jpg","img-22.jpg":"assets/img-22.jpg","img-23":"assets/img-23.jpg","img-23.jpg":"assets/img-23.jpg","img-24":"assets/img-24.jpg","img-24.jpg":"assets/img-24.jpg","img-25":"assets/img-25.jpg","img-25.jpg":"assets/img-25.jpg","img-26":"assets/img-26.jpg","img-26.jpg":"assets/img-26.jpg"},"siteUrl":"https://thinkwork.info/airsoft/border-quad-trekking/","aocUrl":"","consoleUrl":"https://app.tryampd.com/demo/try/6c262cc8cdb144d3a5dd31cd85191279","fares":{"walkon":{"full":{"n":25,"m":20},"half":{"n":30,"m":12}},"hire":{"full":{"n":45,"m":40},"half":{"n":30,"m":25}},"sample":true},"membership":{"price":40,"year":"January to December","yearEnd":"end of December","renewMonth":1,"note":"No membership is published on their site: hidden.","hidden":true,"sample":true},"schedule":{"times":[],"lunch":"","regular":{"day":0,"dayName":"Sunday","label":"Game day","detail":"","count":12},"cap":60,"timesSample":true,"hoursText":"","words":"Open all year round, by booking.","short":"Open all year round, by booking.","daysSource":"https://www.borderquadtrekking.com/faq/","weekly":[],"upcoming":[]},"events":[],"sports":["paintball"],"packages":[{"key":"bronze-quad-trek","activity":"quad trekking","name":"Bronze quad trek","price":45,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"16 and over","min_group":2,"group":"minimum 2 players","duration":"40 minutes","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Adults 16yrs + Bronze Trek @ £45 each, 40 minutes","sample":false,"from":false,"unconfirmed":false,"price_text":"£45","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£45 a person, 40 minutes, minimum 2 players","act":"quad-trekking"},{"key":"silver-quad-trek","activity":"quad trekking","name":"Silver quad trek","price":55,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"16 and over","min_group":2,"group":"minimum 2 players","duration":"1 hour","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Adults 16yrs + Silver Trek @ £55 each, 1 hour","sample":false,"from":false,"unconfirmed":false,"price_text":"£55","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£55 a person, 1 hour, minimum 2 players","act":"quad-trekking"},{"key":"gold-quad-trek","activity":"quad trekking","name":"Gold quad trek","price":65,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"16 and over","min_group":2,"group":"minimum 2 players","duration":"1 hour 30 minutes","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Adults 16yrs + Gold Trek @ £65 each, 1 hour 30 minutes","sample":false,"from":false,"unconfirmed":false,"price_text":"£65","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£65 a person, 1 hour 30 minutes, minimum 2 players","act":"quad-trekking"},{"key":"bronze-quad-trek-juniors","activity":"quad trekking","name":"Bronze quad trek, juniors","price":35,"unit":"a child","per_player":true,"group_size":null,"includes":"","ages":"6 to 15","min_group":2,"group":"minimum 2 players","duration":"40 minutes","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Juniors 6-15 years Bronze Trek @ £35 each, 40 minutes","sample":false,"from":false,"unconfirmed":false,"price_text":"£35","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£35 a child, 40 minutes, minimum 2 players","act":"quad-trekking"},{"key":"silver-quad-trek-juniors","activity":"quad trekking","name":"Silver quad trek, juniors","price":45,"unit":"a child","per_player":true,"group_size":null,"includes":"","ages":"6 to 15","min_group":2,"group":"minimum 2 players","duration":"1 hour","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Juniors 6-15 years Silver Trek @ £45 each, 1 hour","sample":false,"from":false,"unconfirmed":false,"price_text":"£45","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£45 a child, 1 hour, minimum 2 players","act":"quad-trekking"},{"key":"gold-quad-trek-juniors","activity":"quad trekking","name":"Gold quad trek, juniors","price":55,"unit":"a child","per_player":true,"group_size":null,"includes":"","ages":"6 to 15","min_group":2,"group":"minimum 2 players","duration":"1 hour 30 minutes","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Juniors 6-15 years Gold Trek @ £55 each, 1 hour 30 minutes","sample":false,"from":false,"unconfirmed":false,"price_text":"£55","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£55 a child, 1 hour 30 minutes, minimum 2 players","act":"quad-trekking"},{"key":"paintball-half-day","activity":"paintball","name":"Paintball half day","price":30,"unit":"a person","per_player":true,"group_size":null,"includes":"200 paintballs, uniform, mask, body armour, gun and hot drinks","ages":"12 and over","min_group":null,"group":"","duration":"about 3 hours","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Half day - £30 per person ... 200 paintballs ... uniform, mask, body armour, gun ... hot drinks","sample":false,"from":false,"unconfirmed":false,"price_text":"£30","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£30 a person, about 3 hours","act":"paintball"},{"key":"extra-paintballs","activity":"paintball","name":"Extra paintballs","price":11,"unit":"per 100","per_player":false,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://www.borderquadtrekking.com/paintball/","quote":"Extra paintballs from £11 per 100","sample":false,"from":true,"unconfirmed":false,"price_text":"From £11","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":true,"members":false,"line":"From £11 per 100","act":"paintball"},{"key":"rage-buggies-with-laser-clays-or-archery","activity":"rage buggies","name":"Rage Buggies with laser clays or archery","price":80,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"about 2 hours","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Rage Buggies with laser clays or archery £80 per person, approx 2 hours","sample":false,"from":false,"unconfirmed":false,"price_text":"£80","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£80 a person, about 2 hours","act":"rage-buggies"},{"key":"laser-clays-1-hour","activity":"laser clay shooting","name":"Laser clays, 1 hour","price":35,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"1 hour","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Laser clays from £35 for 1 hour","sample":false,"from":true,"unconfirmed":false,"price_text":"From £35","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"From £35 a person, 1 hour","act":"laser-clay-shooting"},{"key":"laser-clays-2-hours","activity":"laser clay shooting","name":"Laser clays, 2 hours","price":60,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"2 hours","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"or £60 for 2 hours","sample":false,"from":false,"unconfirmed":false,"price_text":"£60","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£60 a person, 2 hours","act":"laser-clay-shooting"},{"key":"archery-1-hour","activity":"archery","name":"Archery, 1 hour","price":35,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"1 hour","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Archery from £35 for 1 hour","sample":false,"from":true,"unconfirmed":false,"price_text":"From £35","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"From £35 a person, 1 hour","act":"archery"},{"key":"archery-2-hours","activity":"archery","name":"Archery, 2 hours","price":60,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"2 hours","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"or £60 for 2 hours","sample":false,"from":false,"unconfirmed":false,"price_text":"£60","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£60 a person, 2 hours","act":"archery"},{"key":"three-activities-with-a-chip-shop-lunch","activity":"multi-activity","name":"Three activities with a chip shop lunch","price":99,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":2,"group":"minimum 2 players","duration":"","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"3 activities with chip shop lunch £99 per person","sample":false,"from":false,"unconfirmed":false,"price_text":"£99","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£99 a person, minimum 2 players","act":"multi-activity"},{"key":"four-activities-with-a-chip-shop-lunch","activity":"multi-activity","name":"Four activities with a chip shop lunch","price":145,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":2,"group":"minimum 2 players","duration":"","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"4 activities with chip shop lunch £145 per person","sample":false,"from":false,"unconfirmed":false,"price_text":"£145","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£145 a person, minimum 2 players","act":"multi-activity"},{"key":"five-activities-with-a-chip-shop-lunch","activity":"multi-activity","name":"Five activities with a chip shop lunch","price":195,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":2,"group":"minimum 2 players","duration":"","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"5 activities with chip shop lunch £195 per person","sample":false,"from":false,"unconfirmed":false,"price_text":"£195","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£195 a person, minimum 2 players","act":"multi-activity"},{"key":"birthday-parties-and-team-building","activity":"parties","name":"Birthday parties and team building","price":null,"unit":"","per_player":false,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://www.borderquadtrekking.com/offers-and-prices/","quote":"Please call","sample":false,"from":false,"unconfirmed":false,"price_text":"Ask for a price","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"Ask for a price","act":"parties"}],"usePackages":true,"fareKind":{"walkon.full.n":"sample","walkon.full.m":"sample","walkon.half.n":"fact","walkon.half.m":"sample","hire.full.n":"sample","hire.full.m":"sample","hire.half.n":"sample","hire.half.m":"sample"},"activityGroups":[{"key":"quad-trekking","activity":"quad trekking","name":"Quad trekking","price":"From £35","unit":"a child","line":"From £35 a child","ages":"","count":6,"photo":"assets/img-8.jpg","ask":false},{"key":"paintball","activity":"paintball","name":"Paintball","price":"£30","unit":"a person","line":"£30 a person","ages":"12 and over","count":1,"photo":"assets/img-19.jpg","ask":false},{"key":"rage-buggies","activity":"rage buggies","name":"Rage buggies","price":"£80","unit":"a person","line":"£80 a person","ages":"","count":1,"photo":"assets/img-13.jpg","ask":false},{"key":"laser-clay-shooting","activity":"laser clay shooting","name":"Laser clay shooting","price":"From £35","unit":"a person","line":"From £35 a person","ages":"","count":2,"photo":"assets/img-9.jpg","ask":false},{"key":"archery","activity":"archery","name":"Archery","price":"From £35","unit":"a person","line":"From £35 a person","ages":"","count":2,"photo":"assets/img-26.jpg","ask":false},{"key":"multi-activity","activity":"multi-activity","name":"Three to five activities","price":"From £99","unit":"a person","line":"From £99 a person","ages":"","count":3,"photo":"","ask":false},{"key":"parties","activity":"parties","name":"Parties","price":"Ask for a price","unit":"","line":"Ask for a price","ages":"","count":1,"photo":"","ask":true}],"lead":"quad trekking","activities":["quad trekking","Rage Buggies","laser clay shooting","archery","team building","mobile activities","stag and hen parties","children's birthday parties","holiday lodge","gift vouchers"],"mode":"proposal","ref":"BQT","copy":{"todayTake":"Sample take so far today.","breakEven":"Sample break-even line for a Sunday.","renewToast":"Sample: membership renewal reminder.","sumOwn":"Walk-on","lineOwn":"Your place on the day.","sumMember":"Walk-on, member rate","lineMember":"Members pay less on every game day.","fareboard":{"sumOwn":"Walk-on","lineOwn":"Your place on the day.","sumMember":"Member walk-on","lineMember":"The member rate."},"band1":"Quads from age 6.","band2":"Paintball from 12.","band3":"Open all year round.","shop_title":"Give someone a day out","shop_line":"Gift vouchers for quads, paintball, archery and more."},"sample":{"spaces":[],"fares":{"price_nonmember_walkon_full":25,"price_member_walkon_full":20,"price_nonmember_hire_full":45,"price_member_hire_full":40,"price_nonmember_walkon_half":15,"price_member_walkon_half":12,"price_nonmember_hire_half":30,"price_member_hire_half":25,"price_walkon_full":25,"price_walkon_day":25,"price_hire":20,"price_rental_full":45,"price_rental_day":45,"price_nerf":15,"price_taster":20},"addons":[{"id":"balls","n":"Extra paintballs","s":"Top up between games","p":11,"per":false,"on":false,"sport":"paintball"}],"block":{"price":200,"days":1,"dayRate":200,"label":"Private hire, up to 20 players","note":"Sample private hire price."},"products":[["BB pack, 0.20g, 2000",8,"BBs and gas"],["HPA fill",3,"BBs and gas"],["Buff / snood",12,"Clothing"],["Tracer BBs, 1000",10,"BBs and gas"]],"model":{"days":52,"addAvg":4,"groupAvg":6,"foodPer":6,"depositPct":20},"live":{"time":"11:00","day":"Sunday","game":2,"of":5,"next":"12:00","onSite":38,"inGate":4,"closed":""},"backend":{"names":["Alex Sample","Sam Sample","Jo Sample","Chris Sample","Pat Sample","Robin Sample","Ash Sample","Lee Sample"],"mix":[["walkon","full",false,4],["walkon","full",true,3],["hire","full",false,3]],"noWaiver":[2],"under18":[5],"pinName":"GATE-01","pre":{"lunch":{"n":10,"p":6,"label":"Hot lunch"},"balls":{"n":6,"p":5,"label":"Extra paintballs"}},"joinedToday":2,"lastYear":48,"lastYearPlayers":34,"walkups":3,"cardFees":1.5,"chronoTime":"09:15","bracketSize":8,"membersCount":60,"bookings":[],"members":[],"entrants":[],"moneyLines":[["Walk-on x24","£600"],["Hire x9","£405"],["Nerf x6","£90"]],"payouts":[["Top gun prize","£30"]],"annPost":"Posted to the gate noticeboard after each game day."},"blockOff":true},"content":{"labels":{"walkon":"Walk-on","hire":"Hire","half":"Half day","walkonLine":"Your place on the day.","eventKit":""},"jsonld":{"description":"Border Quad Trekking: quad biking, Rage Buggies, paintball, archery and laser clays near Welshpool, all year round.","fareLabels":{"walkon":"Walk-on","hire":"Hire"}}},"cesiumToken":"","faq":[{"key":"what","q":"What can we do at Border Quad Trekking?","a":"Quad trekking; also paintball, Rage Buggies, laser clay shooting, archery, team building, mobile activities, stag and hen parties, children's birthday parties, holiday lodge, gift vouchers."},{"key":"price","q":"How much does it cost?","a":"Bronze quad trek: £45 a person, 40 minutes, minimum 2 players. Silver quad trek: £55 a person, 1 hour, minimum 2 players. Gold quad trek: £65 a person, 1 hour 30 minutes, minimum 2 players. Bronze quad trek, juniors: £35 a child, 40 minutes, minimum 2 players. Silver quad trek, juniors: £45 a child, 1 hour, minimum 2 players."},{"key":"age","q":"Is there a minimum age?","a":"Quad trekking from 6 and paintball from 12; adult treks from 16; archery from 10."},{"key":"days","q":"When are you open?","a":"Open all year round, by booking."},{"key":"kit","q":"What is included?","a":"Paintball comes with a uniform, mask, visor, body armour, gun, 200 paintballs and hot drinks. For quads we lend you a helmet; bring boots, waterproofs and gloves."},{"key":"groups","q":"Can we book for a group or a party?","a":"Yes. Team building takes 10 to 100 people. Call us about birthday parties and stag and hen groups."},{"key":"site","q":"What is the site like?","a":"Bulthy Hill Farm, on the Shropshire and Mid Wales border near Welshpool. Paintball is played in a maze of trenches, sandbags and camps."},{"key":"where","q":"Where are you?","a":"Bulthy Hill Farm, Middletown, SY21 8ER."}]};
 /* ---- part: store.js ----
    The demo's shared state. The site and its console are the same origin, so one localStorage record carries what the
    owner changes and what a visitor books between them: book on the site and it is in the console; publish an event or
@@ -2822,6 +3196,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".btn");if(!b||re
 /* the poster: the stage counts its own slides and shows their progress, the name is set on slabs sized to the column, the
    next dates get their numerals, blocks rise once into view, the band's facts run across a wide screen, a figure counts up
    to itself, and a slim Book bar follows a phone down the page. Under reduced motion nothing moves and everything is there. */
+const DP={};
 (function(){
   const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const app=document.getElementById("app"), head=document.getElementById("head");
@@ -2844,13 +3219,15 @@ document.addEventListener("click",e=>{const b=e.target.closest(".btn");if(!b||re
     const ws=lineBoxes(el).map((l)=>l.box.width);if(!ws.length)return;const wide=Math.max(...ws);const col=(own?el:el.parentElement).getBoundingClientRect().width;const phone=pageW()<=640;
     let size=100*(col*(phone?1:share)-(phone?18:30))/wide;const vh=innerHeight;size=Math.min(size,vh*(phone?vPhone:vDesk)/(n*1.13),phone?phoneCap:deskCap);
     el.style.setProperty("--name-size",Math.max(30,size).toFixed(1)+"px");};
-  const hero=document.querySelector(".hero.poster");
+  const hero=document.querySelector(".hero.dpx");
+  Object.assign(DP,{setLines,fitSize});
   const name=hero&&hero.querySelector("[data-poster-name]");
+  const ticket=hero&&hero.classList.contains("tkhero"),bill=hero&&hero.classList.contains("billhero"),lineup=hero&&hero.classList.contains("lineup");
   const nName=name?setLines(name,true):0;
   /* the slabs: one per line, drawn inside the name behind its letters, from the left edge of the screen to just past the last letter,
      from just over the capitals to just under the line; they travel with the name wherever it moves */
   let slabs=null;
-  const drawSlabs=()=>{if(!name)return;const wrap=name.parentElement;if(!slabs||!slabs.isConnected){slabs=document.createElement("div");slabs.className="slabs";slabs.setAttribute("aria-hidden","true");wrap.prepend(slabs);}
+  const drawSlabs=()=>{if(!name||ticket)return;const wrap=name.parentElement;if(!slabs||!slabs.isConnected){slabs=document.createElement("div");slabs.className="slabs";slabs.setAttribute("aria-hidden","true");wrap.prepend(slabs);}
     const wb=wrap.getBoundingClientRect(),hb=name.getBoundingClientRect();const k=name.offsetWidth?hb.width/name.offsetWidth:1;const cs=getComputedStyle(name);const fs=parseFloat(cs.fontSize)||60;
     const cv=drawSlabs.cv||(drawSlabs.cv=document.createElement("canvas"));const cx=cv.getContext("2d");cx.font=cs.fontStyle+" "+cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;
     const html=[];lineBoxes(name).forEach((l,i)=>{const m=cx.measureText(l.text);const A=m.fontBoundingBoxAscent||fs*.9,D=m.fontBoundingBoxDescent||fs*.25,asc=m.actualBoundingBoxAscent||fs*.72,dsc=Math.max(0,m.actualBoundingBoxDescent||0);
@@ -2861,7 +3238,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".btn");if(!b||re
     if(slabs.children.length!==html.length)slabs.innerHTML=html.map((b)=>'<i style="--i:'+b.i+'"></i>').join("");
     html.forEach((b,j)=>{const st=slabs.children[j].style;st.left=b.left.toFixed(1)+"px";st.top=b.top.toFixed(1)+"px";st.width=b.w.toFixed(1)+"px";st.height=b.h.toFixed(1)+"px";});
     name.classList.add("slabbed");};
-  const fitHero=()=>{if(!name)return;fitSize(name,nName,{share:.58,deskCap:230,phoneCap:132,vPhone:.34,vDesk:.36});requestAnimationFrame(drawSlabs);};
+  const fitHero=()=>{if(!name)return;fitSize(name,nName,ticket?{share:1,deskCap:84,phoneCap:64,vPhone:.17,vDesk:.2}:bill?{share:.7,deskCap:120,phoneCap:80,vPhone:.17,vDesk:.24}:lineup?{share:.6,deskCap:76,phoneCap:52,vPhone:.13,vDesk:.16}:{share:.58,deskCap:230,phoneCap:132,vPhone:.34,vDesk:.36});requestAnimationFrame(drawSlabs);};
   /* the footer's name, as big as its column allows, one or more lines */
   const foot=document.querySelector("[data-fit-name]");const nFoot=foot?setLines(foot,false):0;
   /* the footer name fits its own column, inside the page margins */
@@ -2869,22 +3246,13 @@ document.addEventListener("click",e=>{const b=e.target.closest(".btn");if(!b||re
   const fitAll=()=>{fitHero();fitFoot();};
   fitAll();if(document.fonts){document.fonts.ready.then(fitAll);document.fonts.addEventListener("loadingdone",fitAll);}
   addEventListener("resize",fitAll);addEventListener("load",fitAll);
-  /* a photo grid never ends on a hole: whatever the columns, the last picture in a short last row widens to the right edge */
-  {const grids=[...document.querySelectorAll(".mosaic")];const span=(v)=>{const m=String(v).match(/span (\d+)/);return m?+m[1]:1;};
-    const close=()=>grids.forEach((g)=>{const items=[...g.children].filter((c)=>!c.classList.contains("phtag")&&getComputedStyle(c).display!=="none");
-      items.forEach((c)=>{if(c.dataset.widened){c.style.gridColumn="";delete c.dataset.widened;}});if(!items.length)return;
-      const cols=getComputedStyle(g).gridTemplateColumns.split(" ").filter(Boolean).length;if(cols<2)return;
-      const gb=g.getBoundingClientRect(),bottom=Math.max(...items.map((c)=>c.getBoundingClientRect().bottom));
-      const last=items.filter((c)=>Math.abs(c.getBoundingClientRect().bottom-bottom)<2).sort((a,b)=>b.getBoundingClientRect().right-a.getBoundingClientRect().right)[0];
-      const lb=last.getBoundingClientRect(),cs=getComputedStyle(last),colW=(gb.width-(cols-1)*(parseFloat(getComputedStyle(g).columnGap)||0))/cols;
-      const missing=Math.round((gb.right-lb.right)/(colW+(parseFloat(getComputedStyle(g).columnGap)||0)));
-      const sp=(p,q)=>Math.max(span(p),span(q));if(missing>0&&sp(cs.gridRowStart,cs.gridRowEnd)===1){last.style.gridColumn="span "+(sp(cs.gridColumnStart,cs.gridColumnEnd)+missing);last.dataset.widened="1";}});
-    close();addEventListener("resize",close);addEventListener("load",close);}
   /* the headline fit of the shared opening may step the name down once the fonts land: the slabs follow it */
   if(name&&"ResizeObserver" in window)new ResizeObserver(()=>requestAnimationFrame(drawSlabs)).observe(name);
   if(name&&"MutationObserver" in window)new MutationObserver(()=>requestAnimationFrame(drawSlabs)).observe(name,{attributes:true,attributeFilter:["style"]});
   /* the stage: as many slides as there are pictures (two to five), each waiting its turn, and a bar per slide */
-  const stage=hero&&hero.querySelector(".stage");const slides=stage?[...stage.querySelectorAll("img.slide")]:[];
+  const stage=hero&&hero.querySelector(".stage");if(stage&&bill){/* the banner never shows a photograph one of the posters under it shows */
+    const on=new Set([...hero.querySelectorAll(".bill>img")].map((i)=>i.getAttribute("src").split("/").pop()));const all=[...stage.querySelectorAll("img.slide")],same=all.filter((i)=>on.has(i.getAttribute("src").split("/").pop()));if(same.length<all.length)same.forEach((i)=>i.remove());}
+  const slides=stage?[...stage.querySelectorAll("img.slide")]:[];
   const hold=hero?(parseFloat(getComputedStyle(hero).getPropertyValue("--hold"))||5.5):5.5;
   if(stage&&slides.length){slides.slice(5).forEach((s)=>s.remove());const n=Math.min(5,slides.length);stage.classList.remove("dp5");stage.classList.add("dp"+n);
     slides.slice(0,n).forEach((s,i)=>s.style.setProperty("--at",(i*hold)+"s"));
@@ -2897,24 +3265,6 @@ document.addEventListener("click",e=>{const b=e.target.closest(".btn");if(!b||re
   /* a line that belongs to one sport goes when the site does not run it (a paintball site is never told to bring its own kit) */
   const sport=((typeof CONFIG==="object"&&Array.isArray(CONFIG.sports)?CONFIG.sports.join(" "):"")+" "+(document.body.dataset.sport||"")).toLowerCase();
   document.querySelectorAll("[data-sport-only]").forEach((el)=>{if(!sport.includes(el.dataset.sportOnly))el.remove();});
-  /* the activities: one photo card each, a few words on a slab, the pictures dealt from the pool in turn */
-  document.querySelectorAll("[data-acts]").forEach((row)=>{const pool=[...row.querySelectorAll("img[data-pool]")].map((i)=>i.getAttribute("src")).filter(Boolean);
-    const ws=String(row.dataset.words||"").split(/\s*[,;]\s*/).map((w)=>w.trim().replace(/\.$/,"")).filter((w)=>w&&!/^(and |plus )?(more|others?|lots more)$/i.test(w));
-    /* design.activity_photos names each card's own photograph ("archery": "img-20.jpg") or "none"; with the map, a card with no photograph
-       of its own is set as words on one of the brand's colours and never borrows another picture. Without the map, the pool is dealt in turn */
-    const map=(typeof CONFIG==="object"&&CONFIG.design&&CONFIG.design.activity_photos&&typeof CONFIG.design.activity_photos==="object")?CONFIG.design.activity_photos:null;
-    const lower=map?Object.fromEntries(Object.entries(map).map(([k,v])=>[String(k).trim().toLowerCase(),v])):null;
-    const own=(w)=>{const v=lower[w.toLowerCase()];if(!v||String(v).toLowerCase()==="none")return "";const a=(CONFIG.assets||{});return a[v]||a[String(v).replace(/\.[a-z]+$/i,"")]||("assets/"+v);};
-    row.innerHTML=ws.map((w,i)=>{const src=map?own(w):(pool.length?pool[i%pool.length]:"");
-      return '<figure class="actcard'+(src?"":" wordcard")+'">'+(src?'<img src="'+esc(src)+'" alt="" loading="lazy" decoding="async">':"")+'<p class="slab">'+esc(w)+"</p></figure>";}).join("");});
-  /* a word card's type is as big as its card allows: never so big that a word breaks inside itself (each word is measured as set) */
-  {const cards=[...document.querySelectorAll(".acts .actcard.wordcard .slab")];
-    const words=(p)=>{const t=p.firstChild;if(!t||t.nodeType!==3)return [0];const r=document.createRange();const out=[];let m;const re=/\S+/g;
-      while((m=re.exec(t.data))){r.setStart(t,m.index);r.setEnd(t,m.index+m[0].length);out.push(r.getBoundingClientRect().width);}return out.length?out:[0];};
-    const fit=()=>cards.forEach((p)=>{p.style.fontSize="";const max=parseFloat(getComputedStyle(p).fontSize);const room=p.clientWidth;
-      const widest=Math.max(...words(p));
-      if(widest>room&&room>0)p.style.fontSize=Math.max(16,max*room/widest*.97).toFixed(1)+"px";});
-    fit();addEventListener("resize",fit);if(document.fonts)document.fonts.ready.then(fit);}
   /* colour roles for any brand: the second colour is the brand's own, or one made from the accent (a pale tint of a dark accent, a deep shade
      of a light one); letters on the accent take the second colour only where the pair reads at 4.5:1, else --on-red */
   {const root=document.documentElement,probe=document.createElement("i");probe.style.cssText="position:absolute;visibility:hidden";document.body.appendChild(probe);
@@ -2923,12 +3273,18 @@ document.addEventListener("click",e=>{const b=e.target.closest(".btn");if(!b||re
     const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
     const mix=(a,b,t)=>a.map((v,i)=>Math.round(v*t+b[i]*(1-t)));const hex=(c)=>"#"+c.map((v)=>v.toString(16).padStart(2,"0")).join("");
     const cs=getComputedStyle(root),own=cs.getPropertyValue("--brand-pop").trim();
-    const red=rgb("var(--red)"),onRed=rgb("var(--on-red)"),ink=rgb("var(--text)"),paper=rgb("var(--bg)");
+    /* a fill whose letters read a shade under 4.5:1 steps a little away from them until they do: the same colour to the eye */
+    const lift=(c,on)=>{if(!c||!on||ratio(c,on)<3.4)return c;const away=lum(on)>lum(c)?[0,0,0]:[255,255,255];let k=0,d=c;while(ratio(d,on)<4.52&&k<.2){k+=.01;d=mix(away,c,k);}return d;};
+    const red0=rgb("var(--red)"),red=lift(red0,rgb("var(--on-red)"));if(red&&red0&&hex(red)!==hex(red0))root.style.setProperty("--red",hex(red));
+    const onRed=rgb("var(--on-red)"),ink=rgb("var(--text)"),paper=rgb("var(--bg)");
     if(red&&onRed&&ink&&paper){let pop,onPop;
-      if(own){pop=rgb("var(--brand-pop)");onPop=rgb("var(--on-pop)");}
+      if(own){onPop=rgb("var(--on-pop)");const p0=rgb("var(--brand-pop)");pop=lift(p0,onPop);if(hex(pop)!==hex(p0))root.style.setProperty("--pop",hex(pop));}
       else{const darkAccent=ratio(red,[255,255,255])>=3.5;pop=darkAccent?mix(red,paper,.2):mix(red,ink,.32);
         onPop=[ink,paper,onRed].sort((a,b)=>ratio(b,pop)-ratio(a,pop))[0];
         root.style.setProperty("--pop",hex(pop));root.style.setProperty("--on-pop",hex(onPop));}
+      /* the print on a field steps away from its letters: darker under light letters, lighter under dark ones */
+      const step=(c,on)=>mix(lum(on)>lum(c)?[0,0,0]:[255,255,255],c,.13);
+      if(pop&&onPop){root.style.setProperty("--red-print",hex(step(red,onRed)));root.style.setProperty("--pop-print",hex(step(pop,onPop)));root.style.setProperty("--ink-print",hex(mix(paper,ink,.07)));}
       if(pop&&ratio(pop,red)>=4.5)root.style.setProperty("--hi",hex(pop));}
     probe.remove();}
   /* the name at the bottom of the opening where the config says so (design.hero_title "bottom"), for players in the top half */
@@ -2962,15 +3318,13 @@ document.addEventListener("click",e=>{const b=e.target.closest(".btn");if(!b||re
       for(let fs=20;fs>=14;fs-=1){t.style.fontSize=fs+"px";if(oneRow())return;}
       t.style.whiteSpace="normal";for(let fs=20;fs>=14;fs-=1){t.style.fontSize=fs+"px";if(oneRow())return;}}
     addEventListener("resize",fitHead);new MutationObserver(fitHead).observe(document.body,{attributes:true,attributeFilter:["data-screen"]});fitHead();}
-  /* the zones: the site's own list of its ground, one name per stop */
-  document.querySelectorAll("[data-zones]").forEach((el)=>{const ws=el.textContent.split(/\s*[,;]\s*/).map((w)=>w.trim().replace(/\.$/,"")).filter(Boolean);if(ws.length)el.innerHTML=ws.map((w)=>w.split(/\s+/).map((x)=>"<span>"+esc(x)+"</span>").join("")+'<i aria-hidden="true"></i>').join("");});
   /* the next dates: the day of the month as a numeral of its own, kept a word apart so the date still reads as one line */
   const cards=document.getElementById("nextCards");
   /* the day and the month are one date: the month sits inside the numeral's element, so a tall face's glyph box running past
      the numeral's tight line reaches only its own month, never covers a neighbour */
-  const dress=()=>{if(!cards)return;cards.querySelectorAll(".datecard .dm").forEach((dm)=>{if(dm.querySelector(".num"))return;const m=dm.textContent.trim().match(/^(\d{1,2})\s+(.+)$/);if(m)dm.innerHTML='<b class="num">'+m[1]+'<span class="mon">'+esc(m[2])+"</span></b>";});
+  const dress=()=>{if(!cards)return;cards.querySelectorAll(".datecard .dm").forEach((dm)=>{if(dm.querySelector(".num"))return;const m=dm.textContent.trim().match(/^(\d{1,2})\s+(.+)$/);if(m)dm.innerHTML='<b class="num"><i class="dg">'+m[1]+'</i> <span class="mon">'+esc(m[2])+"</span></b>";});
     cards.querySelectorAll(".datecard").forEach((c)=>{const e=c.querySelector(".eyebrow"),d=c.querySelector(".dd");if(e&&d)e.hidden=e.textContent.trim().toLowerCase()===d.textContent.trim().toLowerCase();});};
-  if(cards){dress();new MutationObserver(dress).observe(cards,{childList:true,subtree:true});}
+  DP.dress=dress;if(cards){dress();new MutationObserver(dress).observe(cards,{childList:true,subtree:true});}
   /* blocks rise once as they come into view */
   if(!RM&&"IntersectionObserver" in window){document.documentElement.classList.add("dp-rv");
     const io=new IntersectionObserver((es)=>es.forEach((e)=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"0px 0px -6% 0px"});
@@ -2979,16 +3333,11 @@ document.addEventListener("click",e=>{const b=e.target.closest(".btn");if(!b||re
   if(!RM&&"IntersectionObserver" in window){const co=new IntersectionObserver((es)=>es.forEach((e)=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,m=el.textContent.match(/^(\D*)(\d[\d,]*)(.*)$/);if(!m)return;
       const to=Number(m[2].replace(/,/g,""));if(!(to>3))return;const t0=performance.now(),dur=1400;const step=(t)=>{const p=Math.min(1,(t-t0)/dur),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=m[1]+v.toLocaleString("en-GB")+m[3];if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);}),{threshold:.6});
     document.querySelectorAll("[data-count]").forEach((el)=>co.observe(el));}
-  /* the zone names drift across the screen, slowly, a second set behind the first so the strip never ends; under reduced motion they stand still and wrap */
-  document.querySelectorAll("[data-marquee]").forEach((strip)=>{const tr=strip.querySelector(".ztrack"),set=tr&&tr.querySelector(".zset");if(!set||RM||!set.children.length)return;
-    const c=set.cloneNode(true);c.setAttribute("aria-hidden","true");c.removeAttribute("data-zones");tr.appendChild(c);
-    const time=()=>{const shift=c.firstElementChild.offsetLeft-set.firstElementChild.offsetLeft+parseFloat(getComputedStyle(set.firstElementChild).marginLeft||0);tr.style.setProperty("--zshift",(-shift)+"px");tr.style.setProperty("--tb-time",Math.max(20,Math.round(shift/55))+"s");tr.classList.add("run");};
-    time();addEventListener("resize",time);if(document.fonts)document.fonts.ready.then(time);});
   /* the Book bar: on a phone, once the opening's button has scrolled away; never over the footer, never on the booking screen */
   const bar=document.querySelector("[data-bookbar]");
   /* a long name in the slim bar is set smaller so it keeps to three lines beside the button */
   {const bn=bar&&bar.querySelector(".bb-name");if(bn&&bn.firstChild&&bn.firstChild.textContent.trim().length>22)bn.classList.add("long");}
-  if(bar){let ctaIn=true,footIn=false;const cta=hero&&hero.querySelector(".cta"),footer=document.querySelector("footer.site");
+  if(bar){let ctaIn=true,footIn=false;const cta=hero&&hero.querySelector("[data-first-book]"),footer=document.querySelector("footer.site");
     const set=()=>{const s=document.body.dataset.screen||"home";const end=scrollY+innerHeight>document.documentElement.scrollHeight-160;
       bar.classList.toggle("on",scrollY>240&&!end&&!(s==="home"&&ctaIn)&&!footIn&&!["book","back","prop"].includes(s));};
     addEventListener("scroll",()=>requestAnimationFrame(set),{passive:true});
@@ -3535,7 +3884,21 @@ DATES.forEach(d=>{if(d.n!==DLBL.day||DLBL.day!=="Date"||d.none)return;const acts
   /* a day with no package of its own (every package "by booking", messingham) takes the sports of the business's own packages; a sport
      inside another ("low-impact paintball" in "paintball") is that sport */
   let A=acts;if(!A.length){const all=[...new Set(PKGS.filter(p=>!p.addon&&!p.membership).map(p=>String(p.activity||"").trim().toLowerCase()).filter(Boolean))];A=all.filter(a=>!all.some(b=>b!==a&&a.includes(b)));}
-  if(A.length&&A.length<=2){const t=A.join(" and ");d.n=t.charAt(0).toUpperCase()+t.slice(1);}});
+  /* a business of several activities says all that run that day, up to three (24 Dec) */
+  if(A.length&&A.length<=((CONFIG.activityGroups||[]).length>1?3:2)){const t=A.length>1?A.slice(0,-1).join(", ")+" and "+A[A.length-1]:A[0];d.n=t.charAt(0).toUpperCase()+t.slice(1);}});
+/* ---------- several activities (24 Dec) ---------- which of them a date is for, and the next date of each */
+const ACTG=((CONFIG.activityGroups||[]).length>1?CONFIG.activityGroups:[]).filter(a=>!a.ask);
+const actsOn=d=>ACTG.filter(a=>PKGS.some(p=>p.act===a.key&&priceOf(p)&&!p.addon&&(d.none?!pkgDated(p):!d.tba&&runsOn(p,d))));
+/* one card for each activity, lead first: a business that sells paintball and airsoft never opens on one of them alone. An activity
+   with no dates of its own is by booking, and its card says so */
+function actCards(rows){return ACTG.slice(0,8).map((a,i)=>{
+  const r=rows.find(d=>actsOn(d).includes(a)&&!noSale(d)),n=r?null:DATES.find(d=>d.none);if(!r&&!n)return "";
+  const own=r&&r.n!==DLBL.day&&!ACTG.some(x=>r.n.toLowerCase().includes(x.activity))?r.n:"";
+  const when=r?'<b class="dd">'+r.dt.toLocaleDateString("en-GB",{weekday:"long"})+'</b><span class="dm">'+r.dt.getDate()+' '+r.dt.toLocaleDateString("en-GB",{month:"long"})+'</span>':'<b class="dd">Your date</b><span class="dm">Pick it with us</span>';
+  const times=r&&actsOn(r).length===1&&(r.t||SCHED.hoursText)?'<p class="dt">'+(r.t?tShow(r.t).join(' · '):SCHED.hoursText)+'</p>':'';
+  const word=a.name.length<=12?a.name.charAt(0).toLowerCase()+a.name.slice(1):"this";
+  return '<article class="datecard act'+(i===0?" next":"")+(r?'':' anyday')+'"'+(r?' data-iso="'+isoDay(r.dt)+'"':'')+' data-act-card="'+a.key+'"><p class="eyebrow">'+a.name+'</p>'+when+
+    '<p class="dn">'+[own,a.line].filter(Boolean).join(' · ')+'</p>'+times+'<button class="btn primary sm" data-book="'+DATES.indexOf(r||n)+'" data-act="'+a.key+'">Book '+word+'</button></article>';}).join("");}
 /* a day they are open but sell nothing on (groups by arrangement, or past a package's last date) carries no Book button: Book on a date
    opens that date, never another (23 Dec: messingham, ultimate-indoor, s51) */
 /* a date's times are its own sport's (23 Dec: yorkshire's airsoft skirmish showed the paintball times, from a clause "for paintball"):
@@ -3590,11 +3953,11 @@ const fmtShort=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
     '<div class="a">'+(r.tba?'<span class="status tba">Date TBA</span>':busyBand(r)==="full"?'<span class="status tba">Full</span>':noSale(r)?'':'<button class="btn primary sm" data-book="'+DATES.indexOf(r)+'">Book</button>')+'</div>'+
   '</div>').join("");
   /* the next three as cards (TEMPLATES.md 19g: a dates section never opens as a heading and a lone button) */
-  const nc=$("#nextCards");if(nc){const anyWord=rows.slice(0,3).some(r=>busyWord(r));nc.querySelectorAll("article").forEach(a=>a.remove());if(WORDS)nc.insertAdjacentHTML("beforeend",'<article class="datecard next words">'+WORDS+'</article>');
+  const nc=$("#nextCards");if(nc){const anyWord=rows.slice(0,3).some(r=>busyWord(r));nc.querySelectorAll("article").forEach(a=>a.remove());if(WORDS&&ACTG.length>1)nc.insertAdjacentHTML("beforebegin",'<p class="dates-words act-words">'+SHORT+'</p>');else if(WORDS)nc.insertAdjacentHTML("beforeend",'<article class="datecard next words">'+WORDS+'</article>');
     /* their own days (their words, or the dates their booking page lists) are not sample dates: no "Example" label, and one card
        needs no "Swipe for more days" (pass 3) */
     if(SCHED.words){nc.querySelectorAll(":scope>.phtag").forEach(t=>t.remove());nc.removeAttribute("data-ph");nc.removeAttribute("data-ph-kind");}
-    {const hint=nc.parentElement&&nc.parentElement.querySelector(":scope>.swipehint");if(hint)hint.hidden=(WORDS?1:Math.min(3,rows.length))<2;}nc.insertAdjacentHTML("beforeend",rows.slice(0,3).map((r,i)=>'<article class="datecard'+(i===0?" next":"")+'" data-iso="'+isoDay(r.dt)+'">'+
+    {const hint=nc.parentElement&&nc.parentElement.querySelector(":scope>.swipehint");if(hint)hint.hidden=ACTG.length<2&&(WORDS?1:Math.min(3,rows.length))<2;}nc.insertAdjacentHTML("beforeend",ACTG.length>1?actCards(rows):rows.slice(0,3).map((r,i)=>'<article class="datecard'+(i===0?" next":"")+'" data-iso="'+isoDay(r.dt)+'">'+
     '<p class="eyebrow">'+(i===0?DLBL.next:(r.kind||DLBL.day))+'</p><b class="dd">'+r.dt.toLocaleDateString("en-GB",{weekday:"long"})+'</b><span class="dm">'+r.dt.getDate()+' '+r.dt.toLocaleDateString("en-GB",{month:"long"})+'</span>'+
     '<p class="dn">'+r.n+(r.price?' · '+gbp2(r.price):'')+'</p><p class="dt">'+(r.t?tShow(r.t).join(' · '):(SCHED.hoursText||tShow(SCHED.times).join(' · ')))+'</p>'+(anyWord?'<p class="dl">'+(busyWord(r)||"&nbsp;")+'</p>':'')+
     (busyBand(r)==="full"||noSale(r)?'':'<button class="btn primary sm" data-book="'+DATES.indexOf(r)+'">Book this day</button>')+'</article>').join(""));}
@@ -3627,7 +3990,7 @@ function renderDays(){
   /* no date to offer (their days in words, none listed): their words and the way to book, never a "TBA" card */
   if(!DATES.some(d=>!d.none&&!d.tba)){{const fb=document.querySelector('[data-fold="dayFold"]'),fo=$("#dayFold"),fl=$("#dayFilters");if(fo)fo.classList.add("open");if(fb)fb.hidden=true;if(fl)fl.hidden=true;}   /* nothing behind a fold or a lone "All" (23 Dec) */
     $("#dayList").innerHTML='<article class="day"><div class="info"><p>'+(SCHED.short||SCHED.words||"Date to agree with you")+'</p></div><div class="act"><button class="btn primary sm" data-go="book">'+(CONFIG.labels&&CONFIG.labels.book||"Book now")+'</button></div></article>';return;}
-  $("#dayList").innerHTML=DATES.filter(d=>!d.agree&&dateIsHere(d)&&(filter==="all"||d.kind===filter)).map(d=>{
+  $("#dayList").innerHTML=DATES.filter(d=>!d.agree&&dateIsHere(d)&&(filter==="all"||d.kind===filter||(filter.slice(0,4)==="act:"&&actsOn(d).some(a=>a.key===filter.slice(4))))).map(d=>{
     const band=busyBand(d);
     return '<article class="day"'+(d.tba?'':' data-iso="'+isoDay(d.dt)+'"')+'>'+
       '<div class="date"><b>'+(d.none?"TBA":d.tba?d.dt.toLocaleDateString("en-GB",{weekday:"short"}):d.dt.getDate())+'</b><span>'+(d.none?"":d.tba?d.dt.toLocaleDateString("en-GB",{month:"long"}):d.dt.toLocaleDateString("en-GB",{weekday:"short",month:"short"}))+'</span></div>'+
@@ -3642,6 +4005,9 @@ renderDays();
 (function(){const f=$("#dayFilters");if(f){$$("button[data-f]",f).forEach(b=>{const k=b.dataset.f;if(k==="all")return;const real=DATES.filter(d=>!d.tba&&!d.none),hit=real.filter(d=>d.kind===k||(k==="other"&&d.kind!==SCHED.regular.dayName));
       if(!hit.length||hit.length===real.length){b.remove();return;}   /* one that shows every date is "All" again (23 Dec: tactical-warfare, Saturdays only) */
       if(k!=="other"&&/^Other days$/i.test(b.textContent.trim()))b.textContent=k+"s";});if($$("button[data-f]",f).length<2)f.hidden=true;}
+  /* several activities: a chip for each that has dates of its own, in place of the weekday chips (24 Dec) */
+  if(f&&ACTG.length>1){const real=DATES.filter(d=>!d.tba&&!d.none),A=ACTG.filter(a=>real.some(d=>actsOn(d).includes(a)));
+    if(A.length>1){f.innerHTML='<button data-f="all" aria-pressed="true">All</button>'+A.map(a=>'<button data-f="act:'+a.key+'" aria-pressed="false">'+a.name+'</button>').join("");f.hidden=false;}}
   if(REAL_DAYS)["#heroRips","#dayList","#nextCards","#boardRows"].forEach(sel=>{const el=document.querySelector(sel);if(!el)return;const box=el.hasAttribute("data-ph")?el:(el.parentElement&&el.parentElement.hasAttribute("data-ph")?el.parentElement:null);if(!box)return;box.querySelectorAll(":scope>.phtag").forEach(t=>t.remove());box.removeAttribute("data-ph");box.removeAttribute("data-ph-kind");});})();
 $("#dayFilters").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;filter=b.dataset.f;$$("#dayFilters button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderDays();});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(!b)return;const i=+b.dataset.book,d=DATES[i];setDate(noSale(d)?FIRST_SUN:i);draw();go("book");});   /* a date nothing of theirs is sold on opens the booking where something is (23 Dec) */
@@ -4053,6 +4419,210 @@ function drawQR(sel,seed){
   finder(0,0);finder(N-7,0);finder(0,N-7);
 }
 
+/* ---- part: activities.js ----
+   A business that sells more than one activity (24 Dec): the visitor says what they want to do first, then sees that activity's
+   dates and tickets and nothing else.
+   CONFIG.activityGroups (build.mjs, lead activity first): {key,name,from,line,ask}. Fewer than two and this part does nothing.
+   - booking: "What do you want to book?" sits first on step 1; the date and the tickets wait for the answer. A tile on the page
+     ([data-act="<key>"]), a package's Book button and a date's Book button bring their answer with them.
+   - price lists ([data-pkg-act] cards, marked by the build): chips over the list, the lead activity first.
+   - the dates screen: chips beside the day filters, and each day says which activities run.
+   Runs after days.js and booking.js; reads PKG, DATES, state, draw, setDate, runsOn, pkgDated from them. */
+const ACTS=(CONFIG.activityGroups||[]);
+(function(){
+  if(ACTS.length<2||typeof PKG==="undefined"||!PKG.length)return;
+  document.documentElement.classList.add("multi-act");
+  const H=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+  const actOf=k=>ACTS.find(a=>a.key===k), ofAct=(p,k)=>p.act===k;
+  const sells=(k,d)=>d&&(d.none?PKG.some(p=>ofAct(p,k)&&p.price!==null&&!p.addon&&!pkgDated(p)):!d.tba&&PKG.some(p=>ofAct(p,k)&&p.price!==null&&!p.addon&&runsOn(p,d)));
+  const firstDate=k=>{let i=DATES.findIndex(d=>!d.none&&sells(k,d));if(i<0)i=DATES.findIndex(d=>sells(k,d));return i;};
+  /* the next date on every tile that asks for it */
+  $$("[data-act-next]").forEach(el=>{const i=firstDate(el.dataset.actNext),d=DATES[i];
+    el.textContent=!d?"":d.none?"Pick a date with us":"Next: "+d.dt.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});if(!el.textContent)el.remove();});
+
+  /* ---- the booking ---- */
+  const step=document.querySelector('section[data-screen="book"] [data-step="1"]'), dateSel=$("#bkDate"), dateField=dateSel&&dateSel.closest(".field"), list=$("#pkgRows");
+  if(step&&dateField&&list){
+    const ask=document.createElement("div");ask.className="act-ask";ask.id="actAsk";
+    ask.innerHTML='<p class="act-q" id="actQ">What do you want to book?</p><div class="act-opts" role="group" aria-labelledby="actQ">'+ACTS.map(a=>'<button type="button" data-act-pick="'+H(a.key)+'" aria-pressed="false"><b>'+H(a.name)+'</b><small>'+H(a.line||"Ask us")+'</small></button>').join("")+'</div><p class="act-note" id="actNote" hidden></p>';
+    step.insertBefore(ask,dateField);
+    /* their own priced tickets are not samples: no Example tag over the question */
+    if(!PKG.some(p=>p.sample)){const box=step.hasAttribute("data-ph")?step:step.closest("[data-ph]");if(box){box.querySelectorAll(":scope>.phtag").forEach(t=>{t.hidden=true;t.style.display="none";});box.removeAttribute("data-ph");box.removeAttribute("data-ph-kind");box.removeAttribute("data-fare-ph");box.removeAttribute("data-fares-ph");}}   /* the fare markers too: a layout takes a marked box with no sample tag off the page */
+    const note=$("#actNote"), all=[...dateSel.options].map(o=>({v:o.value,t:o.textContent}));
+    const B=CONFIG.business||{};
+    state.act=null;
+    const inner=draw;
+    draw=function(){
+      const ev=DATES[state.date]||{}, a=state.act&&actOf(state.act), own=!ev.dep;
+      inner();
+      $$("#actAsk [data-act-pick]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.actPick===state.act));
+      const has=!!(a&&!a.ask);
+      dateField.hidden=own&&!has;
+      if(own){list.hidden=!has;$$("#pkgRows .ticket.pkg").forEach(r=>{const p=PKG.find(q=>q.key===r.dataset.pkg);if(!p||!ofAct(p,state.act))r.hidden=true;});}
+      note.hidden=!(a&&a.ask);
+      if(a&&a.ask)note.innerHTML="Ask us about "+H(a.name.charAt(0).toLowerCase()+a.name.slice(1))+(B.phone?': <a href="tel:'+String(B.phoneE164||B.phone).replace(/[^+\d]/g,"")+'">'+H(B.phone)+"</a>":B.email?': <a href="mailto:'+H(B.email)+'">'+H(B.email)+"</a>":"")+".";
+      const nb=$("#nextBtn");if(nb&&state.step===1&&own)nb.disabled=!has||players()===0;
+      const sd=$("#sumDate");if(sd&&own&&!has)sd.textContent=a?a.name:"Pick an activity";
+      if(a&&has&&sd&&sd.textContent.indexOf(a.name)<0&&own)sd.textContent=a.name+", "+sd.textContent;
+    };
+    const clear=()=>PKG.forEach(p=>{state.pq[p.key]=0;});
+    /* the first ticket of that activity on that date, and no other activity's */
+    const pick=(k,keep)=>{state.act=k;const a=actOf(k);clear();
+      const opts=a&&!a.ask?all.filter(o=>sells(k,DATES[+o.v])):all;
+      dateSel.innerHTML=(opts.length?opts:all).map(o=>'<option value="'+o.v+'">'+H(o.t)+'</option>').join("");
+      if(a&&!a.ask){let i=keep!=null&&sells(k,DATES[keep])?keep:sells(k,DATES[state.date])&&keep!==undefined?state.date:firstDate(k);if(i<0)i=state.date;setDate(i);
+        draw();clear();const d=DATES[state.date];const runs=p=>d.none?!pkgDated(p):runsOn(p,d);
+        const f=PKG.find(p=>ofAct(p,k)&&p.price!==null&&!p.addon&&!p.members&&runs(p))||PKG.find(p=>ofAct(p,k)&&p.price!==null&&!p.addon&&runs(p));
+        if(f)state.pq[f.key]=f.per_player?(f.min_group||1):1;}
+      draw();};
+    const none=()=>{state.act=null;clear();dateSel.innerHTML=all.map(o=>'<option value="'+o.v+'">'+H(o.t)+'</option>').join("");dateSel.value=state.date;draw();};
+    ask.addEventListener("click",e=>{const b=e.target.closest("[data-act-pick]");if(b)pick(b.dataset.actPick,state.act?null:state.wantDate);});
+    /* where the visitor pressed says what they want: a tile, a package or a date. Set before the booking opens (capture), used when it does */
+    let want=null;
+    document.addEventListener("click",e=>{const t=e.target.closest("[data-act],[data-pkg-i],[data-book],[data-go='book'],#againBtn");if(!t||t.closest("#actAsk"))return;
+      if(t.dataset.pkgI!==undefined){const p=(CONFIG.packages||[])[+t.dataset.pkgI];want={act:p&&p.act,pkg:true};}
+      else if(t.dataset.book!==undefined){const i=+t.dataset.book,d=DATES[i],on=ACTS.filter(a=>!a.ask&&sells(a.key,d));want={date:i,dep:!!(d&&d.dep),act:t.dataset.act||(on.length===1?on[0].key:null)};}
+      else want={act:t.dataset.act||null};
+    },true);
+    const inReset=resetBook;
+    resetBook=function(){inReset();const w=want;want=null;state.wantDate=w&&w.date!=null?w.date:undefined;
+      if(w&&w.pkg){state.act=w.act;const k=w.act;setTimeout(()=>{const opts=all.filter(o=>sells(k,DATES[+o.v]));if(opts.length)dateSel.innerHTML=opts.map(o=>'<option value="'+o.v+'">'+H(o.t)+'</option>').join("");dateSel.value=state.date;draw();},0);draw();return;}
+      if(w&&w.dep){state.act=null;draw();return;}
+      if(w&&w.act)pick(w.act,w.date!=null?w.date:null);else none();};
+    /* a link may name the activity (?screen=book&act=airsoft); one that opens a later step starts on the lead activity, so the step has a booking in it */
+    {const q=new URLSearchParams(location.search),k=q.get("act");if(k&&actOf(k))pick(k,null);else if(q.get("step"))pick((ACTS.find(a=>!a.ask)||ACTS[0]).key,null);else none();}
+  }
+
+  /* ---- the price lists: one activity at a time, the lead first ---- */
+  const lists=[...new Set($$("[data-pkg-act]").map(c=>c.parentElement))].filter(l=>!l.closest('section[data-screen="parties"]')&&!l.closest("footer")&&l.tagName!=="UL");
+  lists.forEach(l=>{const cards=[...l.querySelectorAll(":scope>[data-pkg-act]")],keys=ACTS.map(a=>a.key).filter(k=>cards.some(c=>c.dataset.pkgAct===k));if(keys.length<2)return;
+    const bar=document.createElement("div");bar.className="act-chips";bar.setAttribute("role","group");bar.setAttribute("aria-label","Prices for");
+    bar.innerHTML=keys.map(k=>'<button type="button" data-act-show="'+H(k)+'" aria-pressed="false">'+H(actOf(k).name)+'</button>').join("");
+    const show=k=>{cards.forEach(c=>c.toggleAttribute("data-act-off",c.dataset.pkgAct!==k));bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.actShow===k));l.scrollLeft=0;l.dataset.actCount=cards.filter(c=>c.dataset.pkgAct===k).length;l.dispatchEvent(new CustomEvent("act:show",{bubbles:true,detail:k}));};
+    bar.addEventListener("click",e=>{const b=e.target.closest("[data-act-show]");if(b)show(b.dataset.actShow);});
+    l.parentElement.insertBefore(bar,l);show(keys[0]);});
+})();
+/* the four arrangements, once the dates are drawn: the next date becomes the poster or fills the ticket, the days become a strip, the
+   rows of the line-up step down in size, and each set of pictures keeps a count that fills its rows. A block that is not on the page is passed over */
+(function(){
+  const app=document.getElementById("app"),home=document.querySelector('section[data-screen="home"]');if(!home)return;
+  const pageW=()=>(app?app.getBoundingClientRect().width:innerWidth),phone=()=>pageW()<=640;
+  const E=(t)=>String(t==null?"":t).replace(/[&<>"]/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const onFonts=(f)=>{f();addEventListener("resize",f);addEventListener("load",f);if(document.fonts){document.fonts.ready.then(f);document.fonts.addEventListener("loadingdone",f);}};
+  /* the width of some letters set in an element's own face at 100px */
+  const cx=document.createElement("canvas").getContext("2d");
+  const wide=(el,t)=>{const cs=getComputedStyle(el);cx.font=cs.fontStyle+" "+cs.fontWeight+" 100px "+cs.fontFamily;return cx.measureText(cs.textTransform==="uppercase"?t.toUpperCase():t).width||1;};
+
+  /* ---- the next date ---- */
+  const nc=document.getElementById("nextCards");
+  const real=DATES.filter((d)=>!d.tba&&!d.none&&dateIsHere(d)),open=real.filter((d)=>!noSale(d)&&busyBand(d)!=="full");
+  if(DP.dress)DP.dress();
+  const arts=nc?[...nc.querySelectorAll("article")]:[];
+  const lead=arts.find((c)=>c.querySelector(".btn"))||arts[0]||null;
+  const dateOf=(c)=>{const b=c&&c.querySelector("[data-book]");return b?DATES[+b.dataset.book]:null;};
+  const priceHtml=(d)=>{if(d&&d.price)return "<b>"+gbp2(d.price)+"</b><span>entry</span>";
+    if(CONFIG.usePackages&&PKGS.length){if(d&&!d.none)return datePriceHtml(d);const L=dayTickets(PKGS);if(!L.length)return "";const lo=L.reduce((a,b)=>b.price<a.price?b:a);
+      return "<b>"+(lo.from||L.some((p)=>p.price!==lo.price)?"From ":"")+gbp2(lo.price)+"</b><span>"+E(lo.unit||"")+"</span>";}
+    return CONFIG.fares&&!CONFIG.fares.sample?dayPrice(d||{}):"";};
+  const small=(h)=>h.replace(/<b>From\s+/,"<b><em class=\"fr\">From</em> ");
+  const late=lead&&lead!==arts[0];
+  if(lead){lead.classList.add("lead");
+    if(late){const e=lead.querySelector(".eyebrow");if(e){e.hidden=false;e.textContent="Next day to book";}}
+    if(nc.closest(".da")){const b=lead.querySelector(".btn"),h=priceHtml(dateOf(lead));if(b&&h){const p=document.createElement("p");p.className="dprice";p.innerHTML=small(h);b.before(p);}
+      const dd=lead.querySelector(".dd"),mon=lead.querySelector(".mon");if(dd&&mon)dd.dataset.mon=mon.textContent;
+      if(late)nc.insertBefore(lead,arts[0]);
+      const dg=lead.querySelector(".dg");
+      if(dg)onFonts(()=>{const cs=getComputedStyle(lead),room=lead.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),w=wide(dg,dg.textContent),big=phone();
+        const one=dg.textContent.trim().length<2;let n=Math.min(100*room*(pageW()>=900?.4:1)/w*.97,big?Math.min(innerHeight*(one?.42:.36),one?350:300):innerHeight*.62);lead.style.setProperty("--num",Math.round(n)+"px");
+        /* on a wide screen the day and the month stand in the room the numeral leaves */
+        const side=pageW()>=900?room-n*w/100-56:room;
+        const longest=Math.max(...[dd,mon].filter(Boolean).map((x)=>wide(dg,x.textContent.toUpperCase())));
+        lead.style.setProperty("--word",Math.round(Math.min(big?64:112,100*side/longest*.94))+"px");});}
+  }
+  if(nc&&nc.closest(".da"))arts.forEach((c)=>{if(c===lead)return;const b=c.querySelector(".btn"),d=dateOf(c);if(b&&d){b.textContent="Book";b.setAttribute("aria-label","Book "+fmtLong(d.dt));}});
+  /* the fold opens the whole list only where the list says more than is already there */
+  {const f=home.querySelector('[data-fold="boardFold"]');const shown=home.querySelector("[data-daystrip]")?0:arts.filter((c)=>c.dataset.iso).length;
+    if(f&&real.length<=shown)(f.closest(".actions")||f).hidden=true;}
+
+  /* a tall picture in a landscape band shows its upper part, where the players' heads are */
+  home.querySelectorAll(".tkphoto .slide,.banner .slide").forEach((i)=>{const f=()=>{const box=i.parentElement.getBoundingClientRect();if(box.width/box.height>i.naturalWidth/i.naturalHeight*1.25){const p=(i.style.getPropertyValue("--pos")||"50% 50%").trim().split(/\s+/);if(parseFloat(p[1])>=30)i.style.setProperty("--pos",p[0]+" "+Math.round(parseFloat(p[1])*.5)+"%");}};if(i.complete&&i.naturalWidth)f();else i.addEventListener("load",f,{once:true});});
+  /* ---- the ticket: the next date, printed ---- */
+  const tk=home.querySelector("[data-ticket]");
+  if(tk&&lead){const d=dateOf(lead),box=tk.querySelector("[data-tk-date]"),bk=tk.querySelector("[data-tk-book]"),pr=tk.querySelector("[data-tk-price]"),src=lead.querySelector("[data-book]");
+    const t=(q)=>{const e=lead.querySelector(q);return e?e.textContent.trim():"";};
+    if(lead.classList.contains("words"))box.innerHTML='<p class="tk-words">'+E(t(".dates-words"))+"</p>"+(t(".dt")?'<p class="tk-what"><span>'+E(t(".dt"))+"</span></p>":"");
+    else if(d){const wk=d.dt.toLocaleDateString("en-GB",{weekday:"long"}),mo=d.dt.toLocaleDateString("en-GB",{month:"long"});
+      box.innerHTML='<span class="tk-num">'+d.dt.getDate()+'</span><span class="tk-side"><span class="tk-lab">'+E(t(".eyebrow"))+'</span><span class="tk-day">'+wk+'</span><span class="tk-day">'+mo+'</span></span><p class="tk-what"><b>'+E(t(".dn"))+"</b> "+(t(".dt")?"<span>"+E(t(".dt"))+"</span>":"")+"</p>";
+      const side=box.querySelector(".tk-side"),num=box.querySelector(".tk-num");
+      onFonts(()=>{const w=1.03*Math.max(wide(num,wk.toUpperCase()),wide(num,mo.toUpperCase())),gap=phone()?18:32,least=(phone()?27:60)*w/100/.96;num.style.fontSize="";
+        const nw=num.offsetWidth/parseFloat(getComputedStyle(num).fontSize),most=(box.clientWidth-gap-least)/nw;if(parseFloat(getComputedStyle(num).fontSize)>most)num.style.fontSize=Math.max(72,most).toFixed(1)+"px";
+        const room=box.clientWidth-num.offsetWidth-gap;box.style.setProperty("--day-size",Math.max(17,Math.min(phone()?46:92,100*room/w*.96)).toFixed(1)+"px");});}
+    {const top=tk.querySelector(".tk-top"),kids=[...top.children];onFonts(()=>{kids.forEach((k)=>{k.hidden=!k.textContent.trim();});for(const k of [kids[1]]){if(k&&top.scrollWidth>top.clientWidth+1)k.hidden=true;}});}
+    if(src&&bk){bk.dataset.book=src.dataset.book;bk.removeAttribute("data-go");const l=bk.querySelector("span");if(l)l.textContent="Book this day";}
+    if(pr){pr.innerHTML=small(priceHtml(d));const b=pr.querySelector("b");if(b)onFonts(()=>{b.style.fontSize="";const room=pr.clientWidth;if(b.offsetWidth>room)b.style.fontSize=(parseFloat(getComputedStyle(b).fontSize)*room/b.offsetWidth*.97).toFixed(1)+"px";});}}
+  /* the stubs under the ticket: only while there is a date after it */
+  {const b=home.querySelector("[data-more-dates]");if(b&&lead){const rest=arts.filter((c)=>c!==lead);if(!rest.length&&real.length<2)b.hidden=true;else if(!rest.length)nc.hidden=true;}}
+
+  /* ---- the strip of days: pick the day, and the booking asks which activity ---- */
+  {const s=home.querySelector("[data-daystrip]"),A=(CONFIG.activityGroups||[]);if(s&&open.length>1){
+      s.innerHTML=open.slice(0,14).map((d)=>{const on=A.length>1?actsOn(d).map((a)=>a.name):[];
+        return '<button type="button" class="dayb" data-iso="'+isoDay(d.dt)+'" data-book="'+DATES.indexOf(d)+'"><small>'+d.dt.toLocaleDateString("en-GB",{weekday:"short"})+"</small><b>"+d.dt.getDate()+"</b><small>"+d.dt.toLocaleDateString("en-GB",{month:"short"})+"</small>"+(on.length?"<span>"+(on.length>2?on.length+" activities":on.map(E).join(", "))+"</span>":"")+"</button>";}).join("");
+      s.hidden=false;arts.forEach((c)=>{if(c.dataset.iso)c.hidden=true;});}
+    {const g=home.querySelector("[data-book-any]");if(g&&s&&s.hidden)g.hidden=true;}
+    /* an activity booked on a date agreed with you says so; four or more of them are a set of buttons, not a second list of everything */
+    if(home.querySelector(".band.dm")&&A.length>1){const own=arts.filter((c)=>!c.hidden&&c.classList.contains("anyday"));own.forEach((c)=>{const m=c.querySelector(".dm");if(m)m.textContent="Your date, picked with us";const b=c.querySelector(".btn"),n=c.querySelector(".eyebrow");if(b&&n){b.textContent="Book";b.setAttribute("aria-label","Book "+n.textContent);}});
+      if(own.length>3&&own.length===arts.filter((c)=>!c.hidden).length){nc.classList.add("pills");own.forEach((c)=>{const b=c.querySelector(".btn"),n=c.querySelector(".eyebrow");if(b&&n){b.textContent=n.textContent;b.setAttribute("aria-label","Book "+n.textContent);}});
+        const q=document.createElement("p");q.className="own-q";q.textContent=s.hidden?"Pick the activity, then your date":"Or pick a date of your own for";nc.before(q);}}}
+
+  /* ---- the double bill and the line-up ---- */
+  home.querySelectorAll(".bill,.lu").forEach((b)=>{const a=(CONFIG.activityGroups||[]).find((x)=>x.key===b.dataset.act);if(!a)return;
+    const n=b.querySelector("[data-act-next]");if(n&&!/\d/.test(n.textContent))n.classList.add("any");
+    if(a.ask){const g=b.querySelector(".bl-go>span");if(g)g.textContent="Ask";const p=b.querySelector(".lu-price");if(p)p.classList.add("ask");}});
+  const lines=[...home.querySelectorAll("[data-fit-lines]")];
+  if(lines.length){const n=lines.map((el)=>DP.setLines(el,false));
+    /* equal posters, equal lettering: the smallest fit is everyone's, so no activity is set louder than another */
+    onFonts(()=>{const f=lines.map((el,i)=>{const b=el.closest(".bill"),cs=getComputedStyle(b),room=b.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-(b.querySelector(":scope>img")?14:0),ls=el.innerHTML.split(/<br>/i).map((x)=>x.replace(/&amp;/g,"&"));
+      return Math.min(100*room/Math.max(...ls.map((x)=>wide(el,x)))*.97,innerHeight*(phone()?.17:.26)/n[i],phone()?96:130);});
+      const m=Math.min(...f);lines.forEach((el,i)=>el.style.setProperty("--name-size",Math.min(f[i],m*1.35).toFixed(1)+"px"));});}
+  const rows=[...home.querySelectorAll(".lu")];
+  if(rows.length)onFonts(()=>{const ph=phone(),caps=ph?[96,46,41,37,34,31,29,28]:[170,76,68,61,55,50,46,43];let last=999;
+    rows.forEach((r,i)=>{const nm=r.querySelector(".lu-name"),cap=caps[Math.min(i,caps.length-1)],room=nm.getBoundingClientRect().width;
+      const t=nm.textContent.trim(),per=t.split(/\s+/).map((w)=>wide(nm,w)),whole=wide(nm,t);
+      const one=100*room/whole*.98,word=100*room/Math.max(...per)*.98;
+      /* on one line where that keeps the step, else on two at the step's own size */
+      let size=i===0?Math.min(cap,Math.max(one,Math.min(word,ph?72:120))):Math.min(cap,one>=cap*.8?one:word);size=Math.min(size,last*.97);last=size;nm.style.setProperty("--lu-size",size.toFixed(1)+"px");});});
+
+  /* the postcode as big as its column */
+  home.querySelectorAll(".pc").forEach((p)=>onFonts(()=>{p.style.fontSize="";const w=p.parentElement;const cs=getComputedStyle(p),room=w.clientWidth-(w.classList.contains("wrap")?parseFloat(getComputedStyle(w).paddingLeft)*2:0)-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),need=wide(p,p.textContent.trim())*parseFloat(cs.fontSize)/100;if(need>room)p.style.fontSize=(parseFloat(cs.fontSize)*room/need*.98).toFixed(1)+"px";}));
+  /* ---- what else there is: the site's own words, run on; an activity with a row of its own is not said twice ---- */
+  home.querySelectorAll("[data-runon]").forEach((el)=>{const own=(CONFIG.activityGroups||[]).map((a)=>String(a.activity).toLowerCase());
+    const ws=el.textContent.split(/\s*[,;]\s*/).map((w)=>w.trim().replace(/\.$/,"")).filter((w)=>w&&!/^(and |plus )?(more|others?|lots more)$/i.test(w)&&!own.includes(w.toLowerCase()));
+    if(!ws.length){const b=el.closest(".band");if(b)b.hidden=true;return;}
+    /* the square stays with the word before it, so no line starts with one */
+    el.innerHTML=ws.map((w,i)=>{const t=w.charAt(0).toUpperCase()+w.slice(1),k=t.lastIndexOf(" ")+1;return "<span>"+E(t.slice(0,k))+"<u>"+E(t.slice(k))+(i<ws.length-1?'<i aria-hidden="true"></i>':"")+"</u></span>";}).join(" ");});
+  /* one activity, a short page: the first five answers, the rest a press away */
+  if(/^solo/.test(document.documentElement.dataset.arrange||"")){const q=document.getElementById("faq"),all=q?[...q.querySelectorAll(":scope>details")]:[];
+    if(all.length>6){const rest=all.slice(5);rest.forEach((d)=>{d.hidden=true;});const p=document.createElement("p");p.className="actions";p.innerHTML='<button type="button" class="btn ghost">Show every answer</button>';q.after(p);
+      p.firstChild.addEventListener("click",()=>{rest.forEach((d)=>{d.hidden=false;});p.remove();const s=rest[0].querySelector("summary");if(s)s.focus({preventScroll:true});});}}
+
+  /* ---- the pictures: no picture twice in a set, none that the opening or a photograph band beside it already shows, and a count that fills the rows ---- */
+  {const file=(i)=>(i.getAttribute("src")||"").split("/").pop();
+    {const shown=new Set([...home.querySelectorAll(".hero .slide,.pband .ph-img img,.bill>img")].map(file)),free=[];home.querySelectorAll("[data-photos] img").forEach((i)=>{const s=file(i);if(!shown.has(s)&&!free.some((x)=>file(x)===s))free.push(i);});
+      home.querySelectorAll(".pband:not(:has(>.ph-img))").forEach((b)=>{if(free.length<4)return;const i=free.pop(),f=document.createElement("figure");f.className="ph-img";f.setAttribute("aria-hidden","true");f.appendChild(i.cloneNode());b.prepend(f);});}
+    const first=home.querySelector(".hero .slide"),bands=[...home.querySelectorAll(".pband .ph-img img,.bill>img")];const used=new Set([first,...bands].filter(Boolean).map(file));
+    home.querySelectorAll("[data-photos]").forEach((g)=>{const max=+g.dataset.photos,seen=new Set();let figs=[...g.querySelectorAll(":scope>figure")];
+      figs.forEach((f)=>{const s=file(f.querySelector("img"));if(seen.has(s)){f.remove();return;}seen.add(s);});figs=figs.filter((f)=>f.isConnected);
+      if("reel" in g.dataset){const A=(CONFIG.activityGroups||[]).filter((a)=>a.photo);const ph=A.map((a)=>{const b=document.createElement("button");b.type="button";b.className="st";b.dataset.go="book";b.dataset.act=a.key;b.innerHTML='<img src="'+E(a.photo)+'" alt="" loading="lazy" decoding="async"><span class="slab">'+E(a.name)+"</span>";return b;});
+        const mine=new Set(A.map((a)=>a.photo.split("/").pop()));figs.forEach((f)=>{if(mine.has(file(f.querySelector("img"))))f.remove();else f.className="st";});figs=figs.filter((f)=>f.isConnected);
+        const anchor=g.querySelector(":scope>figure");ph.forEach((b)=>g.insertBefore(b,anchor));figs.slice(Math.max(0,max-ph.length)).forEach((f)=>f.remove());
+        if(!g.querySelector(".st"))(g.closest(".band")||g).hidden=true;return;}
+      const fresh=figs.filter((f)=>!used.has(file(f.querySelector("img"))));const keep=(fresh.length>=3?fresh:figs.filter((f)=>file(f.querySelector("img"))!==file(first||f.querySelector("img")))).slice(0,max);
+      figs.forEach((f)=>{if(!keep.includes(f))f.remove();});g.dataset.n=keep.length;if(!keep.length)(g.closest("[data-wall-band]")||g).hidden=true;});}
+  /* the booking's activity tiles: a name never breaks inside a word, the longest word sets the size for all of them */
+  {const box=document.querySelector(".act-opts");if(box){const f=()=>{const b=[...box.querySelectorAll("b")];if(!b.length||!box.offsetWidth)return;box.style.setProperty("--ao","21px");
+      const m=Math.min(...b.map((x)=>100*x.clientWidth/Math.max(...x.textContent.trim().split(/\s+/).map((w)=>wide(x,w)))*.96));box.style.setProperty("--ao",Math.max(13,Math.min(21,m)).toFixed(1)+"px");};
+    onFonts(f);new MutationObserver(()=>requestAnimationFrame(f)).observe(document.body,{attributes:true,attributeFilter:["data-screen"]});}}
+})();
 /* ---- part: calculators.js ----
    The three small working calculators the proposal turns on:
      1. the membership sum on the Fares screen (pay on the day against

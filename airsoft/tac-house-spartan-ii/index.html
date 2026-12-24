@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html data-arrange="solo-b" lang="en-GB">
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
@@ -23,7 +23,8 @@
   --bg:#FFFDF8; --surface:#F5F2EB; --surface-2:#ECE7DC; --sunk:#F1EDE3;
   --line:#DCD6C8; --line-soft:#E9E4D9; --line-strong:#BDB5A4;
   --text:#1B1A17; --text-2:#3B3833; --text-3:#615C52;
-  --red:var(--brand-fill,#F0461A); --red-2:var(--brand-fill-2,#D63C12);
+  --cb-dim:0; --red:oklch(from var(--brand-fill,#F0461A) calc(l - var(--cb-dim)) c h);   /* your colour, a shade deeper only where small letters on it would be hard to read (--cb-dim, set by the script) */
+  --red-2:var(--brand-fill-2,#D63C12);
   --red-ink:var(--brand-ink,#B8330D); --red-hi:var(--brand-hi,#B8330D);
   --red-ghost:var(--brand-ghost,#FDE4DA); --on-red:#FFFFFF;
   --ph:#F0B15A; --ph-ghost:#3A2A12; --on-ph:#141312;
@@ -629,8 +630,6 @@ body.grade #app img:not(.brandmark):not(.foot-mark):not([class*=mark]):not(.hero
 /* the Example tag on a sample block: a small ink sticker, of a piece with the eyebrows */
 #app [data-ph]:not([data-ph-kind="photo"])>.phtag,#app .ex-tag{border-radius:999px;font-family:var(--ui);font-weight:800}
 body:not(.ph-on) #app [data-ph]:not([data-ph-kind="photo"])>.phtag,#app .ex-tag{background:var(--cb-ink);color:var(--cb-on-ink);box-shadow:0 0 0 1.5px var(--cb-on-ink);padding:2px 9px}
-/* on a phone the game days are a deck: one card on top, the rest stacked behind it; swipe it away or press Next */
-.deckbar{display:none}
 #app .datecards{grid-template-columns:minmax(0,1.25fr) repeat(2,minmax(0,1fr));gap:16px}
 #app .datecard{border:0;background:var(--cb-on-ink);color:var(--cb-ink);border-radius:var(--cb-r);padding:22px 22px 20px;box-shadow:0 2px 0 var(--line)}
 #app .datecard::before{display:none}
@@ -640,10 +639,6 @@ body:not(.ph-on) #app [data-ph]:not([data-ph-kind="photo"])>.phtag,#app .ex-tag{
 #app .datecard .dn{color:var(--cb-ink)}
 #app .datecard .dt,#app .datecard .dl{color:var(--text-2)}
 #app .datecard .btn{margin-top:auto;align-self:stretch}
-#app .datecard.next{background:var(--cb-a);color:var(--cb-on-a)}
-#app .datecard.next :is(.dd,.dm,.dn,.dt,.dl){color:var(--cb-on-a)}
-#app .datecard.next .eyebrow{background:var(--cb-zing);color:var(--cb-ink)}
-#app .datecard.next .btn.primary{background:var(--cb-on-a);color:var(--cb-a);border-color:var(--cb-on-a)}
 #app .datecard>:last-child:not(.btn){margin-bottom:0}
 /* a site that publishes opening days, not dated games: one full-width block of their own words, set big */
 #app .datecards:has(>.datecard.words){grid-template-columns:minmax(0,1fr)!important}
@@ -928,6 +923,24 @@ html.splat-done .hero .splat{animation:none}
   #app #pkgRows .ticket .pr{text-align:left}
   #app #pkgRows .ticket>.row>.stepper,#app #pkgRows .ticket>.row>.btn{justify-self:end}
 }
+/* ---- part: activities.css ----
+   The activity chooser (24 Dec): the booking's first question, the chips over a price list and over the dates.
+   Drawn by activities.js; only on a page whose business sells more than one activity. Colours are the template's own tokens. */
+.act-ask{margin:0 0 20px}
+.act-ask>.act-q{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.1;margin:0 0 12px;color:var(--text)}
+.act-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.act-opts button{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:76px;padding:13px 14px;text-align:left;border:2px solid var(--line-strong);border-radius:var(--btn-radius,8px);background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
+.act-opts button b{font-family:var(--display);font-weight:700;font-size:18px;line-height:1.1;overflow-wrap:anywhere}
+.act-opts button small{font-size:13px;line-height:1.3;color:var(--text-2)}
+.act-opts button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.act-opts button[aria-pressed="true"] small{color:var(--bg)}
+.act-opts button:focus-visible,.act-chips button:focus-visible{outline:3px solid var(--red-ink);outline-offset:2px}
+.act-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.act-chips button{min-height:44px;padding:9px 16px;border:2px solid currentColor;border-radius:var(--btn-radius,999px);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:15px;line-height:1.2;cursor:pointer}
+.act-chips button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.act-note{font-size:15px;color:var(--text-2);margin:14px 0 0}
+[data-act-off]{display:none!important}
+@container page (max-width:460px){.act-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* ---- part: tables.css ----
    Data furniture for the proposal and the back end: .tbl tables, .tblscroll,
    .codebox for a code sample and .checklist (.checklist.x for the crosses).
@@ -1018,16 +1031,6 @@ body[data-screen="back"] .deskbar{display:flex}
   #app :is(.swipe,.pricecards)>:is(article,figure){scroll-snap-align:start;min-width:0}
   #app .reel.swipe{grid-auto-columns:64%}
   #app .reel.swipe>figure{aspect-ratio:3/4}
-  #app .datecards.decked{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0;padding:0 14px 16px 0;isolation:isolate;touch-action:pan-y}
-  #app .datecards.decked::before,#app .datecards.decked::after{content:"";position:absolute;z-index:-1;border-radius:var(--cb-r);inset:16px 0 0 14px;background:var(--cb-zing);transform:rotate(2.5deg);transform-origin:0 0}
-  #app .datecards.decked::after{inset:8px 7px 8px 7px;background:var(--cb-a);transform:rotate(-1.5deg)}
-  #app .datecards.decked>article{grid-area:1/1;visibility:hidden;box-shadow:0 10px 24px -14px var(--cb-ink)}
-  #app .datecards.decked>article.is-top{visibility:visible}
-  .deckbar.on{display:flex;align-items:center;gap:12px;margin-top:18px}
-  .deckbar .deckn{font-family:var(--display);font-weight:700;font-size:22px;color:var(--cb-ink);min-width:3.2em;text-align:center}
-  .deckbar .btn{min-height:48px}
-  .deckbar [data-deck-prev]{font-size:22px;padding-inline:16px}
-  .deckbar [data-deck-next]{margin-left:auto}
   #head .headrow{min-height:60px}
   .headrow{gap:8px}
   .wide-only{display:none}
@@ -2000,6 +2003,476 @@ svg.cb-still,svg.cb-still *{animation:none!important}
 @keyframes cb-splat{0%{opacity:0;scale:.1}65%{opacity:1;scale:1.1}100%{opacity:1;scale:1}}
 @keyframes cb-turn{to{rotate:360deg}}
 @keyframes cb-float{to{translate:0 -10px;rotate:3deg}}
+/* ================= 24 Dec: the page put together four ways (arrangements.json) =================
+   Shared pieces first (the photograph slots, the drawn activity marks, the price row), then each opening and each way of showing dates and prices. */
+.cbpool[hidden]{display:none}
+[data-fill] img.cbimg{display:block;width:100%;height:100%;object-fit:cover}
+.ga{display:block;fill:currentColor;stroke:none;overflow:visible}
+.ga .ln{fill:none;stroke:currentColor}
+.actlist.mini{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;font-family:var(--ui);font-weight:700;font-size:15px;line-height:1.2}
+.actlist.mini>span{display:inline-block;padding:9px 14px;border-radius:999px;border:2px solid currentColor}
+.more-btn{margin-top:14px}
+.is-more{display:none!important}
+#app .foldline{margin-top:20px}
+/* chips over a list of prices or dates: a filled pill for the one you are on, readable on every band */
+#app .act-chips{gap:8px;margin:0 0 20px}
+#app .act-chips button{border-radius:var(--btn-radius,999px);border:2.5px solid currentColor;font-weight:800;font-size:15px;padding:9px 16px}
+#app .act-chips button[aria-pressed="true"]{background:var(--cb-ink);color:var(--cb-on-ink);border-color:var(--cb-ink)}
+#app .cb.ink .act-chips button[aria-pressed="true"]{background:var(--cb-zing);color:var(--cb-ink);border-color:var(--cb-zing)}
+#app .act-opts button{border:2.5px solid var(--cb-ink);border-radius:var(--card-radius,18px);background:var(--cb-on-ink);color:var(--cb-ink)}
+#app .act-opts button small{color:var(--text-2)}
+#app .act-opts button[aria-pressed="true"]{background:var(--cb-a);color:var(--cb-on-a);border-color:var(--cb-ink);box-shadow:4px 4px 0 var(--cb-ink)}
+#app .act-opts button[aria-pressed="true"] small{color:inherit}
+
+/* ---------- a price row: name and what is in it, the figure, Book ---------- */
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:10px;align-items:start;padding:16px 0;border-top:2.5px solid currentColor}
+.prow .pr-l{grid-row:1/3}
+.prow .pn{font-family:var(--ui);font-weight:800;font-size:19px;line-height:1.18;color:inherit;margin:0}
+.prow .pd{font-size:14.5px;line-height:1.4;margin:5px 0 0;color:inherit}
+.prow .pr-r{text-align:right;min-width:86px;max-width:150px;justify-self:end}
+.pv{font-family:var(--display);font-weight:700;font-size:38px;line-height:1;margin:0;color:inherit;white-space:nowrap}
+.pv .from{display:block;font-family:var(--ui);font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;line-height:1;margin:0 0 5px}
+.pv.ask{font-family:var(--ui);font-weight:800;font-size:16px;line-height:1.2;white-space:normal}
+.pu{font-size:13px;line-height:1.25;font-weight:600;margin:4px 0 0;color:inherit}
+.prows.lean .prow,.chap-cost.lean .prow,.pickcost.lean .prow{grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+:is(.prows,.chap-cost,.pickcost).lean .prow .pr-l{grid-row:auto}
+:is(.prows,.chap-cost,.pickcost).lean .prow>:is(.btn,a.btn){grid-column:3}
+.prow>.btn,.prow>a.btn{grid-column:2;justify-self:end;min-height:44px;min-width:86px;text-decoration:none}
+/* ---------- a date: the day as big as the block allows ---------- */
+#app .datecard .num{font-family:var(--display);font-weight:700;line-height:.86;letter-spacing:-.02em}
+#app .datecard .dp b{font-weight:800}
+
+/* ================= opening one: one ticket, the next date and the price on it ================= */
+.bookblock h2{font-size:clamp(38px,4.6cqi,64px)}
+.tkt{position:relative;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);background:var(--cb-on-ink);color:var(--cb-ink);border:3px solid var(--cb-ink);border-radius:var(--card-radius,28px);box-shadow:10px 10px 0 var(--cb-ink)}
+.tkt>div{padding:clamp(22px,3cqi,44px);min-width:0}
+.tkt-cost{border-left:3px dashed var(--cb-ink);position:relative}
+.tkt-cost::before,.tkt-cost::after{content:"";position:absolute;width:34px;height:20px;background:var(--cb-zing);border:3px solid var(--cb-ink);left:-19px;box-sizing:border-box}
+.tkt-cost::before{top:-3px;border-top:0;border-radius:0 0 20px 20px}
+.tkt-cost::after{bottom:-3px;border-bottom:0;border-radius:20px 20px 0 0}
+.cb.zing .tkt :is(h2,h3,p){color:var(--cb-ink)}
+.tkt-h{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(24px,2.4cqi,34px);line-height:1;margin:0 0 14px}
+.tkt .prow{border-top-color:var(--cb-ink)}
+.tkt .btn{background:transparent;color:var(--cb-ink);border-color:var(--cb-ink)}
+.nextdays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+#app .nextdays .datecard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-content:start;align-items:center;padding:14px;background:var(--cb-tint);box-shadow:none;border-radius:var(--card-radius,18px);margin:0;min-width:0}
+#app .nextdays .datecard :is(.eyebrow,.dl,.dp,.dt,.dn){display:none}
+#app .nextdays .datecard .dm{display:contents}
+#app .nextdays .datecard .num{grid-row:1/3;grid-column:1;font-size:44px;color:var(--cb-ink)}
+#app .nextdays .datecard .dd{grid-column:2;grid-row:1;font-family:var(--ui);font-weight:800;font-size:15px;line-height:1.1;margin:0;align-self:end;text-transform:none}
+#app .nextdays .datecard .mon{grid-column:2;grid-row:2;font-family:var(--ui);font-weight:600;font-size:14px;line-height:1.1;letter-spacing:0;align-self:start;text-transform:none}
+#app .nextdays .datecard .btn{grid-column:1/-1;margin-top:12px;min-height:44px}
+#app .nextdays .datecard.next{grid-column:1/-1;background:var(--cb-a);color:var(--cb-on-a);padding:20px;column-gap:18px;border-radius:var(--card-radius,20px)}
+#app .nextdays .datecard.next .num{font-size:clamp(104px,30cqi,150px);grid-row:1/5;color:var(--cb-on-a)}
+#app .nextdays .datecard.next :is(.dd,.mon,.dn,.dt,.dp){color:var(--cb-on-a);display:block;grid-column:2}
+#app .nextdays .datecard.next .dd{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(23px,7cqi,34px);line-height:1}
+#app .nextdays .datecard.next .mon{font-size:18px;font-weight:800;grid-row:auto}
+#app .nextdays .datecard.next :is(.dn,.dt){font-size:15px;line-height:1.35;margin:4px 0 0}
+#app .nextdays .datecard.next .dn:empty,#app .nextdays .datecard.next .dt:empty{display:none}
+#app .nextdays .datecard.next .dp{display:none}
+#app .nextdays .datecard.next .btn{background:var(--cb-on-a);color:var(--cb-a);border-color:var(--cb-on-a);min-height:54px;font-size:17px;margin-top:18px}
+#app .nextdays .datecard.words{display:block;padding:24px}
+#app .nextdays .datecard.words .dates-words{font-size:clamp(28px,8cqi,44px);max-width:none}
+#app .nextdays .datecard.words .btn{width:100%}
+#app .nextdays:has(>article ~ article):not(:has(>article ~ article ~ article))>article{grid-column:1/-1}
+.shot>img.cbimg{height:116%}
+.crew.accent .words h2{color:inherit}
+.crew.accent .mosart{background:var(--cb-ink)!important}
+.crew.accent .mosart .pb{background:var(--cb-deep)!important}
+.crew .mosaic[data-n="0"] .mosart{display:block}
+/* the drawn picture stands once: a page already showing it in the band above gives this band to the words */
+section:not(:has(.shot>img)) .shotart ~ .crew:has(.mosaic[data-n="0"]){grid-template-columns:minmax(0,1fr)}
+section:not(:has(.shot>img)) .shotart ~ .crew .mosaic[data-n="0"]{display:none}
+
+/* ================= opening two: the whole screen is your colour, your name fills it, one photograph is pinned on ================= */
+.hero.hb{display:block;background:var(--cb-a);color:var(--cb-on-a);min-height:0}
+.hb-bar{display:none}
+.hb-dots{position:absolute;right:0;top:0;width:min(62%,640px);height:58%;z-index:0;opacity:.5;background:radial-gradient(circle,var(--cb-dot,color-mix(in oklab,var(--cb-deep) 30%,transparent)) 0 3px,transparent 3.6px) 0 0/16px 16px;-webkit-mask:linear-gradient(215deg,#000,transparent 72%);mask:linear-gradient(215deg,#000,transparent 72%)}
+.hb-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-rows:1fr auto;column-gap:clamp(28px,4cqi,64px);min-height:min(calc(100svh - var(--cb-head) - var(--bar-h,0px)),860px);padding-block:clamp(28px,4svh,56px)}
+.hb-name{align-self:center;min-width:0;position:relative;z-index:2}
+.hb .go{position:relative;z-index:2}
+.hb .kicker{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 14px;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cb-on-a)}
+.hb .kicker span+span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:14px;vertical-align:.12em}
+.hero.hb h1{font-size:clamp(64px,11cqi,150px);line-height:.86;padding-top:0}
+.hero.hb h1 .w{display:block;white-space:nowrap;line-height:.9;width:max-content}
+.hero.hb h1 br{display:none}
+.hero.hb h1 em{display:block;width:fit-content;margin-top:16px;max-width:30ch}
+.door *,.tile1 *,.hb h1 :is(.w,em),#app .datecard .num{pointer-events:none}
+.cs-pic,.prints figure,.hb .pincard{overflow:hidden}
+.hb-pin{position:relative;grid-column:2;grid-row:1/3;align-self:stretch;min-height:340px}
+.hb-pin::before{content:"";position:absolute;left:0;right:-60vw;top:36%;height:26%;background:var(--cb-zing);transform:rotate(-7deg)}
+.hb .pincard{position:absolute;inset:9% 2% 11% 0;margin:0;background:var(--cb-on-ink);padding:12px 12px 44px;border:3px solid var(--cb-ink);box-shadow:10px 10px 0 var(--cb-ink);transform:rotate(3.5deg)}
+.pincard>img.cbimg{position:relative;z-index:1}
+.pinart{position:relative;overflow:hidden;width:100%;height:100%;background:var(--cb-deep)}
+.pinart .pb{position:absolute;left:-12%;right:-12%;top:58%;height:24%;background:var(--cb-a);rotate:-8deg}
+.pinart .art{position:absolute;inset:7%;width:86%;height:86%}
+[data-fill]:has(>img.cbimg) .pinart{display:none}
+.stickers.pinned{position:absolute;inset:auto auto 4% -4%;z-index:3;align-items:flex-start;gap:12px}
+.stickers.pinned .stk:nth-child(1){transform:rotate(-5deg);background:var(--cb-zing);color:var(--cb-ink)}
+.hb .go{display:flex;flex-wrap:wrap;gap:12px;align-self:end}
+.hb .btn.primary{background:var(--cb-on-a);color:var(--cb-a);border-color:var(--cb-on-a)}
+.hb .btn.ghost,.hb .btn.ghost:hover{background:transparent;border-color:var(--cb-on-a);color:var(--cb-on-a)}
+/* the dates as strips the width of the screen */
+.stripband{padding-bottom:clamp(36px,5cqi,64px)}
+.strips{margin-top:clamp(18px,2.4cqi,30px)}
+#app .strips .datecard{position:relative;display:grid;grid-template-columns:clamp(96px,17cqi,220px) minmax(0,1fr) auto;column-gap:clamp(12px,3cqi,48px);align-items:center;border-radius:0;box-shadow:none;margin:0;padding:18px max(clamp(16px,4vw,40px),calc((100% - 1160px)/2 + 40px));min-height:132px;background:var(--cb-ink);color:var(--cb-on-ink)}
+#app .strips .datecard :is(.dd,.dm,.dn,.dt,.dl,.dp,.num,.mon){color:inherit}
+#app .strips .datecard .eyebrow,#app .strips .datecard .dl{display:none}
+#app .strips .datecard .dm{display:contents}
+#app .strips .datecard .num{grid-column:1;grid-row:1/5;font-size:clamp(92px,13cqi,168px)}
+#app .strips .datecard .dd{grid-column:2;grid-row:1;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(22px,3.6cqi,46px);line-height:1;margin:0;align-self:end}
+#app .strips .datecard .mon{grid-column:2;grid-row:2;font-family:var(--ui);font-weight:800;font-size:clamp(16px,1.7cqi,21px);letter-spacing:0;text-transform:none;line-height:1.2}
+#app .strips .datecard :is(.dn,.dt){grid-column:2;font-size:14.5px;line-height:1.35;margin:2px 0 0}
+#app .strips .datecard .dp{grid-column:3;grid-row:1/3;text-align:right;margin:0;align-self:end;font-size:13px;line-height:1.2;font-weight:600}
+#app .strips .datecard .dp b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(28px,3.4cqi,46px);line-height:1;white-space:nowrap}
+#app .strips .datecard .dp .from{display:block;font-family:var(--ui);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+#app .strips .datecard .btn{grid-column:3;grid-row:3/5;align-self:start;justify-self:end;margin:8px 0 0;min-width:104px;min-height:48px;background:var(--cb-zing);color:var(--cb-ink);border-color:var(--cb-zing)}
+#app .strips .datecard:nth-of-type(3n+2){background:var(--cb-zing);color:var(--cb-ink)}
+#app .strips .datecard:nth-of-type(3n+2) .btn{background:var(--cb-ink);color:var(--cb-on-ink);border-color:var(--cb-ink)}
+#app .strips .datecard:nth-of-type(3n+3){background:var(--cb-a);color:var(--cb-on-a)}
+#app .strips .datecard:nth-of-type(3n+3) .btn{background:var(--cb-on-a);color:var(--cb-a);border-color:var(--cb-on-a)}
+#app .strips .datecard.words{grid-template-columns:minmax(0,1fr) auto;padding-block:30px}
+#app .strips .datecard.words .dates-words{grid-column:1;color:inherit;font-size:clamp(28px,4.4cqi,60px)}
+#app .strips .datecard.words .btn{grid-column:2;grid-row:1/3;align-self:center;margin:0}
+/* prices as tags */
+.ptags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(20px,2.6cqi,34px)}
+.ptags[data-n="1"]{grid-template-columns:minmax(0,1fr)}.ptags[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.ptags:is([data-n="3"],[data-n="5"],[data-n="6"],[data-n="9"]){grid-template-columns:repeat(3,minmax(0,1fr))}
+.ptag{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:26px 18px 18px;border-radius:var(--card-radius,20px);border:2.5px solid var(--cb-ink);background:var(--cb-on-ink);color:var(--cb-ink);box-shadow:5px 5px 0 var(--cb-ink);min-width:0}
+.ptag::before{content:"";position:absolute;top:14px;right:14px;width:16px;height:16px;border-radius:50%;border:2.5px solid var(--cb-ink);background:var(--cb-tint)}
+.cb.tint .ptag p{color:inherit}
+.ptag .pv{font-size:clamp(46px,5cqi,68px)}
+.ptag .pv.ask{font-size:22px;padding-right:20px}
+.ptag .pn{font-weight:800;font-size:18px;line-height:1.15;margin:14px 0 0}
+.ptag .pd{font-size:14px;margin:6px 0 0;line-height:1.35}
+.ptag .btn{margin-top:auto;width:100%;min-height:46px;background:var(--cb-ink);color:var(--cb-on-ink);border-color:var(--cb-ink);text-decoration:none}
+.ptag :is(.pn,.pd):has(+.btn),.ptag :is(.pn,.pd):has(+a.btn){margin-bottom:16px}
+.ptag:nth-child(4n+1){background:var(--cb-a);color:var(--cb-on-a)}
+.ptag:nth-child(4n+1) .btn{background:var(--cb-on-a);color:var(--cb-a);border-color:var(--cb-on-a)}
+.ptag:nth-child(4n+4){background:var(--cb-zing)}
+/* the photographs, printed and pinned up at angles */
+.printwall{overflow:clip}
+.prints{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;margin-top:clamp(22px,3cqi,40px)}
+.prints:not(:has(img)){display:none}
+.prints figure{position:relative;margin:0 -6px;grid-column:span 4;background:var(--cb-on-ink);padding:10px 10px 34px;border:2.5px solid var(--cb-ink);box-shadow:6px 6px 0 var(--cb-ink)}
+.prints figure img.cbimg{aspect-ratio:4/3;height:auto}
+.prints figure:nth-child(1){transform:rotate(-3deg)}
+.prints figure:nth-child(2){transform:rotate(2.4deg) translateY(16px);z-index:1}
+.prints figure:nth-child(3){transform:rotate(-1.6deg) translateY(-4px)}
+.prints figure:nth-child(4){transform:rotate(2.8deg)}
+.prints figure:nth-child(5){transform:rotate(-2.4deg) translateY(14px);z-index:1}
+.prints figure:nth-child(6){transform:rotate(1.8deg)}
+.prints[data-n="1"] figure{grid-column:3/11}
+.prints:is([data-n="2"],[data-n="4"]) figure{grid-column:span 6}
+.prints[data-n="5"] figure:nth-child(-n+2){grid-column:span 6}
+.pw-line{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(22px,2.8cqi,40px);line-height:1.02;margin:clamp(38px,4cqi,56px) 0 0;max-width:26ch;text-wrap:balance}
+.prints:not(:has(img)) + .pw-line{margin-top:20px;font-size:clamp(32px,4.8cqi,72px)}
+/* groups in one bright band */
+.crowd .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4cqi,64px);align-items:end}
+.crowd .lede{margin-top:16px}
+.crowd .also-h{margin-bottom:10px}
+.crowd .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.also-h{font-weight:800;font-size:15px;line-height:1.3;margin:0}
+.also-h:has(+.actlist:empty),.actlist:empty{display:none}
+
+/* ================= opening three: two doors ================= */
+.hero.hd{min-height:0;display:block;background:var(--cb-ink);color:var(--cb-on-ink)}
+.hd-pic{position:absolute;inset:0 0 0 44%;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);background:var(--cb-deep)}
+.hd-pic .art{inset:4% 2% 4% auto;width:auto;height:92%;aspect-ratio:1}
+.hd .wrap{position:relative;z-index:1}
+.hd-copy{width:45%;min-height:clamp(170px,26svh,280px);padding-block:22px;display:flex;flex-direction:column;justify-content:center}
+.hero.hd h1{color:var(--cb-on-ink);font-size:clamp(40px,4.8cqi,78px)}
+.hero.hd h1 em{background:none;color:var(--cb-zing);padding:0;margin-top:12px;font-size:clamp(17px,1.7cqi,23px);transform:none;animation:none}
+.doors{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.door{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;min-height:clamp(310px,52svh,540px);padding:clamp(22px,3cqi,44px);text-align:left;color:var(--cb-on-a);background:var(--cb-a);border:0;border-radius:0;font:inherit;cursor:pointer;isolation:isolate}
+.door:nth-child(3n+2){background:var(--cb-zing);color:var(--cb-ink)}
+.door:nth-child(3n+3){background:var(--cb-deep);color:var(--cb-on-ink)}
+.door>.ga{position:absolute;z-index:-1;right:-9%;top:-7%;width:66%;height:auto;aspect-ratio:1;color:color-mix(in oklab,currentColor 20%,transparent);transition:transform .5s var(--cb-bounce)}
+.door-pic{position:relative;flex:1 1 180px;min-height:160px;overflow:hidden;margin:calc(-1*clamp(22px,3cqi,44px)) calc(-1*clamp(22px,3cqi,44px)) 4px}
+.door-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.door:has(.door-pic)>.ga{display:none}
+.door-txt{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;width:100%}
+.door-name{display:block;max-width:100%;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(40px,5.2cqi,84px);line-height:.92;letter-spacing:-.005em}
+.door-price{font-size:17px;font-weight:600;line-height:1.25}
+.door-price b{font-weight:800;font-size:25px}
+.door-next{font-weight:700;font-size:16px;line-height:1.25;padding-left:20px;position:relative}
+.door-next::before{content:"";position:absolute;left:0;top:.35em;width:11px;height:11px;border-radius:50%;background:currentColor}
+.door-go{align-self:flex-start;display:grid;place-items:center;min-width:150px;min-height:56px;padding:0 26px;border-radius:999px;font-weight:800;font-size:18px;background:var(--cb-on-a);color:var(--cb-a);transition:transform .3s var(--cb-bounce)}
+.door:nth-child(3n+2) .door-go{background:var(--cb-ink);color:var(--cb-on-ink)}
+.door:nth-child(3n+3) .door-go{background:var(--cb-zing);color:var(--cb-ink)}
+.door:focus-visible,.tile1:focus-visible{outline:4px solid var(--cb-on-ink);outline-offset:-8px}
+@media (hover:hover){.door:hover .door-go{transform:scale(1.07)}.door:hover>.ga{transform:rotate(8deg) scale(1.06)}}
+/* the chapters */
+.chapwrap{background:var(--cb-ink)}
+.chapwrap>.act-words{margin:0;padding:20px clamp(16px,4vw,40px);text-align:center;color:var(--cb-zing);font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(18px,2cqi,28px);line-height:1.1}
+.chap{background:var(--cb-a);color:var(--cb-on-a)}
+.chap:nth-child(3n+2){background:var(--cb-zing);color:var(--cb-ink)}
+.chap:nth-child(3n+3){background:var(--cb-deep);color:var(--cb-on-ink)}
+.chap :is(h2,h3,p){color:inherit}
+.chap-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto 1fr;gap:22px clamp(28px,5cqi,80px);padding-block:clamp(36px,5cqi,76px)}
+.chap-head{grid-column:1;position:relative;min-width:0}
+.chap-head .ga{width:74px;height:74px;margin-bottom:12px}
+.chap-head h2{font-size:clamp(42px,5.4cqi,82px)}
+.chap-ages{display:table;margin:12px 0 0;padding:7px 14px;border-radius:999px;border:2.5px solid currentColor;font-weight:800;font-size:15px;line-height:1.2}
+.chap-when{grid-column:1}
+.chap-when:empty{display:none}
+.chap-cost{grid-column:2;grid-row:1/3;align-self:start;border-bottom:2.5px solid currentColor}
+.chap-cost:not(:has(.prow)){display:none}
+.chap .prow>.btn{background:var(--cb-on-a);color:var(--cb-a);border-color:var(--cb-on-a)}
+.chap:nth-child(3n+2) .prow>.btn{background:var(--cb-ink);color:var(--cb-on-ink);border-color:var(--cb-ink)}
+.chap:nth-child(3n+3) .prow>.btn{background:var(--cb-zing);color:var(--cb-ink);border-color:var(--cb-zing)}
+.chap .more-btn{background:transparent;border-color:currentColor;color:inherit;margin:14px 0 16px}
+#app .chap .datecard{display:grid;grid-template-columns:clamp(78px,8.4cqi,112px) minmax(0,1fr) auto;column-gap:16px;align-items:center;margin:0;padding:18px;border-radius:var(--card-radius,22px);border:3px solid var(--cb-ink);box-shadow:6px 6px 0 var(--cb-ink);background:var(--cb-on-ink);color:var(--cb-ink)}
+#app .chap .datecard :is(.dd,.num,.mon,.dt,.dm){color:var(--cb-ink)}
+#app .chap .datecard :is(.eyebrow,.dn,.dl,.dp){display:none}
+#app .chap .datecard .dm{display:contents}
+#app .chap .datecard .num{grid-column:1;grid-row:1/4;font-size:clamp(64px,7cqi,92px)}
+#app .chap .datecard .dd{grid-column:2;grid-row:1;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(20px,2cqi,27px);line-height:1;margin:0;align-self:end}
+#app .chap .datecard .mon{grid-column:2;grid-row:2;font-family:var(--ui);font-weight:700;font-size:16px;letter-spacing:0;text-transform:none;line-height:1.2;align-self:start}
+#app .chap .datecard .dt{grid-column:2;font-size:14px;margin:2px 0 0}
+#app .chap .datecard .btn{grid-column:3;grid-row:1/4;align-self:center;margin:0;min-height:50px;background:var(--cb-ink);color:var(--cb-on-ink);border-color:var(--cb-ink)}
+/* a day to agree: a calendar leaf stands where the number would */
+#app .chap .datecard.anyday::before{content:"";display:block;position:static;grid-column:1;grid-row:1/4;width:58px;height:58px;border:3px solid var(--cb-ink);border-radius:12px;background:radial-gradient(circle at 50% 50%,var(--cb-ink) 0 3px,transparent 3.6px) 0 18px/33.33% 11px repeat,linear-gradient(var(--cb-ink) 0 15px,transparent 15px);background-repeat:repeat,no-repeat;background-clip:padding-box}
+#app .chap .datecard.anyday :is(.dd,.mon){grid-column:2}
+.moredays{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.moredays button{min-height:46px;padding:9px 16px;border-radius:var(--btn-radius,999px);border:2.5px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.alldates{text-align:center}
+#app .alldates .foldline{margin:0;justify-content:center}
+.alldates .board{text-align:left}
+#app .alldates.band.tight{padding-block:26px}
+/* the photographs in one row */
+.filmrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0}
+.filmrow figure{margin:0;overflow:hidden;height:clamp(300px,34cqi,480px)}
+.film:not(:has(img)){display:none}
+
+/* ================= opening four: the sticker wall ================= */
+.hero.hm{display:block;min-height:0;background:var(--cb-tint);color:var(--cb-ink)}
+.hm .wrap{padding-block:clamp(20px,2.6cqi,34px) clamp(28px,3cqi,44px)}
+.hm-top{margin-bottom:clamp(16px,2cqi,26px)}
+.hero.hm h1{color:var(--cb-ink);font-size:clamp(44px,6.2cqi,92px);line-height:.88}
+.hero.hm h1 em{margin-top:10px}
+.stwall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(clamp(170px,22svh,220px),auto);gap:14px}
+.tile1{--c:var(--cb-on-ink);--k:var(--cb-ink);position:relative;overflow:hidden;grid-column:span var(--dc,4);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;min-width:0;margin:0;padding:18px;text-align:left;border:3px solid var(--cb-ink);border-radius:26px;background:var(--c);color:var(--k);box-shadow:5px 5px 0 var(--cb-ink);font:inherit;cursor:pointer;isolation:isolate;order:2}
+.tile1:nth-child(1){--c:var(--cb-a);--k:var(--cb-on-a);order:0}
+.tile1.t-photo{order:1;padding:0;background:var(--cb-deep);cursor:default}
+.tile1.t-photo img.cbimg{position:absolute;inset:0}
+.tile1.t-photo:not(:has(img)){display:none}
+.tile1:nth-child(2){--c:var(--cb-zing)}
+.tile1:nth-child(3){--c:var(--cb-ink);--k:var(--cb-on-ink)}
+.tile1:nth-child(4){--c:var(--cb-on-ink)}
+.tile1:nth-child(5){--c:var(--cb-a);--k:var(--cb-on-a)}
+.tile1:nth-child(6){--c:var(--cb-deep);--k:var(--cb-on-ink)}
+.tile1:nth-child(7){--c:var(--cb-zing)}
+.tile1:nth-child(8){--c:var(--cb-on-ink)}
+.tile1>.ga{position:absolute;z-index:-1;right:-14px;top:-16px;width:auto;height:min(78%,150px);aspect-ratio:1;color:color-mix(in oklab,var(--k) 18%,transparent);transition:transform .45s var(--cb-bounce)}
+.tile1:nth-child(1)>.ga{height:min(120%,230px)}
+.t-pic{flex:1 1 84px;min-height:84px;align-self:stretch;margin:-18px -18px 4px;overflow:hidden;position:relative}
+.t-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;display:block}
+.tile1:has(.t-pic)>.ga{display:none}
+.t-name{display:block;max-width:100%;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(20px,2.3cqi,32px);line-height:.98}
+.tile1:nth-child(1) .t-name{font-size:clamp(34px,4.2cqi,62px)}
+.t-price{font-weight:800;font-size:16.5px;line-height:1.2}
+.t-price small{font-weight:600;font-size:13px}
+@media (hover:hover){.tile1:not(.t-photo){transition:transform .25s var(--cb-bounce),box-shadow .25s}.tile1:not(.t-photo):hover{transform:translate(-2px,-4px) rotate(-.8deg);box-shadow:8px 10px 0 var(--cb-ink)}.tile1:hover>.ga{transform:rotate(10deg) scale(1.08)}}
+.also{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px}
+.also .actlist{display:flex;flex-wrap:wrap;gap:8px;margin:0;font-family:var(--ui);font-weight:700;font-size:14.5px;line-height:1.2;color:var(--cb-ink)}
+.also .actlist>span{padding:8px 13px;border-radius:999px;border:2px solid var(--cb-ink)}
+.also:has(.actlist:empty){display:none}
+/* dates and prices behind the chips */
+.pickpanel{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0 clamp(24px,4cqi,64px);align-items:start}
+
+.pickpanel .act-chips{grid-column:1/-1;order:-1}
+.pickdate{order:0}
+.pickcost{order:1;border-bottom:2.5px solid var(--cb-ghost)}
+.pickmenu .prow{border-top-color:var(--cb-ghost)}
+.pickmenu .prow .pv{color:var(--cb-zing)}
+.pickmenu .prow>.btn{background:var(--cb-zing);color:var(--cb-ink);border-color:var(--cb-zing)}
+#app .pickdate .datecard{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:center;margin:0 0 18px;padding:22px;border-radius:var(--card-radius,24px);box-shadow:none;background:var(--cb-a);color:var(--cb-on-a)}
+#app .pickdate .datecard :is(.dd,.num,.mon,.dt,.dm,.dn){color:var(--cb-on-a)}
+#app .pickdate .datecard :is(.dl,.dp,.eyebrow){display:none}
+#app .pickdate .datecard .dm{display:contents}
+#app .pickdate .datecard .num{grid-column:1;grid-row:1/5;font-size:clamp(88px,10cqi,132px)}
+#app .pickdate .datecard .dd{grid-column:2;grid-row:1;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(25px,2.7cqi,38px);line-height:1;margin:0;align-self:end}
+#app .pickdate .datecard .mon{grid-column:2;grid-row:2;font-family:var(--ui);font-weight:800;font-size:18px;letter-spacing:0;text-transform:none;line-height:1.2}
+#app .pickdate .datecard :is(.dn,.dt){grid-column:2;font-size:15px;margin:4px 0 0;line-height:1.35}
+#app .pickdate .datecard .btn{grid-column:1/-1;margin-top:18px;min-height:54px;font-size:17px;background:var(--cb-on-a);color:var(--cb-a);border-color:var(--cb-on-a)}
+#app .pickdate .datecard.anyday{grid-template-columns:minmax(0,1fr)}
+#app .pickdate .datecard.anyday :is(.dd,.mon,.dn){grid-column:1}
+.pickpanel>.act-words{grid-column:1/-1;order:-2;font-weight:700;font-size:17px;line-height:1.4;margin:0 0 16px;color:var(--cb-on-ink)}
+/* groups: one photograph and a block over its foot */
+.crewshot{position:relative;overflow:clip;padding-bottom:clamp(36px,5cqi,64px)}
+.cs-pic{height:clamp(300px,54svh,560px);background:var(--cb-deep)}
+.crewshot:not(:has(.cs-pic img)) .cs-pic{height:64px;background:none}
+.cs-card{position:relative;margin-top:-72px;max-width:720px;background:var(--cb-a);color:var(--cb-on-a);border:3px solid var(--cb-ink);border-radius:var(--card-radius,28px);box-shadow:9px 9px 0 var(--cb-ink);padding:clamp(24px,3.4cqi,48px)}
+.crewshot:not(:has(.cs-pic img)) .cs-card{margin-top:0;max-width:none}
+.cb .cs-card :is(h2,p){color:inherit}
+.cs-card .lede{margin-top:14px}
+.cs-card .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.cs-card .btn.primary{background:var(--cb-on-a);color:var(--cb-a);border-color:var(--cb-on-a)}
+.cs-card .btn.ghost,.cs-card .btn.ghost:hover{background:transparent;color:inherit;border-color:currentColor}
+
+/* ---------- the finish: questions beside the way there ---------- */
+.finrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,4cqi,64px);align-items:start}
+.finish h2{margin-bottom:22px}
+.herebox{background:var(--cb-deep);color:var(--cb-on-ink);border-radius:var(--card-radius,28px);padding:clamp(24px,3cqi,40px)}
+.herebox .eyebrow{background:var(--cb-zing);color:var(--cb-ink)}
+.herebox .addr{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(28px,3cqi,44px);line-height:.98;margin:18px 0 22px;color:inherit}
+.herebox .addr span{display:block}
+.herebox .how{display:flex;flex-direction:column;gap:10px}
+.herebox .btn{width:100%;text-decoration:none}
+.herebox .btn.primary{background:var(--cb-zing);color:var(--cb-ink);border-color:var(--cb-zing)}
+.herebox .btn.ghost,.herebox .btn.ghost:hover{background:transparent;color:inherit;border-color:currentColor}
+/* the second one-activity page closes on ink, its questions as ruled lines */
+[data-arrange="solo-b"] .finish{background:var(--cb-ink);color:var(--cb-on-ink)}
+[data-arrange="solo-b"] .finish h2{color:var(--cb-zing)}
+#app[class],[data-arrange="solo-b"] #app .finish .faq{gap:0}
+[data-arrange="solo-b"] #app .finish .faq details{background:transparent;border-radius:0;box-shadow:none;border-top:2px solid var(--cb-ghost)}
+[data-arrange="solo-b"] #app .finish .faq :is(summary,.ans){color:var(--cb-on-ink);padding-left:0}
+[data-arrange="solo-b"] #app .finish .faq summary::after{background:var(--cb-zing);color:var(--cb-ink)}
+[data-arrange="solo-b"] .finish .more-btn{color:var(--cb-on-ink);border-color:var(--cb-on-ink)}
+[data-arrange="solo-b"] .finish .herebox{background:var(--cb-zing);color:var(--cb-ink)}
+[data-arrange="solo-b"] .finish .herebox .eyebrow{background:var(--cb-ink);color:var(--cb-on-ink)}
+[data-arrange="solo-b"] .finish .herebox .btn.primary{background:var(--cb-ink);color:var(--cb-on-ink);border-color:var(--cb-ink)}
+
+/* an offer in the opening sits on a card of its own */
+.slab .offhero .btn.primary{background:var(--cb-a);color:var(--cb-on-a);border-color:var(--cb-a)}
+.hero:is(.hb,.hd,.hm)>.offbackdrop{display:none}
+.hero:is(.hb,.hd,.hm)[data-offer="takeover"] .blk>:is(h1,.hb-name){display:none!important}
+.hero:is(.hb,.hd,.hm,:has(.slab))[data-offer] .blk .offhero{color:var(--cb-ink);--text:var(--cb-ink);--off-panel:var(--cb-on-ink);max-width:100%}
+.hero:is(.hb,.hd,.hm,:has(.slab)) .offhero.off-takeover{position:relative;z-index:3;background:var(--cb-on-ink);border:3px solid var(--cb-ink);border-radius:var(--card-radius,26px);box-shadow:7px 7px 0 var(--cb-ink);padding:clamp(18px,2.6cqi,36px)}
+.hero:is(.hb,.hd,.hm,:has(.slab)) .offhero.off-takeover *{text-shadow:none}
+.hero:is(.hb,.hd,.hm,:has(.slab)) .off-takeover .offname{font-size:clamp(32px,4.4cqi,64px)}
+.hero.hb[data-offer] .offhero{grid-column:1;align-self:center;justify-self:start;z-index:3}
+.hero.hd[data-offer] .hd-copy{width:min(100%,620px)}
+.hero.hd[data-offer] .hd-pic{left:52%}
+@container page (min-width:961px){
+  .prow{grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+  .prow .pr-l{grid-row:auto}
+  .prow>.btn,.prow>a.btn{grid-column:3}
+  .tile1:nth-child(1){min-height:min(250px,31svh)}
+  /* the lead sticker is wide enough to stand its picture beside its words */
+  .tile1:nth-child(1) .t-pic{position:absolute;z-index:-1;inset:0 0 0 52%;margin:0;min-height:0;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+  .tile1:nth-child(1):has(.t-pic) :is(.t-name,.t-price){max-width:52%}
+  .hero.hm h1{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+  .hero.hm h1 br{display:none}
+  .hero.hm h1 em{flex:0 1 auto;max-width:min(24ch,100%);margin:0}
+  /* wide, the drawn mark stands behind the prices, so a chapter with one price is as full as one with six */
+  .chap{position:relative;overflow:clip}
+  .chap-in{position:relative;z-index:1}
+  .chap-head{position:static}
+  .chap-head .ga{position:absolute;z-index:-1;margin:0;width:auto;height:min(118%,480px);aspect-ratio:1;right:2%;top:50%;transform:translateY(-50%);color:color-mix(in oklab,currentColor 13%,transparent)}
+  :is(.shot,.shotart) .big{font-size:clamp(52px,8.6cqi,116px)}
+  :is(.shot,.shotart) .wrap{padding-bottom:44px}
+}
+.pickmenu .sechead{grid-template-columns:minmax(0,1fr)}
+@container page (max-width:960px){
+  .tkt,.crowd .wrap,.finrow,.pickpanel,.chap-in{grid-template-columns:minmax(0,1fr)}
+  .chap-in>*{grid-column:1!important;grid-row:auto!important}
+  .tkt-cost{border-left:0;border-top:3px dashed var(--cb-ink)}
+  .tkt-cost::before,.tkt-cost::after{width:20px;height:34px;top:-19px;bottom:auto;border:3px solid var(--cb-ink)}
+  .tkt-cost::before{left:-3px;border-left:0;border-radius:0 20px 20px 0}
+  .tkt-cost::after{left:auto;right:-3px;border-right:0;border-radius:20px 0 0 20px}
+  .prints figure{grid-column:span 6!important}
+  .prints[data-n="1"] figure,.prints:is([data-n="3"],[data-n="5"]) figure:first-child{grid-column:1/-1!important}
+  .ptags,.ptags[data-n]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ptags[data-n="1"]{grid-template-columns:minmax(0,1fr)}
+  .ptag.is-last{grid-column:1/-1}
+}
+@container page (max-width:460px){.act-opts button:last-child:nth-child(odd){grid-column:1/-1}}
+@container page (max-width:640px){
+  .hero.hd[data-offer] .hd-pic{display:none}
+  .hero.hb .offhero{margin-bottom:18px}
+  #app :is(.stripband,.tagsband,.printwall,.crowd,.bookblock,.pickmenu,.finish).band{padding-block:42px}
+  .prow{padding:13px 0;row-gap:8px}
+  .prow .pv{font-size:34px}
+  .prow .pn{font-size:18px}
+  .tkt{border-radius:var(--card-radius,24px);box-shadow:6px 6px 0 var(--cb-ink)}
+  .tkt>div{padding:20px 18px}
+  .hero.hb{min-height:0}
+  .hb-in{display:flex;flex-direction:column;min-height:max(calc(100svh - 106px),560px);padding-block:20px 18px;gap:0}
+  .hb-name{align-self:stretch}
+  .hb .kicker{margin-bottom:10px;font-size:12px}
+  .hero.hb h1 em{margin-top:12px;font-size:clamp(17px,4.9cqi,21px)}
+  .hb-pin::before{left:-30vw}
+  .hb-pin{flex:1 1 220px;min-height:220px;margin:16px 0 20px}
+  .hb .pincard{inset:4px -8px 8px 17%;padding:8px 8px 26px;box-shadow:6px 6px 0 var(--cb-ink)}
+  .stickers.pinned{inset:auto auto 12px 0;right:auto;flex-direction:column;top:auto}
+  .hb .go{align-self:stretch}
+  .hb .go .btn{flex:1 1 0;min-width:0;padding-inline:12px;font-size:15px}
+  .hb .go .btn.primary{flex-grow:1.7}
+  #app .strips .datecard{padding-inline:16px;grid-template-columns:104px minmax(0,1fr) auto;column-gap:10px}
+  #app .strips .datecard .num{font-size:88px}
+  .ptags{gap:12px}
+  .ptag{padding:24px 14px 14px}
+  .ptag .pn{font-size:16.5px}
+  .prints figure{padding:7px 7px 24px;margin:0 -4px}
+  .printwall h2{margin-bottom:0}
+  .hd-copy{width:55%;min-height:clamp(170px,23svh,210px);padding-block:18px}
+  .hd-pic{inset:0 0 0 52%}
+  .hero.hd h1{font-size:clamp(34px,10.6cqi,46px)}
+  .hero.hd h1 em{max-width:46cqi;font-size:16px;line-height:1.25;margin-top:9px}
+  .doors{grid-auto-flow:row;grid-auto-columns:auto}
+  .door{min-height:clamp(200px,29svh,260px);padding:20px 16px;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:12px}
+  .doors:has(>.door:nth-child(3)) .door{min-height:clamp(176px,22.5svh,210px)}
+  .door>.ga{right:0;top:-20px;width:auto;height:calc(100% + 20px)}
+  .door-txt{flex:1;width:auto;gap:5px}
+  .door-name{font-size:clamp(38px,12.4cqi,54px)}
+  .door-price b{font-size:21px}.door-price{font-size:15px}
+  .door-go{flex:none;min-width:0;width:74px;height:74px;min-height:0;padding:0;font-size:16.5px;border-radius:50%;align-self:flex-end}
+  .door-pic{position:absolute;z-index:-1;inset:0 0 0 56%;margin:0;min-height:0;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
+  .door:has(.door-pic) .door-txt{max-width:54%}
+  .chap-in{gap:18px;padding-block:36px 40px}
+  .chap-head{padding-right:84px;min-height:72px}
+  .chap-head .ga{position:absolute;right:0;top:0;width:68px;height:68px;margin:0}
+  #app .chap .datecard{padding:14px;column-gap:11px;grid-template-columns:70px minmax(0,1fr) auto}
+  #app .chap .datecard .num{font-size:62px}
+  .filmrow{grid-auto-columns:76%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+  .filmrow::-webkit-scrollbar{display:none}
+  .filmrow figure{scroll-snap-align:center;height:340px}
+  .filmrow[data-n="1"]{grid-auto-columns:100%}
+  .filmrow[data-n="2"]{grid-auto-columns:50%}
+  .stwall{gap:11px;grid-auto-rows:minmax(124px,auto)}
+  .tile1{grid-column:span var(--pc,6);padding:13px;border-radius:22px;box-shadow:4px 4px 0 var(--cb-ink);gap:5px}
+  .tile1:nth-child(1){min-height:158px}
+  .hero.hm h1{font-size:clamp(40px,14cqi,64px)}
+  .hero.hm h1 em{font-size:17px}
+  .t-pic{margin:-13px -13px 4px}
+  .t-name{font-size:21px}
+  .tile1:nth-child(1) .t-name{font-size:36px}
+  .t-price{font-size:15.5px}
+  .also{margin-top:18px}
+  .cs-pic{height:340px}
+  .cs-card{box-shadow:6px 6px 0 var(--cb-ink)}
+  .crowd .go .btn,.cs-card .go .btn{flex:1 1 100%}
+  .crew .words{gap:14px}
+  /* the footer: two short columns instead of one long one */
+  .footgrid{grid-template-columns:1fr 1fr;gap:26px 20px}
+  .footgrid>div:first-child{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:center}
+  .footgrid>div:first-child>p{grid-column:2;margin-top:4px!important}
+  .footgrid>div:first-child>p:first-child{grid-column:1/-1}
+  .footgrid>div:first-child>.foot-mark{grid-row:1/4;width:112px;margin:0}
+  .footgrid>div:first-child>p:has(a[href^="mailto:"]){grid-column:1/-1;margin-top:10px!important}
+  .footgrid>div:first-child:not(:has(.foot-mark))>p{grid-column:1/-1}
+  footer.site{padding-top:40px}
+  footer.site .bigname{margin-bottom:22px}
+}
+@media (max-width:640px){.is-land .hb-in{min-height:600px}}
+@media (prefers-reduced-motion:no-preference){
+  .hb .pincard{animation:cb-pin .8s var(--cb-bounce) .35s both}
+  .hb-pin::before{animation:cb-swipe .8s var(--cb-ease) .15s both}
+  .hero.hb h1 .w{animation:cb-word .6s var(--cb-ease) both;animation-delay:calc(var(--i,0)*90ms)}
+  .tile1{animation:cb-stick .55s var(--cb-bounce) both;animation-delay:calc(var(--i,0)*70ms + 80ms)}
+  .door{animation:cb-door .6s var(--cb-ease) both;animation-delay:calc(var(--i,0)*110ms + 60ms)}
+  @keyframes cb-pin{from{opacity:0;transform:rotate(16deg) translateY(-40px) scale(1.12)}to{opacity:1;transform:rotate(3.5deg)}}
+  @keyframes cb-swipe{from{translate:-110% 0}}
+  @keyframes cb-word{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+  @keyframes cb-stick{from{opacity:0;scale:.7;rotate:-6deg}to{opacity:1;scale:1;rotate:0deg}}
+  @keyframes cb-door{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+}
+#nextCards:not([data-ph]){padding-top:0!important}
+#app .datecard{overflow:visible}
+.board{color:var(--text)}
+#app .cb .board{background:var(--bg)}
+#boardRows>.dates-words{margin:0;padding:18px 18px 0;font-weight:700}#boardRows>.dates-words~.dt{margin:6px 18px 0}#boardRows>.btn{margin:14px 18px 18px}
 </style>
 <style>
 /* ---- part: proposal.css ----
@@ -2028,8 +2501,8 @@ svg.cb-still,svg.cb-still *{animation:none!important}
 .prop-steps li{margin:0 0 6px}
 .prop-foot{margin-top:26px;opacity:.7}
 .prop .prop-cta{margin:26px 0 0;max-width:none}
-.prop .prop-cta .prop-book{display:block;max-width:460px;padding:16px 20px;border-radius:12px;background:#CF3A30!important;color:#fff!important;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.22)}
-.prop .prop-cta .prop-book b,.prop .prop-cta .prop-book span{display:block;color:#fff!important}
+#app section[data-screen="prop"] .prop-cta a.prop-book{display:block;max-width:460px;padding:16px 20px;border-radius:12px;background:#CF3A30;color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+#app section[data-screen="prop"] .prop-cta a.prop-book :is(b,span){display:block;color:#fff}
 .prop .prop-cta .prop-book b{font-size:19px;line-height:1.25;font-weight:700}
 .prop .prop-cta .prop-book span{font-size:14.5px;line-height:1.4;margin-top:4px}
 .prop .prop-cta .prop-book:focus-visible{outline:3px solid #fff;outline-offset:-6px}
@@ -2116,6 +2589,23 @@ svg.cb-still,svg.cb-still *{animation:none!important}
 <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 3h8v6a4 4 0 0 1-8 0z"/><path d="M8 5H5a3 3 0 0 0 3 4M16 5h3a3 3 0 0 1-3 4M12 13v3M9.5 16h5v3h-5zM7 21h10"/></symbol>
 </defs></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></symbol></defs></svg>
+<!-- one drawn mark for each kind of activity, in the colour of the block it sits on -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ga-burst" viewBox="0 0 100 100"><path d="M50 2l9 21 20-12-5 23 23 1-16 16 16 15-23 2 6 22-21-11-9 20-9-20-21 11 6-22-23-2 16-15L3 35l23-1-5-23 20 12z"/></symbol>
+<symbol id="ga-splat" viewBox="60 70 480 440"><path d="M443 286Q482 291 440 300Q399 310 450 332Q502 355 448 347Q394 339 440 378Q486 416 433 393Q380 370 391 396Q401 423 378 407Q355 392 368 418Q380 445 360 428Q339 412 331 412Q324 413 314 413Q303 413 296 411Q289 409 285 410Q280 411 269 411Q258 411 253 410Q247 410 223 434Q199 459 207 426Q214 393 183 420Q151 446 172 410Q192 375 161 381Q130 388 158 362Q187 337 135 347Q83 357 129 338Q176 319 129 314Q82 310 128 296Q174 282 178 274Q182 267 182 260Q182 253 186 247Q190 241 192 231Q194 221 200 219Q206 216 209 212Q213 208 195 153Q178 98 214 147Q250 195 242 147Q234 99 252 143Q269 186 278 188Q286 191 293 185Q300 180 308 185Q315 191 325 189Q336 186 358 157Q380 129 372 166Q365 203 372 209Q379 216 379 222Q379 228 388 233Q396 237 395 250Q394 263 395 265Q397 268 401 275Q405 282 443 286Z"/><circle cx="500" cy="180" r="17"/><circle cx="516" cy="290" r="13"/><circle cx="478" cy="420" r="20"/><circle cx="96" cy="250" r="12"/><circle cx="110" cy="452" r="17"/><circle cx="316" cy="92" r="15"/><circle cx="332" cy="482" r="13"/></symbol>
+<symbol id="ga-drops" viewBox="0 0 100 100"><path d="M36 14c10-6 26-2 30 10 5 14 22 8 24 22 2 13-13 15-14 25-1 13-14 20-26 15-11-5-19 5-29-3-9-8 0-18-6-28C9 44 15 34 24 32c8-2 4-13 12-18z"/><circle cx="85" cy="20" r="6"/><circle cx="10" cy="76" r="5"/><circle cx="88" cy="82" r="8"/><circle cx="14" cy="16" r="7"/></symbol>
+<symbol id="ga-target" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 10a40 40 0 100 80 40 40 0 000-80zm0 8a32 32 0 110 64 32 32 0 010-64z"/><path fill-rule="evenodd" d="M50 31a19 19 0 100 38 19 19 0 000-38zm0 7a12 12 0 110 24 12 12 0 010-24z"/><circle cx="50" cy="50" r="5"/><path d="M47 0h6v24h-6zM47 76h6v24h-6zM0 47h24v6H0zM76 47h24v6H76z"/></symbol>
+<symbol id="ga-laser" viewBox="0 0 100 100"><circle cx="22" cy="78" r="15"/><path d="M36 62L92 2l6 6-56 60zM42 74l56-22 2 8-55 22zM26 58L48 2l8 3-22 56zM44 86h56v7H44zM12 58L16 6h8l-4 52z"/></symbol>
+<symbol id="ga-dart" viewBox="0 0 100 100"><path d="M8 78l44-44 14 14-44 44a10 10 0 01-14-14z"/><path d="M58 28l14 14 6-6a10 10 0 00-14-14z"/><path d="M74 12l14 14 8-3L77 4z"/><path d="M6 40h24v6H6zM14 24h30v6H14zM54 70h30v6H54zM60 86h24v6H60z"/></symbol>
+<symbol id="ga-gel" viewBox="0 0 100 100"><circle cx="30" cy="34" r="19"/><circle cx="68" cy="26" r="13"/><circle cx="66" cy="64" r="22"/><circle cx="28" cy="74" r="12"/><circle cx="90" cy="42" r="7"/><circle cx="46" cy="92" r="6"/><circle cx="10" cy="56" r="5"/><circle cx="48" cy="8" r="5"/></symbol>
+<symbol id="ga-wheel" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 11a39 39 0 100 78 39 39 0 000-78zm0 18a21 21 0 110 42 21 21 0 010-42z"/><circle cx="50" cy="50" r="10"/><path d="M43 1h14v13H43zM43 86h14v13H43zM1 43h13v14H1zM86 43h13v14H86zM12 21l9-9 9 9-9 9zM70 79l9-9 9 9-9 9zM12 79l9-9 9 9-9 9zM70 21l9-9 9 9-9 9z"/></symbol>
+<symbol id="ga-archery" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M44 14a42 42 0 100 84 42 42 0 000-84zm0 9a33 33 0 110 66 33 33 0 010-66z"/><path fill-rule="evenodd" d="M44 34a22 22 0 100 44 22 22 0 000-44zm0 8a14 14 0 110 28 14 14 0 010-28z"/><path d="M41 54L78 17l-1-12L88 0l2 10 10 2-6 11-11-1-37 37z"/></symbol>
+<symbol id="ga-axe" viewBox="0 0 100 100"><path d="M14 90l48-60 9 7-48 60a5.800 5.800 0 01-9-7z"/><path d="M50 6c14 0 34 8 46 30 2 5-2 10-6 9-8-3-14-2-20 3L48 30c4-6 3-11-2-16-3-4-1-8 4-8z"/><path d="M4 30l6-4 14 20-6 4zM76 78l18 14-5 6-18-14z"/></symbol>
+<symbol id="ga-clay" viewBox="0 0 100 100"><path d="M6 40c0-9 20-18 42-18s34 7 34 15-18 17-40 17S6 49 6 40z"/><path d="M8 52c6 8 18 11 34 11 20 0 36-6 41-15 1 14-18 26-42 26C22 74 9 65 8 52z"/><path d="M78 72l12-4 4 11-10 5zM62 84l9-2 1 10-9 2zM88 18l9 3-4 9-8-4zM44 86l7 1-3 9-7-3z"/></symbol>
+<symbol id="ga-zip" viewBox="0 0 100 100"><path d="M0 12l100 26v7L0 19z"/><path fill-rule="evenodd" d="M46 16a12 12 0 100 24 12 12 0 000-24zm0 7a5 5 0 110 10 5 5 0 010-10z"/><path d="M43 38h6v18h-6zM26 54h40v7H26z"/><circle cx="46" cy="70" r="8"/><path d="M34 80h24l6 20H50l-4-10-4 10H28z"/></symbol>
+<symbol id="ga-tree" viewBox="0 0 100 100"><path d="M34 2l24 30H48l18 24H52l18 24H40v20H28V80H-2l18-24H2l18-24H10z"/><path d="M62 88h38v6H62zM76 34l18 22h-8l14 20H78L64 58z"/></symbol>
+<symbol id="ga-party" viewBox="0 0 100 100"><path d="M34 6c16 0 26 13 26 28 0 14-11 28-22 31l4 7H26l4-7C19 62 8 48 8 34 8 19 18 6 34 6z"/><path d="M70 24c13 0 21 10 21 22 0 11-8 22-17 25l3 6H63l3-6c-3-1-6-3-8-6 7-8 11-19 11-30 0-4 0-7-1-11z"/><path d="M31 72h5l4 28h-5zM68 77h5l-6 23h-5z"/></symbol>
+</defs></svg>
 <!-- part: ribbon.html
      The concept ribbon: this is a design proposal, not the live site, and the
      sample content is labelled. Every build carries it. On a phone the toolbar's
@@ -2146,54 +2636,57 @@ svg.cb-still,svg.cb-still *{animation:none!important}
 
 <!-- ============ HOME ============ -->
 <section data-screen="home">
+  <!-- every photograph once, waiting to be placed: each opening and each picture band takes the next one, so no picture shows twice -->
+  <div class="cbpool" hidden aria-hidden="true">
+    <img style="object-position:75% 50%" data-k="hero-1" src="assets/img-1.jpg" alt="" loading="lazy" decoding="async">
+    
+    
+    
+    
+    <img style="object-position:62% 50%" data-k="photo-2" src="assets/img-3.jpg" alt="" loading="lazy" decoding="async">
+    <img style="object-position:75% 50%" data-k="photo-3" src="assets/img-1.jpg" alt="" loading="lazy" decoding="async"><i data-wide data-big="assets/img-1.jpg"></i>
+    
+    
+    
+    
+    
+    <img style="object-position:45% 50%" data-k="photo-1" src="assets/img-2.jpg" alt="" loading="lazy" decoding="async">
+  </div>
 
-  <!-- the opener: your best photograph full screen, your facts as stickers, your name on a block of your colour -->
-  <div class="hero">
-    <div class="pic">
-    <div class="photo" aria-hidden="true">
-      <div class="stage n4" data-stage aria-hidden="true">
-        <img class="slide" src="assets/img-1.jpg" alt="" fetchpriority="high" decoding="async" style="object-position:75% 50%;--at:-1.25s;--pos:50% 42%" data-credit="Your photograph">
-        
-        
-        
-        
-        
+  <!-- the opener: a full screen of your colour, your name as big as the screen allows, one photograph pinned to it -->
+  <div class="hero hb">
+    <i class="hb-bar" aria-hidden="true"></i><i class="hb-dots" aria-hidden="true"></i>
+    <div class="wrap hb-in blk">
+      <div class="hb-name">
+        <p class="kicker"><span>Sheffield</span></p>
+        <h1 data-fill-words>Tac House Spartan.<br><em>Four floors of indoor CQB in Sheffield.</em></h1>
+      </div>
+      <div class="hb-pin">
+        <figure class="pincard" data-fill="hero" data-keep><div class="pinart" aria-hidden="true" data-sport="airsoft"><i class="pb"></i><svg class="art" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g class="splat"><g class="f-z s1"><path d="M443 286Q482 291 440 300Q399 310 450 332Q502 355 448 347Q394 339 440 378Q486 416 433 393Q380 370 391 396Q401 423 378 407Q355 392 368 418Q380 445 360 428Q339 412 331 412Q324 413 314 413Q303 413 296 411Q289 409 285 410Q280 411 269 411Q258 411 253 410Q247 410 223 434Q199 459 207 426Q214 393 183 420Q151 446 172 410Q192 375 161 381Q130 388 158 362Q187 337 135 347Q83 357 129 338Q176 319 129 314Q82 310 128 296Q174 282 178 274Q182 267 182 260Q182 253 186 247Q190 241 192 231Q194 221 200 219Q206 216 209 212Q213 208 195 153Q178 98 214 147Q250 195 242 147Q234 99 252 143Q269 186 278 188Q286 191 293 185Q300 180 308 185Q315 191 325 189Q336 186 358 157Q380 129 372 166Q365 203 372 209Q379 216 379 222Q379 228 388 233Q396 237 395 250Q394 263 395 265Q397 268 401 275Q405 282 443 286Z"/><circle cx="517" cy="290" r="12"/><circle cx="563" cy="287" r="8"/><circle cx="541" cy="365" r="12"/><circle cx="591" cy="378" r="8"/><circle cx="521" cy="437" r="12"/><circle cx="568" cy="465" r="8"/><circle cx="422" cy="445" r="12"/><circle cx="448" cy="474" r="8"/><circle cx="397" cy="471" r="12"/><circle cx="419" cy="505" r="8"/></g><g class="f-w s2"><path d="M518 135Q518 141 517 146Q515 150 513 154Q512 158 512 164Q511 170 518 186Q524 201 509 191Q494 181 494 200Q494 219 484 205Q475 191 471 188Q467 185 460 185Q453 186 449 183Q445 180 442 177Q439 174 436 171Q433 169 431 165Q430 160 412 158Q394 155 406 147Q418 140 408 134Q397 128 412 123Q426 119 428 116Q429 113 434 110Q438 107 442 104Q447 101 449 97Q452 94 455 73Q458 52 465 72Q473 93 484 80Q495 67 494 84Q493 100 507 92Q521 85 514 99Q506 113 528 108Q551 103 535 115Q518 128 518 135Z"/><circle cx="533" cy="212" r="5"/><circle cx="546" cy="227" r="3"/><circle cx="498" cy="234" r="5"/><circle cx="504" cy="253" r="3"/><circle cx="381" cy="158" r="5"/><circle cx="363" cy="161" r="3"/><circle cx="384" cy="126" r="5"/><circle cx="367" cy="123" r="3"/><circle cx="456" cy="36" r="5"/><circle cx="453" cy="14" r="3"/></g><g class="f-k s3"><path d="M196 467Q208 472 195 474Q182 477 183 483Q183 489 179 491Q174 494 173 499Q172 504 167 505Q162 507 157 509Q152 512 148 512Q143 512 137 527Q132 542 129 529Q127 516 115 528Q104 540 107 520Q110 500 108 498Q106 497 102 494Q98 490 86 487Q75 483 86 475Q97 468 85 460Q72 452 85 453Q99 454 93 441Q87 428 97 432Q108 436 106 420Q103 404 115 417Q128 430 130 416Q132 401 139 415Q145 428 149 429Q153 430 158 429Q163 428 167 434Q171 439 173 441Q176 443 178 448Q180 452 182 457Q184 462 196 467Z"/><circle cx="220" cy="472" r="5"/><circle cx="236" cy="473" r="3"/><circle cx="130" cy="554" r="5"/><circle cx="128" cy="572" r="3"/><circle cx="97" cy="553" r="5"/><circle cx="89" cy="570" r="3"/><circle cx="63" cy="485" r="5"/><circle cx="48" cy="488" r="3"/><circle cx="59" cy="449" r="5"/><circle cx="43" cy="445" r="3"/></g><g class="f-w s4"><path d="M142 148Q144 150 143 153Q142 155 149 160Q157 166 147 165Q138 164 143 173Q148 182 139 176Q130 170 129 178Q128 187 125 181Q122 175 119 175Q116 176 114 175Q111 174 105 178Q98 181 100 175Q101 169 99 167Q98 165 96 163Q95 160 85 160Q74 159 84 155Q94 151 87 147Q79 144 87 142Q95 140 89 132Q83 123 92 127Q101 131 103 130Q106 129 108 128Q111 128 113 126Q115 124 117 126Q119 127 123 127Q126 126 128 128Q130 130 138 125Q145 120 141 127Q137 135 140 137Q142 140 141 142Q140 145 142 148Z"/><circle cx="164" cy="169" r="3"/><circle cx="173" cy="173" r="2"/><circle cx="153" cy="188" r="3"/><circle cx="160" cy="196" r="2"/><circle cx="130" cy="194" r="3"/><circle cx="133" cy="202" r="2"/><circle cx="95" cy="187" r="3"/><circle cx="90" cy="195" r="2"/><circle cx="66" cy="161" r="3"/><circle cx="55" cy="163" r="2"/></g><g class="ball"><circle cx="478" cy="452" r="34" class="f-w"/><path d="M450 438q28-16 56 0" class="seam"/></g></g><g class="target"><g class="rings"><circle cx="300" cy="300" r="200" class="r1"/><circle cx="300" cy="300" r="150" class="r2"/><circle cx="300" cy="300" r="100" class="r3"/><circle cx="300" cy="300" r="50" class="r4"/></g><g class="cross"><path d="M300 40V220M300 380V560M40 300H220M380 300H560"/><path d="M150 292V308M292 150H308"/><path d="M175 292V308M292 175H308"/><path d="M200 292V308M292 200H308"/><path d="M225 292V308M292 225H308"/><path d="M375 292V308M292 375H308"/><path d="M400 292V308M292 400H308"/><path d="M425 292V308M292 425H308"/><path d="M450 292V308M292 450H308"/></g><g class="hits"><circle cx="322" cy="276" r="11"/><circle cx="268" cy="338" r="9"/><circle cx="352" cy="352" r="8"/></g></g></svg></div></figure>
+        <ul class="stickers pinned" aria-label="At a glance">
+          <li class="stk" data-age>From age 11</li>
+          <li class="stk">100,000 square feet</li>
+        </ul>
+      </div>
+      <div class="go">
+        <button class="btn primary lg" data-go="book">Book a game day</button>
+        <button class="btn ghost lg" data-go="members">Prices</button>
       </div>
     </div>
-    <div class="poster" aria-hidden="true" data-name="Tac House Spartan" data-sport="airsoft"><i class="pb b3"></i><i class="pb b2"></i><i class="pb b1"></i><svg class="art" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g class="splat"><g class="f-z s1"><path d="M443 286Q482 291 440 300Q399 310 450 332Q502 355 448 347Q394 339 440 378Q486 416 433 393Q380 370 391 396Q401 423 378 407Q355 392 368 418Q380 445 360 428Q339 412 331 412Q324 413 314 413Q303 413 296 411Q289 409 285 410Q280 411 269 411Q258 411 253 410Q247 410 223 434Q199 459 207 426Q214 393 183 420Q151 446 172 410Q192 375 161 381Q130 388 158 362Q187 337 135 347Q83 357 129 338Q176 319 129 314Q82 310 128 296Q174 282 178 274Q182 267 182 260Q182 253 186 247Q190 241 192 231Q194 221 200 219Q206 216 209 212Q213 208 195 153Q178 98 214 147Q250 195 242 147Q234 99 252 143Q269 186 278 188Q286 191 293 185Q300 180 308 185Q315 191 325 189Q336 186 358 157Q380 129 372 166Q365 203 372 209Q379 216 379 222Q379 228 388 233Q396 237 395 250Q394 263 395 265Q397 268 401 275Q405 282 443 286Z"/><circle cx="517" cy="290" r="12"/><circle cx="563" cy="287" r="8"/><circle cx="541" cy="365" r="12"/><circle cx="591" cy="378" r="8"/><circle cx="521" cy="437" r="12"/><circle cx="568" cy="465" r="8"/><circle cx="422" cy="445" r="12"/><circle cx="448" cy="474" r="8"/><circle cx="397" cy="471" r="12"/><circle cx="419" cy="505" r="8"/></g><g class="f-w s2"><path d="M518 135Q518 141 517 146Q515 150 513 154Q512 158 512 164Q511 170 518 186Q524 201 509 191Q494 181 494 200Q494 219 484 205Q475 191 471 188Q467 185 460 185Q453 186 449 183Q445 180 442 177Q439 174 436 171Q433 169 431 165Q430 160 412 158Q394 155 406 147Q418 140 408 134Q397 128 412 123Q426 119 428 116Q429 113 434 110Q438 107 442 104Q447 101 449 97Q452 94 455 73Q458 52 465 72Q473 93 484 80Q495 67 494 84Q493 100 507 92Q521 85 514 99Q506 113 528 108Q551 103 535 115Q518 128 518 135Z"/><circle cx="533" cy="212" r="5"/><circle cx="546" cy="227" r="3"/><circle cx="498" cy="234" r="5"/><circle cx="504" cy="253" r="3"/><circle cx="381" cy="158" r="5"/><circle cx="363" cy="161" r="3"/><circle cx="384" cy="126" r="5"/><circle cx="367" cy="123" r="3"/><circle cx="456" cy="36" r="5"/><circle cx="453" cy="14" r="3"/></g><g class="f-k s3"><path d="M196 467Q208 472 195 474Q182 477 183 483Q183 489 179 491Q174 494 173 499Q172 504 167 505Q162 507 157 509Q152 512 148 512Q143 512 137 527Q132 542 129 529Q127 516 115 528Q104 540 107 520Q110 500 108 498Q106 497 102 494Q98 490 86 487Q75 483 86 475Q97 468 85 460Q72 452 85 453Q99 454 93 441Q87 428 97 432Q108 436 106 420Q103 404 115 417Q128 430 130 416Q132 401 139 415Q145 428 149 429Q153 430 158 429Q163 428 167 434Q171 439 173 441Q176 443 178 448Q180 452 182 457Q184 462 196 467Z"/><circle cx="220" cy="472" r="5"/><circle cx="236" cy="473" r="3"/><circle cx="130" cy="554" r="5"/><circle cx="128" cy="572" r="3"/><circle cx="97" cy="553" r="5"/><circle cx="89" cy="570" r="3"/><circle cx="63" cy="485" r="5"/><circle cx="48" cy="488" r="3"/><circle cx="59" cy="449" r="5"/><circle cx="43" cy="445" r="3"/></g><g class="f-w s4"><path d="M142 148Q144 150 143 153Q142 155 149 160Q157 166 147 165Q138 164 143 173Q148 182 139 176Q130 170 129 178Q128 187 125 181Q122 175 119 175Q116 176 114 175Q111 174 105 178Q98 181 100 175Q101 169 99 167Q98 165 96 163Q95 160 85 160Q74 159 84 155Q94 151 87 147Q79 144 87 142Q95 140 89 132Q83 123 92 127Q101 131 103 130Q106 129 108 128Q111 128 113 126Q115 124 117 126Q119 127 123 127Q126 126 128 128Q130 130 138 125Q145 120 141 127Q137 135 140 137Q142 140 141 142Q140 145 142 148Z"/><circle cx="164" cy="169" r="3"/><circle cx="173" cy="173" r="2"/><circle cx="153" cy="188" r="3"/><circle cx="160" cy="196" r="2"/><circle cx="130" cy="194" r="3"/><circle cx="133" cy="202" r="2"/><circle cx="95" cy="187" r="3"/><circle cx="90" cy="195" r="2"/><circle cx="66" cy="161" r="3"/><circle cx="55" cy="163" r="2"/></g><g class="ball"><circle cx="478" cy="452" r="34" class="f-w"/><path d="M450 438q28-16 56 0" class="seam"/></g></g><g class="target"><g class="rings"><circle cx="300" cy="300" r="200" class="r1"/><circle cx="300" cy="300" r="150" class="r2"/><circle cx="300" cy="300" r="100" class="r3"/><circle cx="300" cy="300" r="50" class="r4"/></g><g class="cross"><path d="M300 40V220M300 380V560M40 300H220M380 300H560"/><path d="M150 292V308M292 150H308"/><path d="M175 292V308M292 175H308"/><path d="M200 292V308M292 200H308"/><path d="M225 292V308M292 225H308"/><path d="M375 292V308M292 375H308"/><path d="M400 292V308M292 400H308"/><path d="M425 292V308M292 425H308"/><path d="M450 292V308M292 450H308"/></g><g class="hits"><circle cx="322" cy="276" r="11"/><circle cx="268" cy="338" r="9"/><circle cx="352" cy="352" r="8"/></g></g></svg></div>
-    <span class="cr-own photocredit" data-stage-credit>Your photograph</span>
-    <ul class="stickers" aria-label="At a glance">
-      <li class="stk">Airsoft</li>
-      <li class="stk">100,000 square feet</li>
-      <li class="stk" data-age>From age 11</li>
-      
-    </ul>
-    </div>
-    <div class="slab">
-      <div class="wrap copy"><div class="blk">
-        <p class="kicker"><span>Sheffield</span></p>
-        <h1>Tac House Spartan.<br><em>Four floors of indoor CQB in Sheffield.</em></h1>
-        <p class="strap">Airsoft in the former Stanley Tools factory on Rutland Road.</p>
-        <div class="go">
-          <button class="btn primary lg" data-go="book">Book a game day</button>
-          <button class="btn ghost lg" data-go="members">Prices</button>
-        </div>
-      </div></div>
-    </div>
+  </div>
+
     <div class="tagband" data-ticker>
       <ul class="facts"><li>Old skool airsoft values.</li><li>CQB training days, too.</li><li>Gates open at 8.15am.</li><li>Sheffield</li></ul>
       <div class="track" aria-hidden="true"></div>
       <p class="note"><b>Why</b><span>Your own facts on the move under the opener: three short lines from your pages and the facts off your site, never ours. Under reduced motion they stand still, centred.</span></p>
     </div>
-    <p class="note"><b>Why</b><span>The first thing a phone sees is your own best photograph, full screen and in full colour: no dark filter. Your name sits on a block of your own colour, your facts are stuck on like stickers, and one button books. Every colour here is mixed from your brand.</span></p>
-  </div>
 
-  <!-- the next game days -->
-  <div class="band cb tint dates">
+  <!-- the dates as full-width strips of colour: the day big at the left, the price and Book at the right -->
+  <div class="band cb paper stripband">
+    <div class="wrap"><h2>Pick your day</h2></div>
+    <div class="strips" id="nextCards" data-ph="1" data-ph-kind="unconfirmed"><span class="phtag">Sample dates and prices</span></div>
     <div class="wrap">
-      <div class="sechead" data-rv><div><p class="eyebrow">The next game days</p><h2>Pick your day</h2></div><p class="lede">Old skool games and objective-based scenarios over four floors</p></div>
-      <div class="datecards" id="nextCards" data-deck data-ph="1" data-ph-kind="unconfirmed"><span class="phtag">Sample dates and prices</span></div>
-      <p class="actions"><button class="btn ghost" data-fold="boardFold" data-show="Show every game day" data-hide="Hide the full list" aria-expanded="false">Show every game day</button></p>
+      <p class="actions foldline"><button class="btn ghost" data-fold="boardFold" data-show="Show every game day" data-hide="Hide the full list" aria-expanded="false">Show every game day</button></p>
       <div class="fold" id="boardFold"><div class="board" id="board" data-ph="1" data-ph-kind="unconfirmed" style="margin-top:18px"><span class="phtag">Sample calendar: your booking platform's availability replaces every row</span>
         <div class="hd"><span>Day</span><span>Running</span><span>Doors</span><span>Games</span><span>Ends</span><span></span></div>
         <div id="boardRows"></div>
@@ -2201,48 +2694,35 @@ svg.cb-still,svg.cb-still *{animation:none!important}
     </div>
   </div>
 
-  <!-- a photograph, full bleed, with one of your facts stuck on it -->
-  <div class="shot">
-    <img style="object-position:45% 50%" src="assets/img-2.jpg" alt="" loading="lazy" decoding="async">
-    <span class="cr-own credit">Your photograph</span>
+  <!-- prices as big tags, two to a row on a phone -->
+  <div class="band cb tint tagsband">
     <div class="wrap">
-      <p class="big">100,000 square feet</p>
-    </div>
-  </div>
-  <div class="shotart" data-sport="airsoft">
-    <div class="artbox" aria-hidden="true"><i class="pb"></i><svg class="art" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g class="splat"><g class="f-z s1"><path d="M443 286Q482 291 440 300Q399 310 450 332Q502 355 448 347Q394 339 440 378Q486 416 433 393Q380 370 391 396Q401 423 378 407Q355 392 368 418Q380 445 360 428Q339 412 331 412Q324 413 314 413Q303 413 296 411Q289 409 285 410Q280 411 269 411Q258 411 253 410Q247 410 223 434Q199 459 207 426Q214 393 183 420Q151 446 172 410Q192 375 161 381Q130 388 158 362Q187 337 135 347Q83 357 129 338Q176 319 129 314Q82 310 128 296Q174 282 178 274Q182 267 182 260Q182 253 186 247Q190 241 192 231Q194 221 200 219Q206 216 209 212Q213 208 195 153Q178 98 214 147Q250 195 242 147Q234 99 252 143Q269 186 278 188Q286 191 293 185Q300 180 308 185Q315 191 325 189Q336 186 358 157Q380 129 372 166Q365 203 372 209Q379 216 379 222Q379 228 388 233Q396 237 395 250Q394 263 395 265Q397 268 401 275Q405 282 443 286Z"/><circle cx="517" cy="290" r="12"/><circle cx="563" cy="287" r="8"/><circle cx="541" cy="365" r="12"/><circle cx="591" cy="378" r="8"/><circle cx="521" cy="437" r="12"/><circle cx="568" cy="465" r="8"/><circle cx="422" cy="445" r="12"/><circle cx="448" cy="474" r="8"/><circle cx="397" cy="471" r="12"/><circle cx="419" cy="505" r="8"/></g><g class="f-w s2"><path d="M518 135Q518 141 517 146Q515 150 513 154Q512 158 512 164Q511 170 518 186Q524 201 509 191Q494 181 494 200Q494 219 484 205Q475 191 471 188Q467 185 460 185Q453 186 449 183Q445 180 442 177Q439 174 436 171Q433 169 431 165Q430 160 412 158Q394 155 406 147Q418 140 408 134Q397 128 412 123Q426 119 428 116Q429 113 434 110Q438 107 442 104Q447 101 449 97Q452 94 455 73Q458 52 465 72Q473 93 484 80Q495 67 494 84Q493 100 507 92Q521 85 514 99Q506 113 528 108Q551 103 535 115Q518 128 518 135Z"/><circle cx="533" cy="212" r="5"/><circle cx="546" cy="227" r="3"/><circle cx="498" cy="234" r="5"/><circle cx="504" cy="253" r="3"/><circle cx="381" cy="158" r="5"/><circle cx="363" cy="161" r="3"/><circle cx="384" cy="126" r="5"/><circle cx="367" cy="123" r="3"/><circle cx="456" cy="36" r="5"/><circle cx="453" cy="14" r="3"/></g><g class="f-k s3"><path d="M196 467Q208 472 195 474Q182 477 183 483Q183 489 179 491Q174 494 173 499Q172 504 167 505Q162 507 157 509Q152 512 148 512Q143 512 137 527Q132 542 129 529Q127 516 115 528Q104 540 107 520Q110 500 108 498Q106 497 102 494Q98 490 86 487Q75 483 86 475Q97 468 85 460Q72 452 85 453Q99 454 93 441Q87 428 97 432Q108 436 106 420Q103 404 115 417Q128 430 130 416Q132 401 139 415Q145 428 149 429Q153 430 158 429Q163 428 167 434Q171 439 173 441Q176 443 178 448Q180 452 182 457Q184 462 196 467Z"/><circle cx="220" cy="472" r="5"/><circle cx="236" cy="473" r="3"/><circle cx="130" cy="554" r="5"/><circle cx="128" cy="572" r="3"/><circle cx="97" cy="553" r="5"/><circle cx="89" cy="570" r="3"/><circle cx="63" cy="485" r="5"/><circle cx="48" cy="488" r="3"/><circle cx="59" cy="449" r="5"/><circle cx="43" cy="445" r="3"/></g><g class="f-w s4"><path d="M142 148Q144 150 143 153Q142 155 149 160Q157 166 147 165Q138 164 143 173Q148 182 139 176Q130 170 129 178Q128 187 125 181Q122 175 119 175Q116 176 114 175Q111 174 105 178Q98 181 100 175Q101 169 99 167Q98 165 96 163Q95 160 85 160Q74 159 84 155Q94 151 87 147Q79 144 87 142Q95 140 89 132Q83 123 92 127Q101 131 103 130Q106 129 108 128Q111 128 113 126Q115 124 117 126Q119 127 123 127Q126 126 128 128Q130 130 138 125Q145 120 141 127Q137 135 140 137Q142 140 141 142Q140 145 142 148Z"/><circle cx="164" cy="169" r="3"/><circle cx="173" cy="173" r="2"/><circle cx="153" cy="188" r="3"/><circle cx="160" cy="196" r="2"/><circle cx="130" cy="194" r="3"/><circle cx="133" cy="202" r="2"/><circle cx="95" cy="187" r="3"/><circle cx="90" cy="195" r="2"/><circle cx="66" cy="161" r="3"/><circle cx="55" cy="163" r="2"/></g><g class="ball"><circle cx="478" cy="452" r="34" class="f-w"/><path d="M450 438q28-16 56 0" class="seam"/></g></g><g class="target"><g class="rings"><circle cx="300" cy="300" r="200" class="r1"/><circle cx="300" cy="300" r="150" class="r2"/><circle cx="300" cy="300" r="100" class="r3"/><circle cx="300" cy="300" r="50" class="r4"/></g><g class="cross"><path d="M300 40V220M300 380V560M40 300H220M380 300H560"/><path d="M150 292V308M292 150H308"/><path d="M175 292V308M292 175H308"/><path d="M200 292V308M292 200H308"/><path d="M225 292V308M292 225H308"/><path d="M375 292V308M292 375H308"/><path d="M400 292V308M292 400H308"/><path d="M425 292V308M292 425H308"/><path d="M450 292V308M292 450H308"/></g><g class="hits"><circle cx="322" cy="276" r="11"/><circle cx="268" cy="338" r="9"/><circle cx="352" cy="352" r="8"/></g></g></svg></div>
-    <div class="wrap"><p class="big">100,000 square feet</p></div>
-  </div>
-
-  <!-- prices: three bold blocks -->
-  <div class="band cb accent">
-    <div class="wrap">
-      <div class="sechead" data-rv><div><p class="eyebrow">Prices</p><h2>Pick how you play</h2></div><p class="lede">Every price on the page. Paid online, before the day.</p></div>
-      <div class="pricecards pkgcards">
+      <h2>What it costs</h2>
+      <div class="ptags" data-more="4">
         
-        <article class="pricecard">
-          <div class="top"><p class="eyebrow">airsoft</p><h3>Own Gunner</h3><p class="price"><span class="flap">£39</span><small>a player</small></p></div>
-          <ul><li>A full day of airsoft with your own kit</li><li>Full day</li></ul>
-          <div class="foot"><button class="btn primary" data-go="book" data-pkg-i="0">Book this</button></div>
-        </article>
+        <div data-pkg-act="airsoft" class="ptag">
+          <p class="pv">£39</p><p class="pu">a player</p>
+          <p class="pn">Own Gunner</p>
+          <p class="pd">Full day</p>
+          <button class="btn sm" data-go="book" data-pkg-i="0">Book</button>
+        </div>
         
-        <article class="pricecard">
-          <div class="top"><p class="eyebrow">airsoft</p><h3>Open day with hire package</h3><p class="price"><span class="flap">£59</span><small>a player</small></p></div>
-          <ul><li>Hire gun, face mask and 3,000 BBs</li><li>Full day</li></ul>
-          <div class="foot"><button class="btn primary" data-go="book" data-pkg-i="1">Book this</button></div>
-        </article>
+        <div data-pkg-act="airsoft" class="ptag">
+          <p class="pv">£59</p><p class="pu">a player</p>
+          <p class="pn">Open day with hire package</p>
+          <p class="pd">Full day</p>
+          <button class="btn sm" data-go="book" data-pkg-i="1">Book</button>
+        </div>
         
-        <article class="pricecard">
-          <div class="top"><p class="eyebrow">airsoft</p><h3>CQB training days</h3><p class="price"><span class="flap">Ask for a price</span></p></div>
-          <ul></ul>
-          <div class="foot"><a class="btn primary" href="tel:+447540955997">Ask: 07540 955997</a></div>
-        </article>
+        <div data-pkg-act="airsoft" class="ptag">
+          <p class="pv">Ask for a price</p>
+          <p class="pn">CQB training days</p>
+          
+          <a class="btn sm" href="tel:+447540955997">Ask: 07540 955997</a>
+        </div>
         
       </div>
-      
-      
-      
-      <p class="note"><b>&pound;</b><span>A price on the page is the first thing a parent or a first-timer looks for, and the first thing an assistant quotes. Each card is a package from your own prices page, at your price; change one and the cards, the checkout and the structured data all follow.</span></p>
+          
     </div>
   </div>
 
@@ -2262,97 +2742,94 @@ svg.cb-still,svg.cb-still *{animation:none!important}
     </div>
   </div>
 
-  <!-- groups: your photographs beside a block of bright colour -->
-  <div class="cb zing crew">
-    <div class="mosaic">
-      <figure><img style="object-position:62% 50%" src="assets/img-3.jpg" alt="" loading="lazy" decoding="async"></figure>
-      <figure><img style="object-position:75% 50%" src="assets/img-1.jpg" alt="" loading="lazy" decoding="async"></figure>
-      
-      <div class="mosart" aria-hidden="true" data-sport="airsoft"><i class="pb"></i><svg class="art" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g class="splat"><g class="f-z s1"><path d="M443 286Q482 291 440 300Q399 310 450 332Q502 355 448 347Q394 339 440 378Q486 416 433 393Q380 370 391 396Q401 423 378 407Q355 392 368 418Q380 445 360 428Q339 412 331 412Q324 413 314 413Q303 413 296 411Q289 409 285 410Q280 411 269 411Q258 411 253 410Q247 410 223 434Q199 459 207 426Q214 393 183 420Q151 446 172 410Q192 375 161 381Q130 388 158 362Q187 337 135 347Q83 357 129 338Q176 319 129 314Q82 310 128 296Q174 282 178 274Q182 267 182 260Q182 253 186 247Q190 241 192 231Q194 221 200 219Q206 216 209 212Q213 208 195 153Q178 98 214 147Q250 195 242 147Q234 99 252 143Q269 186 278 188Q286 191 293 185Q300 180 308 185Q315 191 325 189Q336 186 358 157Q380 129 372 166Q365 203 372 209Q379 216 379 222Q379 228 388 233Q396 237 395 250Q394 263 395 265Q397 268 401 275Q405 282 443 286Z"/><circle cx="517" cy="290" r="12"/><circle cx="563" cy="287" r="8"/><circle cx="541" cy="365" r="12"/><circle cx="591" cy="378" r="8"/><circle cx="521" cy="437" r="12"/><circle cx="568" cy="465" r="8"/><circle cx="422" cy="445" r="12"/><circle cx="448" cy="474" r="8"/><circle cx="397" cy="471" r="12"/><circle cx="419" cy="505" r="8"/></g><g class="f-w s2"><path d="M518 135Q518 141 517 146Q515 150 513 154Q512 158 512 164Q511 170 518 186Q524 201 509 191Q494 181 494 200Q494 219 484 205Q475 191 471 188Q467 185 460 185Q453 186 449 183Q445 180 442 177Q439 174 436 171Q433 169 431 165Q430 160 412 158Q394 155 406 147Q418 140 408 134Q397 128 412 123Q426 119 428 116Q429 113 434 110Q438 107 442 104Q447 101 449 97Q452 94 455 73Q458 52 465 72Q473 93 484 80Q495 67 494 84Q493 100 507 92Q521 85 514 99Q506 113 528 108Q551 103 535 115Q518 128 518 135Z"/><circle cx="533" cy="212" r="5"/><circle cx="546" cy="227" r="3"/><circle cx="498" cy="234" r="5"/><circle cx="504" cy="253" r="3"/><circle cx="381" cy="158" r="5"/><circle cx="363" cy="161" r="3"/><circle cx="384" cy="126" r="5"/><circle cx="367" cy="123" r="3"/><circle cx="456" cy="36" r="5"/><circle cx="453" cy="14" r="3"/></g><g class="f-k s3"><path d="M196 467Q208 472 195 474Q182 477 183 483Q183 489 179 491Q174 494 173 499Q172 504 167 505Q162 507 157 509Q152 512 148 512Q143 512 137 527Q132 542 129 529Q127 516 115 528Q104 540 107 520Q110 500 108 498Q106 497 102 494Q98 490 86 487Q75 483 86 475Q97 468 85 460Q72 452 85 453Q99 454 93 441Q87 428 97 432Q108 436 106 420Q103 404 115 417Q128 430 130 416Q132 401 139 415Q145 428 149 429Q153 430 158 429Q163 428 167 434Q171 439 173 441Q176 443 178 448Q180 452 182 457Q184 462 196 467Z"/><circle cx="220" cy="472" r="5"/><circle cx="236" cy="473" r="3"/><circle cx="130" cy="554" r="5"/><circle cx="128" cy="572" r="3"/><circle cx="97" cy="553" r="5"/><circle cx="89" cy="570" r="3"/><circle cx="63" cy="485" r="5"/><circle cx="48" cy="488" r="3"/><circle cx="59" cy="449" r="5"/><circle cx="43" cy="445" r="3"/></g><g class="f-w s4"><path d="M142 148Q144 150 143 153Q142 155 149 160Q157 166 147 165Q138 164 143 173Q148 182 139 176Q130 170 129 178Q128 187 125 181Q122 175 119 175Q116 176 114 175Q111 174 105 178Q98 181 100 175Q101 169 99 167Q98 165 96 163Q95 160 85 160Q74 159 84 155Q94 151 87 147Q79 144 87 142Q95 140 89 132Q83 123 92 127Q101 131 103 130Q106 129 108 128Q111 128 113 126Q115 124 117 126Q119 127 123 127Q126 126 128 128Q130 130 138 125Q145 120 141 127Q137 135 140 137Q142 140 141 142Q140 145 142 148Z"/><circle cx="164" cy="169" r="3"/><circle cx="173" cy="173" r="2"/><circle cx="153" cy="188" r="3"/><circle cx="160" cy="196" r="2"/><circle cx="130" cy="194" r="3"/><circle cx="133" cy="202" r="2"/><circle cx="95" cy="187" r="3"/><circle cx="90" cy="195" r="2"/><circle cx="66" cy="161" r="3"/><circle cx="55" cy="163" r="2"/></g><g class="ball"><circle cx="478" cy="452" r="34" class="f-w"/><path d="M450 438q28-16 56 0" class="seam"/></g></g><g class="target"><g class="rings"><circle cx="300" cy="300" r="200" class="r1"/><circle cx="300" cy="300" r="150" class="r2"/><circle cx="300" cy="300" r="100" class="r3"/><circle cx="300" cy="300" r="50" class="r4"/></g><g class="cross"><path d="M300 40V220M300 380V560M40 300H220M380 300H560"/><path d="M150 292V308M292 150H308"/><path d="M175 292V308M292 175H308"/><path d="M200 292V308M292 200H308"/><path d="M225 292V308M292 225H308"/><path d="M375 292V308M292 375H308"/><path d="M400 292V308M292 400H308"/><path d="M425 292V308M292 425H308"/><path d="M450 292V308M292 450H308"/></g><g class="hits"><circle cx="322" cy="276" r="11"/><circle cx="268" cy="338" r="9"/><circle cx="352" cy="352" r="8"/></g></g></svg></div>
-    </div>
-    <div class="words" data-rv>
-      <p class="eyebrow">Groups and parties</p>
-      <h2>Bring your group</h2>
-      <p class="lede">CQB training days for single players and formed teams.</p>
-      <div class="go"><button class="btn primary" data-go="parties">Price your group</button></div>
-    </div>
-  </div>
-
-  <!-- everything else you run besides the game: only when your pages name it -->
-  <div class="band cb accent acts">
+  <!-- your photographs, printed and pinned up -->
+  <div class="band cb accent printwall">
     <div class="wrap">
-      <div class="sechead" data-rv><div><p class="eyebrow">More to do</p><h2>Not just the game</h2></div></div>
-      <p class="actlist" data-split>CQB training days, military simulation games, gift cards, on-site shop</p>
-      <div class="go"><button class="btn primary" data-go="parties">Ask about a group day</button></div>
-    </div>
-  </div>
-
-  <!-- the site: your photographs -->
-  <div class="band cb ink">
-    <div class="wrap">
-      <div class="sechead" data-rv><div><p class="eyebrow">Take a look</p><h2>The site</h2></div></div>
-      <div class="reel swipe" data-ph="1" data-ph-kind="photo"><span class="phtag">Your own photographs of the ground</span>
-        
-        
-        
-        
+      <h2>The site</h2>
+      <div class="prints">
+        <figure data-fill="any"></figure><figure data-fill="any"></figure><figure data-fill="any"></figure><figure data-fill="any"></figure><figure data-fill="any"></figure><figure data-fill="any"></figure>
       </div>
-      <div class="siteart" data-sport="airsoft"><p class="big2">Four floors of CQB, semi auto only</p><div class="artbox" aria-hidden="true"><svg class="art" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g class="splat"><g class="f-z s1"><path d="M443 286Q482 291 440 300Q399 310 450 332Q502 355 448 347Q394 339 440 378Q486 416 433 393Q380 370 391 396Q401 423 378 407Q355 392 368 418Q380 445 360 428Q339 412 331 412Q324 413 314 413Q303 413 296 411Q289 409 285 410Q280 411 269 411Q258 411 253 410Q247 410 223 434Q199 459 207 426Q214 393 183 420Q151 446 172 410Q192 375 161 381Q130 388 158 362Q187 337 135 347Q83 357 129 338Q176 319 129 314Q82 310 128 296Q174 282 178 274Q182 267 182 260Q182 253 186 247Q190 241 192 231Q194 221 200 219Q206 216 209 212Q213 208 195 153Q178 98 214 147Q250 195 242 147Q234 99 252 143Q269 186 278 188Q286 191 293 185Q300 180 308 185Q315 191 325 189Q336 186 358 157Q380 129 372 166Q365 203 372 209Q379 216 379 222Q379 228 388 233Q396 237 395 250Q394 263 395 265Q397 268 401 275Q405 282 443 286Z"/><circle cx="517" cy="290" r="12"/><circle cx="563" cy="287" r="8"/><circle cx="541" cy="365" r="12"/><circle cx="591" cy="378" r="8"/><circle cx="521" cy="437" r="12"/><circle cx="568" cy="465" r="8"/><circle cx="422" cy="445" r="12"/><circle cx="448" cy="474" r="8"/><circle cx="397" cy="471" r="12"/><circle cx="419" cy="505" r="8"/></g><g class="f-w s2"><path d="M518 135Q518 141 517 146Q515 150 513 154Q512 158 512 164Q511 170 518 186Q524 201 509 191Q494 181 494 200Q494 219 484 205Q475 191 471 188Q467 185 460 185Q453 186 449 183Q445 180 442 177Q439 174 436 171Q433 169 431 165Q430 160 412 158Q394 155 406 147Q418 140 408 134Q397 128 412 123Q426 119 428 116Q429 113 434 110Q438 107 442 104Q447 101 449 97Q452 94 455 73Q458 52 465 72Q473 93 484 80Q495 67 494 84Q493 100 507 92Q521 85 514 99Q506 113 528 108Q551 103 535 115Q518 128 518 135Z"/><circle cx="533" cy="212" r="5"/><circle cx="546" cy="227" r="3"/><circle cx="498" cy="234" r="5"/><circle cx="504" cy="253" r="3"/><circle cx="381" cy="158" r="5"/><circle cx="363" cy="161" r="3"/><circle cx="384" cy="126" r="5"/><circle cx="367" cy="123" r="3"/><circle cx="456" cy="36" r="5"/><circle cx="453" cy="14" r="3"/></g><g class="f-k s3"><path d="M196 467Q208 472 195 474Q182 477 183 483Q183 489 179 491Q174 494 173 499Q172 504 167 505Q162 507 157 509Q152 512 148 512Q143 512 137 527Q132 542 129 529Q127 516 115 528Q104 540 107 520Q110 500 108 498Q106 497 102 494Q98 490 86 487Q75 483 86 475Q97 468 85 460Q72 452 85 453Q99 454 93 441Q87 428 97 432Q108 436 106 420Q103 404 115 417Q128 430 130 416Q132 401 139 415Q145 428 149 429Q153 430 158 429Q163 428 167 434Q171 439 173 441Q176 443 178 448Q180 452 182 457Q184 462 196 467Z"/><circle cx="220" cy="472" r="5"/><circle cx="236" cy="473" r="3"/><circle cx="130" cy="554" r="5"/><circle cx="128" cy="572" r="3"/><circle cx="97" cy="553" r="5"/><circle cx="89" cy="570" r="3"/><circle cx="63" cy="485" r="5"/><circle cx="48" cy="488" r="3"/><circle cx="59" cy="449" r="5"/><circle cx="43" cy="445" r="3"/></g><g class="f-w s4"><path d="M142 148Q144 150 143 153Q142 155 149 160Q157 166 147 165Q138 164 143 173Q148 182 139 176Q130 170 129 178Q128 187 125 181Q122 175 119 175Q116 176 114 175Q111 174 105 178Q98 181 100 175Q101 169 99 167Q98 165 96 163Q95 160 85 160Q74 159 84 155Q94 151 87 147Q79 144 87 142Q95 140 89 132Q83 123 92 127Q101 131 103 130Q106 129 108 128Q111 128 113 126Q115 124 117 126Q119 127 123 127Q126 126 128 128Q130 130 138 125Q145 120 141 127Q137 135 140 137Q142 140 141 142Q140 145 142 148Z"/><circle cx="164" cy="169" r="3"/><circle cx="173" cy="173" r="2"/><circle cx="153" cy="188" r="3"/><circle cx="160" cy="196" r="2"/><circle cx="130" cy="194" r="3"/><circle cx="133" cy="202" r="2"/><circle cx="95" cy="187" r="3"/><circle cx="90" cy="195" r="2"/><circle cx="66" cy="161" r="3"/><circle cx="55" cy="163" r="2"/></g><g class="ball"><circle cx="478" cy="452" r="34" class="f-w"/><path d="M450 438q28-16 56 0" class="seam"/></g></g><g class="target"><g class="rings"><circle cx="300" cy="300" r="200" class="r1"/><circle cx="300" cy="300" r="150" class="r2"/><circle cx="300" cy="300" r="100" class="r3"/><circle cx="300" cy="300" r="50" class="r4"/></g><g class="cross"><path d="M300 40V220M300 380V560M40 300H220M380 300H560"/><path d="M150 292V308M292 150H308"/><path d="M175 292V308M292 175H308"/><path d="M200 292V308M292 200H308"/><path d="M225 292V308M292 225H308"/><path d="M375 292V308M292 375H308"/><path d="M400 292V308M292 400H308"/><path d="M425 292V308M292 425H308"/><path d="M450 292V308M292 450H308"/></g><g class="hits"><circle cx="322" cy="276" r="11"/><circle cx="268" cy="338" r="9"/><circle cx="352" cy="352" r="8"/></g></g></svg></div></div>
-      <p class="note"><b>Why</b><span>Your photographs, labelled as photographs, four to a row, a row a thumb swipes on a phone; a generated stand-in says so on the picture until you send the real one.</span></p>
+      <p class="pw-line">Four floors of CQB, semi auto only</p>
+    </div>
+  </div>
+
+  <!-- groups, in one bright band -->
+  <div class="band cb zing crowd">
+    <div class="wrap">
+      <div><h2>Bring your group</h2>
+      <p class="lede">CQB training days for single players and formed teams.</p></div>
+      <div><p class="also-h">Also here</p><p class="actlist mini" data-split data-less>CQB training days, military simulation games, gift cards, on-site shop</p>
+      <div class="go"><button class="btn primary" data-go="parties">Price your group</button><button class="btn ghost" data-go="book">Book a game day</button></div></div>
     </div>
   </div>
 
   <!-- reviews, verbatim: only when you have them -->
   
 
-  <!-- questions -->
-  <div class="band cb tint">
-    <div class="wrap qa">
-      <div class="sechead" data-rv style="display:block"><div><p class="eyebrow">Straight answers</p><h2>Good questions</h2></div></div>
-      <div class="faq" id="faq">
-        
-        <details><summary>What can we do at Tac House Spartan Airsoft?</summary>
-          <div class="ans">Airsoft; also CQB training days, military simulation games, gift cards, on-site shop.</div></details>
-        
-        <details><summary>How much does it cost?</summary>
-          <div class="ans">Own Gunner: £39 a player, full day (a full day of airsoft with your own kit). Open day with hire package: £59 a player, full day (hire gun, face mask and 3,000 BBs). CQB training days: Ask for a price.</div></details>
-        
-        <details><summary>Is there a minimum age?</summary>
-          <div class="ans">11 with a parent or guardian, 16 without.</div></details>
-        
-        <details><summary>When are you open?</summary>
-          <div class="ans">Sundays, on listed dates.</div></details>
-        
-        <details><summary>What time should we arrive?</summary>
-          <div class="ans">Gates open at 08:15 and we finish by 16:30; gates close at 09:30 and the safety brief is at 09:45.</div></details>
-        
-        <details><summary>What is included?</summary>
-          <div class="ans">The hire package includes a hire gun, a face mask and 3,000 BBs. You pay a £19 deposit when you book.</div></details>
-        
-        <details><summary>What is the site like?</summary>
-          <div class="ans">Indoors, in the former Stanley Tools factory on Rutland Road, Sheffield. Four floors of CQB, semi auto only.</div></details>
-        
-        <details><summary>Where are you?</summary>
-          <div class="ans">Former Stanley Tools Factory, Rutland Road, Sheffield, S3 9PP.</div></details>
-        
+  <!-- the finish: the questions people ask, and how to get there -->
+  <div class="band cb wash finish">
+    <div class="wrap finrow">
+      <div>
+        <h2>Good questions</h2>
+        <div class="faq" id="faq" data-few="4">
+          
+          <details><summary>What can we do at Tac House Spartan Airsoft?</summary>
+            <div class="ans">Airsoft; also CQB training days, military simulation games, gift cards, on-site shop.</div></details>
+          
+          <details><summary>How much does it cost?</summary>
+            <div class="ans">Own Gunner: £39 a player, full day (a full day of airsoft with your own kit). Open day with hire package: £59 a player, full day (hire gun, face mask and 3,000 BBs). CQB training days: Ask for a price.</div></details>
+          
+          <details><summary>Is there a minimum age?</summary>
+            <div class="ans">11 with a parent or guardian, 16 without.</div></details>
+          
+          <details><summary>When are you open?</summary>
+            <div class="ans">Sundays, on listed dates.</div></details>
+          
+          <details><summary>What time should we arrive?</summary>
+            <div class="ans">Gates open at 08:15 and we finish by 16:30; gates close at 09:30 and the safety brief is at 09:45.</div></details>
+          
+          <details><summary>What is included?</summary>
+            <div class="ans">The hire package includes a hire gun, a face mask and 3,000 BBs. You pay a £19 deposit when you book.</div></details>
+          
+          <details><summary>What is the site like?</summary>
+            <div class="ans">Indoors, in the former Stanley Tools factory on Rutland Road, Sheffield. Four floors of CQB, semi auto only.</div></details>
+          
+          <details><summary>Where are you?</summary>
+            <div class="ans">Former Stanley Tools Factory, Rutland Road, Sheffield, S3 9PP.</div></details>
+          
+        </div>
       </div>
-      <p class="note"><b>AI</b><span>Each question is phrased the way people type it and answered in the first sentence, in your own words from your pages, and published as FAQPage structured data. Only the verified answers go into the structured data.</span></p>
+      <div class="herebox">
+        <p class="eyebrow">Find us</p>
+        <p class="addr"><span>Former Stanley Tools Factory, Rutland Road, Sheffield</span><span>S3 9PP</span></p>
+        <div class="how">
+          <a class="btn primary lg" href="https://www.google.com/maps/dir/?api=1&amp;destination=S3+9PP" target="_blank" rel="noopener">Directions</a>
+          <a class="btn ghost lg" href="tel:+447540955997">Call 07540 955997</a>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- find us -->
-  <div class="band cb deep">
-    <div class="wrap findus">
-      <div data-rv>
-        <p class="eyebrow">Find us</p>
-        <p class="addr"><span>Former Stanley Tools Factory, Rutland Road, Sheffield</span><span>S3 9PP</span></p>
-      </div>
-      <div class="how" data-rv>
-        <a class="btn primary lg" href="https://www.google.com/maps/dir/?api=1&amp;destination=S3+9PP" target="_blank" rel="noopener">Directions</a>
-        <a class="btn ghost lg" href="tel:+447540955997">Call 07540 955997</a>
-      </div>
-    </div>
-  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </section>
 
 <!-- ============ GAME DAYS ============ -->
@@ -2547,17 +3024,17 @@ svg.cb-still,svg.cb-still *{animation:none!important}
     <div class="wrap">
       <div class="pkglist">
         
-        <article class="pkgrow">
+        <article data-pkg-act="airsoft" class="pkgrow">
           <div><p class="eyebrow">airsoft</p><h3>Own Gunner</h3><p class="small">A full day of airsoft with your own kit</p></div>
           <div class="pkgbuy"><p class="price">£39</p><p class="small">a player</p><button class="btn primary sm" data-go="book" data-pkg-i="0">Book</button></div>
         </article>
         
-        <article class="pkgrow">
+        <article data-pkg-act="airsoft" class="pkgrow">
           <div><p class="eyebrow">airsoft</p><h3>Open day with hire package</h3><p class="small">Hire gun, face mask and 3,000 BBs</p></div>
           <div class="pkgbuy"><p class="price">£59</p><p class="small">a player</p><button class="btn primary sm" data-go="book" data-pkg-i="1">Book</button></div>
         </article>
         
-        <article class="pkgrow">
+        <article data-pkg-act="airsoft" class="pkgrow">
           <div><p class="eyebrow">airsoft</p><h3>CQB training days</h3></div>
           <div class="pkgbuy"><p class="price">Ask for a price</p><a class="btn primary sm" href="tel:+447540955997">Ask: 07540 955997</a></div>
         </article>
@@ -2783,7 +3260,7 @@ svg.cb-still,svg.cb-still *{animation:none!important}
 /* One object, written by engine/build.mjs out of businesses/<slug>.json. Every
    engine part reads its business-specific values from here, so no part carries
    a client's name, price, date, copy or file name. */
-const CONFIG = {"groupDeposit":null,"labels":{"next":"Next game day","day":"Game day","book":"Book a game day"},"slug":"tac-house-spartan-ii","layout":"colour-block","business":{"name":"Tac House Spartan Airsoft","short":"Tac House Spartan","legalName":"Tac House Spartan Airsoft","kind":"Airsoft site","site":"https://tachousespartan.com","domain":"tachousespartan.com","phone":"07540 955997","phoneE164":"+447540955997","street":"Former Stanley Tools Factory, Rutland Road","town":"Sheffield","county":"","postcode":"S3 9PP","address":"Former Stanley Tools Factory, Rutland Road, Sheffield, S3 9PP","address_short":"Former Stanley Tools Factory, Rutland Road &middot; Sheffield &middot; S3 9PP","address_lines":"Former Stanley Tools Factory, Rutland Road<br>Sheffield<br>S3 9PP","place":"Former Stanley Tools Factory, Rutland Road, Sheffield","facebook":"https://www.facebook.com/profile.php?id=100063527293822","email":"tachousespartan@gmail.com","rating":"4.7","reviews":"194","geo":{"lat":"53.39638","lng":"-1.471161"},"addressLine":"Former Stanley Tools Factory, Rutland Road, Sheffield, S3 9PP","postcodeUrl":"S3+9PP"},"design":{"display":"Cinzel","body":"Barlow Semi Condensed","mono":"Share Tech Mono","accent":"#CCA854","hero":"split: type left on black, the Stanley Tools frontage right, the Spartan roundel as a watermark","images":"theirs: the Spartan roundel, the Stanley Tools frontage, the lightning composite, a gameplay photograph, three pieces of their own Spartan artwork (flagged as artwork, not photographs of the site), the FPS chart.","tokens":{"--ui":"\"Barlow Semi Condensed\", \"Arial Narrow\", ui-sans-serif, system-ui, sans-serif","--mono":"\"Share Tech Mono\", ui-monospace, SFMono-Regular, Menlo, monospace","--red":"#CCA854","--red-2":"#E4CC84","--red-hi":"#E4CC84","--red-ink":"#E4CC84","--red-ghost":"#3D2712","--sign":"#8C3A2B","--sign-ink":"#FFFFFF","--stripe":"repeating-linear-gradient(135deg,#CCA854 0 14px,#12100B 14px 28px)","--ph":"#D4884A","--ph-ghost":"#33200E"},"fonts":["Cinzel:wght@700;900","Barlow Semi Condensed:wght@400;500;600;700","Share Tech Mono"],"map":{"spots":{"gate":{"x":47,"y":34},"street":{"x":53,"y":52},"safe":{"x":38,"y":70}}},"flyin":{"style":"sat-intel","placement":"the-ground","motion":"descend","tint":"amber","reveal":"scan-wipe","source":"still","duration":3.9,"pitch":-45,"heading":20,"altitude":420,"target":{"lat":53.39638,"lng":-1.471161},"fields":[{"label":"Site","value":"Rutland Road"},{"label":"Grid","value":"S3 9PP"},{"label":"Floors","value":"Four"},{"label":"Size","value":"100,000 sq ft"}],"fields_source":"facts.address_street, facts.postcode, facts.floors, facts.site_size","note":"Film parked in .parked/tac-house-spartan-ii/ (the recorded passes pan sideways); the page uses the settled frame as the still."},"tokens_before_brand89":{"--display":"\"Cinzel\", \"Trajan Pro\", Georgia, serif","--bg":"#24100C","--surface":"#2E1712","--surface-2":"#3A1F18","--sunk":"#1A0B08","--line":"#4A2A22","--line-soft":"#3A1F18","--line-strong":"#6A3E33","--text":"#F7F2E8","--text-2":"#DCCFC0","--text-3":"#B8A695","--on-red":"#12100B","--go":"#5FBFA8","--go-ghost":"#143028"}},"brand":{"palette":{"paper":"#F4F2EC","ink":"#0A0A0A","accent":"#D0AE59","accent_ink":"#816C37","muted":"#6C6B69"},"type":{"display":"Playfair Display","source":"https://www.tachousespartan.com/","display_spec":"Playfair Display:wght@400;700;900"},"source":"https://www.tachousespartan.com/: Gold Spartan helmet in a gold Greek-key ring on black. The site itself is cream with black serif italic headings.","reviewed":"brand89, 2026-12-23","checked":{"ink_on_paper":17.69,"accent_ink_on_paper":4.54,"muted_on_paper":4.76,"scheme":"light"},"tone":"light ground, one accent, a serif for the headlines"},"assets":{"logo":"assets/img-4.png","logo-2":"assets/img-4.png","logo-3":"assets/img-4.png","hero-1":"assets/img-1.jpg","photo-3":"assets/img-1.jpg","photo-1":"assets/img-2.jpg","photo-2":"assets/img-3.jpg","aerial":"assets/aerial.jpg","img-4":"assets/img-4.png","img-4.png":"assets/img-4.png","img-1":"assets/img-1.jpg","img-1.jpg":"assets/img-1.jpg","img-2":"assets/img-2.jpg","img-2.jpg":"assets/img-2.jpg","img-3":"assets/img-3.jpg","img-3.jpg":"assets/img-3.jpg","logo-helmet":"assets/logo-helmet.png","logo-helmet.png":"assets/logo-helmet.png","frontage":"assets/frontage.png","frontage.png":"assets/frontage.png","players":"assets/players.png","players.png":"assets/players.png","lightning":"assets/lightning.jpg","lightning.jpg":"assets/lightning.jpg","art-phalanx":"assets/art-phalanx.png","art-phalanx.png":"assets/art-phalanx.png","art-rain":"assets/art-rain.png","art-rain.png":"assets/art-rain.png","art-splatter":"assets/art-splatter.png","art-splatter.png":"assets/art-splatter.png","fps-chart":"assets/fps-chart.jpg","fps-chart.jpg":"assets/fps-chart.jpg","aerial.jpg":"assets/aerial.jpg","hero-players":"assets/hero-players.jpg","hero-players.jpg":"assets/hero-players.jpg","hero-frontage":"assets/hero-frontage.jpg","hero-frontage.jpg":"assets/hero-frontage.jpg","hero-spartan":"assets/hero-spartan.jpg","hero-spartan.jpg":"assets/hero-spartan.jpg","hero-phalanx":"assets/hero-phalanx.jpg","hero-phalanx.jpg":"assets/hero-phalanx.jpg"},"siteUrl":"https://thinkwork.info/airsoft/tac-house-spartan-ii/","aocUrl":"","consoleUrl":"https://app.tryampd.com/demo/try/38c1e99d75754ff7b7c4fe7b1424a087","fares":{"walkon":{"full":{"n":35,"m":30},"half":{"n":22,"m":18}},"hire":{"full":{"n":59,"m":59},"half":{"n":59,"m":59}},"sample":true},"membership":{"price":60,"year":"12 months from the day you join","yearEnd":"12 months on","renewMonth":"the month it runs out","hidden":true,"sample":true,"note":"No membership is published on their site: hidden."},"schedule":{"times":["08:15","","16:30"],"timesSample":false,"lunch":"","regular":{"day":0,"dayName":"Sunday","label":"Game day","detail":"Gates open at 08:15 and we finish by 16:30.","count":4},"breakFrom":"12-24","breakTo":"01-01","cap":60,"hoursText":"","timesFor":[],"timesBy":{},"timesDays":{},"timesSource":"https://www.tachousespartan.com/event-details-registration/the-stan-open-game-day-150","words":"Sundays, on listed dates.","short":"Sundays, on listed dates.","daysSource":"https://www.tachousespartan.com/","weekly":[],"upcoming":[{"date":"2026-12-27","name":"Christmas special","source":"https://www.tachousespartan.com/"},{"date":"2027-01-03","name":"Airsoft game day","source":"https://www.tachousespartan.com/"},{"date":"2027-01-10","name":"Airsoft game day","source":"https://www.tachousespartan.com/"},{"date":"2027-01-17","name":"Airsoft game day","source":"https://www.tachousespartan.com/"},{"date":"2027-01-24","name":"Airsoft game day","source":"https://www.tachousespartan.com/"},{"date":"2027-01-31","name":"Airsoft game day","source":"https://www.tachousespartan.com/"}]},"events":[],"sports":["airsoft"],"packages":[{"key":"own-gunner","activity":"airsoft","name":"Own Gunner","price":39,"unit":"a player","per_player":true,"group_size":null,"includes":"a full day of airsoft with your own kit","ages":"","min_group":null,"group":"","duration":"full day","source":"https://www.tachousespartan.com/event-details-registration/the-stan-open-game-day-150","quote":"Own Gunner £39 ... Full day of airsoft action with your own kit. Pay £19 deposit and balance of £20 to be paid on arrival.","sample":false,"from":false,"unconfirmed":false,"price_text":"£39","days":[],"dates":[],"booking":"game days","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£39 a player, full day"},{"key":"open-day-with-hire-package","activity":"airsoft","name":"Open day with hire package","price":59,"unit":"a player","per_player":true,"group_size":null,"includes":"hire gun, face mask and 3,000 BBs","ages":"","min_group":null,"group":"","duration":"full day","source":"https://www.tachousespartan.com/event-details-registration/the-stan-open-game-day-150","quote":"Open day with Hire package £59 ... Full day of airsoft with Hire gun & facemask plus 3,000 bbs. Walk On Price £59 with a £19 Deposit on booking PER player booked. £40 balance due on arrival.","sample":false,"from":false,"unconfirmed":false,"price_text":"£59","days":[],"dates":[],"booking":"game days","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£59 a player, full day"},{"key":"cqb-training-days","activity":"airsoft","name":"CQB training days","price":null,"unit":"","per_player":false,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://www.tachousespartan.com/","quote":"we can provide specialist training days for single players or already formed teams to build and hone their CQB skills.","sample":false,"from":false,"unconfirmed":false,"price_text":"Ask for a price","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"Ask for a price"}],"usePackages":true,"fareKind":{"walkon.full.n":"sample","walkon.full.m":"sample","walkon.half.n":"sample","walkon.half.m":"sample","hire.full.n":"fact","hire.full.m":"derived","hire.half.n":"derived","hire.half.m":"derived"},"lead":"airsoft","activities":["CQB training days","military simulation games","gift cards","on-site shop"],"mode":"proposal","ref":"TS","copy":{"fareboard":{"sumOwn":"Our prices, on the page.<br>Not behind a button.","sumMember":"A member price<br>is proposed.","lineOwn":"Our prices, as on our ticket page.","lineMember":"Membership is proposed, not on sale: a price we set, taken off every game day, on a card that renews itself."},"breakEven":"At a £5 gap a £60 membership pays back on the twelfth game day; at £10 it is the sixth. The figures are yours to set.","renewToast":"Renewal opens a month before it runs out: one pay link, 12 months from the day it renews, proposed.","todayTake":"a deposit on your Wix ticket page and the balance at the door","band1":"Old skool airsoft values.","band2":"CQB training days, too.","band3":"Gates open at 8.15am.","shop_title":"Our shop, now online","shop_line":"Order online, then collect on the day or have it delivered."},"sample":{"fares":{"price_nonmember_walkon_full":35,"price_member_walkon_full":30,"price_nonmember_walkon_half":22,"price_member_walkon_half":18,"price_nonmember_hire_full":59,"price_member_hire_full":52,"price_nonmember_hire_half":35,"price_member_hire_half":30},"spaces":[24,11,31,18,6,27,14,36,9,22,29,16],"addons":[],"block":{"price":300,"days":10,"dayRate":30,"label":"Ten game day block, proposed"},"products":[],"model":{"days":52,"addAvg":6,"groupAvg":420,"foodPer":0,"depositPct":0.32,"platformFeePct":0},"live":{"day":"Sunday","time":"11:02","game":2,"of":6,"next":"11:30","onSite":41,"inGate":38,"closed":"09:45"},"backend":{"names":["Danny Hallam","Rhys Ackroyd","Callum Broadbent","Sophie Wainwright","Tom Illingworth","Kian Marsden","Lewis Hobson","Jordan Beevers","Amy Whitham","Connor Slack","Ellis Naylor","Nathan Crossley","Liam Shirtcliffe","Harvey Ogden","Owen Bardsley","Olivia Gledhill","Ryan Womack","Tyler Sanderson","Mason Bramall","Zak Hinchliffe","Reece Barraclough","Finlay Hepworth","Alfie Sykes","Charlie Rotherforth","George Fretwell","Kyle Swinden","Lucy Thorpe","Priya Chauhan","Ben Micklethwaite","Joel Dransfield","Isaac Bintcliffe","Louie Shaw","Freddie Bagshaw","Archie Womersley","Chloe Bedford","Dan Hemingway","Ellis Cutts","Max Battye","Rhys Oxley","Molly Tinker","Jake Ramsden","Adam Furniss","Aaron Guest"],"mix":[["walkon","full",true,8],["walkon","full",false,9],["walkon","half",false,3],["hire","full",true,2],["hire","full",false,7],["hire","half",false,2]],"bookings":[["THS-4K7Q","Sam Ridley","next",1,0,"full",true,"paid",0,false],["THS-7H2M","Lewis Armstrong","next",2,0,"full",false,"paid",0,false],["THS-9P1X","Chloe Bainbridge","next",0,1,"full",false,"paid",6,false],["THS-2R8C","Dan Metcalfe","next",0,3,"full",false,"paid",0,false],["THS-5T3L","Priya Nair","next",1,0,"half",false,"waiver",0,false],["THS-8W6B","Josh Tennant",0,1,0,"full",false,"paid",0,false],["THS-3M9K","Ellie Robson",0,1,0,"full",true,"paid",0,false],["THS-6Q4D","Callum Fenwick",2,1,0,"full",true,"paid",0,true],["THS-1Z7N","Kate Harrison",2,2,1,"half",false,"paid",0,false],["THS-0V5S","Tom Applegarth",3,0,1,"full",true,"paid",0,false],["THS-4J2F","Megan Storey",3,4,0,"full",false,"paid",0,false],["THS-7B8H","Ryan Coates",1,1,0,"full",false,"paid",0,false]],"members":[["Callum Fenwick","20 Sep",1,0],["Ellie Robson","14 Sep",2,0],["Tom Applegarth","6 Sep",3,0],["Sam Ridley","1 Mar",4,0],["Amy Proud","1 Mar",11,2],["Kieran Walton","1 Mar",14,0],["Jordan Peart","1 Mar",8,3],["Liam Stobbs","1 Mar",19,1],["Sophie Gill","1 Mar",6,6],["Harvey Blackett","1 Mar",22,0]],"lastYear":905,"lastYearPlayers":38,"noWaiver":[2,7,13,19,26,29,30],"under18":[4,11,17,24,28],"pinName":"Danny Hallam","pre":{"lunch":{"n":6,"p":10,"label":"Rentals held"},"hpa":{"n":7,"p":1,"label":"HPA fills"},"bb":{"n":11,"p":11,"label":"Bags of BBs"}},"joinedToday":2,"walkups":190,"cardFees":71,"chronoTime":"10:30","bracketSize":32,"membersCount":112,"entrants":["Josh Tennant","Ellie Robson","Kieran Walton","Liam Stobbs","Harvey Blackett","Mason Craggs","Zak Elliott","Reece Hutchinson","Finlay Dent","Alfie Marley","Charlie Wearmouth","George Pickering","Kyle Snowdon","Adam Featherstone","Nathan Bell","Owen Hodgson","Isaac Thwaites","Louie Dixon"],"moneyLines":[["Session tickets, own kit","61 players over four sessions, sample",1220],["Rental","42 rentals out, booked ahead",1260],["Memberships","14 joined at the checkout",840],["Pre-orders","HPA, BBs, rentals held",214],["Parties and business events","3 deposits held",270],["Gift vouchers","switched off",0]],"payouts":[["Sun 6 Sep","Wed 9 Sep",1362,"paid"],["Sun 13 Sep","Wed 16 Sep",1527,"paid"],["Sun 20 Sep","Wed 23 Sep",1488,"paid"],["Sun 27 Sep","Wed 30 Sep",0,"pending"]],"annPost":"Members' night. Sunday 15 November. A member price on the door and free game perks, proposed. Book on the site."},"names":null,"blockOff":true},"content":{"jsonld":{"description":"Tac House Spartan Airsoft: airsoft game days. Walk on with your own kit or hire a package; book your place online.","fareLabels":{"walkon":"Own gunner","hire":"Hire package"},"faq":[{"q":"Where is The Stan?","a":"The former Stanley Tools factory, Rutland Road, Sheffield S3 9PP. Phone 07540 955997, email tachousespartan@gmail.com."},{"q":"How big is the site?","a":"One hundred thousand square feet of the former Stanley Tools factory, played over four floors."},{"q":"What does a game day cost?","a":"£59 for a game day with a hire gun, face mask and 3,000 BBs, or £35 if you bring your own kit. Both are booked with a deposit and the balance is paid on arrival."},{"q":"What time does a game day run?","a":"Gates from 08:20, safety brief at 09:45, off at 16:30."},{"q":"What is the FPS limit?","a":"350 fps for AEGs, semi auto only. The limit on site is 1 joule actual with a 1.14 joule max variance, and every weapon is chrono checked before play."},{"q":"How old do you have to be?","a":"Eleven years old if you play with a parent or guardian, sixteen if you do not."},{"q":"Can I use pyro?","a":"No. Pyro is not allowed anywhere within the site, and smoke grenades of any type are not allowed inside buildings."},{"q":"What should I bring?","a":"A torch, because in some areas it is dark or the light is dim, and shoes with adequate ankle support. Eye protection must resist 500 fps at point blank, and players aged 17 and under must wear full face protection."}]},"labels":{"walkon":"Own gunner","hire":"Hire package","half":"half day","_note":"Ticket vocabulary read by days.js, booking.js and backend.js, taken from your own ticket page."}},"cesiumToken":"","faq":[{"key":"what","q":"What can we do at Tac House Spartan Airsoft?","a":"Airsoft; also CQB training days, military simulation games, gift cards, on-site shop."},{"key":"price","q":"How much does it cost?","a":"Own Gunner: £39 a player, full day (a full day of airsoft with your own kit). Open day with hire package: £59 a player, full day (hire gun, face mask and 3,000 BBs). CQB training days: Ask for a price."},{"key":"age","q":"Is there a minimum age?","a":"11 with a parent or guardian, 16 without."},{"key":"days","q":"When are you open?","a":"Sundays, on listed dates."},{"key":"arrive","q":"What time should we arrive?","a":"Gates open at 08:15 and we finish by 16:30; gates close at 09:30 and the safety brief is at 09:45."},{"key":"kit","q":"What is included?","a":"The hire package includes a hire gun, a face mask and 3,000 BBs. You pay a £19 deposit when you book."},{"key":"site","q":"What is the site like?","a":"Indoors, in the former Stanley Tools factory on Rutland Road, Sheffield. Four floors of CQB, semi auto only."},{"key":"where","q":"Where are you?","a":"Former Stanley Tools Factory, Rutland Road, Sheffield, S3 9PP."}]};
+const CONFIG = {"groupDeposit":null,"labels":{"next":"Next game day","day":"Game day","book":"Book a game day"},"slug":"tac-house-spartan-ii","layout":"colour-block","business":{"name":"Tac House Spartan Airsoft","short":"Tac House Spartan","legalName":"Tac House Spartan Airsoft","kind":"Airsoft site","site":"https://tachousespartan.com","domain":"tachousespartan.com","phone":"07540 955997","phoneE164":"+447540955997","street":"Former Stanley Tools Factory, Rutland Road","town":"Sheffield","county":"","postcode":"S3 9PP","address":"Former Stanley Tools Factory, Rutland Road, Sheffield, S3 9PP","address_short":"Former Stanley Tools Factory, Rutland Road &middot; Sheffield &middot; S3 9PP","address_lines":"Former Stanley Tools Factory, Rutland Road<br>Sheffield<br>S3 9PP","place":"Former Stanley Tools Factory, Rutland Road, Sheffield","facebook":"https://www.facebook.com/profile.php?id=100063527293822","email":"tachousespartan@gmail.com","rating":"4.7","reviews":"194","geo":{"lat":"53.39638","lng":"-1.471161"},"addressLine":"Former Stanley Tools Factory, Rutland Road, Sheffield, S3 9PP","postcodeUrl":"S3+9PP"},"design":{"display":"Cinzel","body":"Barlow Semi Condensed","mono":"Share Tech Mono","accent":"#CCA854","hero":"split: type left on black, the Stanley Tools frontage right, the Spartan roundel as a watermark","images":"theirs: the Spartan roundel, the Stanley Tools frontage, the lightning composite, a gameplay photograph, three pieces of their own Spartan artwork (flagged as artwork, not photographs of the site), the FPS chart.","tokens":{"--ui":"\"Barlow Semi Condensed\", \"Arial Narrow\", ui-sans-serif, system-ui, sans-serif","--mono":"\"Share Tech Mono\", ui-monospace, SFMono-Regular, Menlo, monospace","--red":"#CCA854","--red-2":"#E4CC84","--red-hi":"#E4CC84","--red-ink":"#E4CC84","--red-ghost":"#3D2712","--sign":"#8C3A2B","--sign-ink":"#FFFFFF","--stripe":"repeating-linear-gradient(135deg,#CCA854 0 14px,#12100B 14px 28px)","--ph":"#D4884A","--ph-ghost":"#33200E"},"fonts":["Cinzel:wght@700;900","Barlow Semi Condensed:wght@400;500;600;700","Share Tech Mono"],"map":{"spots":{"gate":{"x":47,"y":34},"street":{"x":53,"y":52},"safe":{"x":38,"y":70}}},"flyin":{"style":"sat-intel","placement":"the-ground","motion":"descend","tint":"amber","reveal":"scan-wipe","source":"still","duration":3.9,"pitch":-45,"heading":20,"altitude":420,"target":{"lat":53.39638,"lng":-1.471161},"fields":[{"label":"Site","value":"Rutland Road"},{"label":"Grid","value":"S3 9PP"},{"label":"Floors","value":"Four"},{"label":"Size","value":"100,000 sq ft"}],"fields_source":"facts.address_street, facts.postcode, facts.floors, facts.site_size","note":"Film parked in .parked/tac-house-spartan-ii/ (the recorded passes pan sideways); the page uses the settled frame as the still."},"tokens_before_brand89":{"--display":"\"Cinzel\", \"Trajan Pro\", Georgia, serif","--bg":"#24100C","--surface":"#2E1712","--surface-2":"#3A1F18","--sunk":"#1A0B08","--line":"#4A2A22","--line-soft":"#3A1F18","--line-strong":"#6A3E33","--text":"#F7F2E8","--text-2":"#DCCFC0","--text-3":"#B8A695","--on-red":"#12100B","--go":"#5FBFA8","--go-ghost":"#143028"},"arrange":"solo-b"},"brand":{"palette":{"paper":"#F4F2EC","ink":"#0A0A0A","accent":"#D0AE59","accent_ink":"#816C37","muted":"#6C6B69"},"type":{"display":"Playfair Display","source":"https://www.tachousespartan.com/","display_spec":"Playfair Display:wght@400;700;900"},"source":"https://www.tachousespartan.com/: Gold Spartan helmet in a gold Greek-key ring on black. The site itself is cream with black serif italic headings.","reviewed":"brand89, 2026-12-23","checked":{"ink_on_paper":17.69,"accent_ink_on_paper":4.54,"muted_on_paper":4.76,"scheme":"light"},"tone":"light ground, one accent, a serif for the headlines"},"assets":{"logo":"assets/img-4.png","logo-2":"assets/img-4.png","logo-3":"assets/img-4.png","hero-1":"assets/img-1.jpg","photo-3":"assets/img-1.jpg","photo-1":"assets/img-2.jpg","photo-2":"assets/img-3.jpg","aerial":"assets/aerial.jpg","img-4":"assets/img-4.png","img-4.png":"assets/img-4.png","img-1":"assets/img-1.jpg","img-1.jpg":"assets/img-1.jpg","img-2":"assets/img-2.jpg","img-2.jpg":"assets/img-2.jpg","img-3":"assets/img-3.jpg","img-3.jpg":"assets/img-3.jpg","logo-helmet":"assets/logo-helmet.png","logo-helmet.png":"assets/logo-helmet.png","frontage":"assets/frontage.png","frontage.png":"assets/frontage.png","players":"assets/players.png","players.png":"assets/players.png","lightning":"assets/lightning.jpg","lightning.jpg":"assets/lightning.jpg","art-phalanx":"assets/art-phalanx.png","art-phalanx.png":"assets/art-phalanx.png","art-rain":"assets/art-rain.png","art-rain.png":"assets/art-rain.png","art-splatter":"assets/art-splatter.png","art-splatter.png":"assets/art-splatter.png","fps-chart":"assets/fps-chart.jpg","fps-chart.jpg":"assets/fps-chart.jpg","aerial.jpg":"assets/aerial.jpg","hero-players":"assets/hero-players.jpg","hero-players.jpg":"assets/hero-players.jpg","hero-frontage":"assets/hero-frontage.jpg","hero-frontage.jpg":"assets/hero-frontage.jpg","hero-spartan":"assets/hero-spartan.jpg","hero-spartan.jpg":"assets/hero-spartan.jpg","hero-phalanx":"assets/hero-phalanx.jpg","hero-phalanx.jpg":"assets/hero-phalanx.jpg"},"siteUrl":"https://thinkwork.info/airsoft/tac-house-spartan-ii/","aocUrl":"","consoleUrl":"https://app.tryampd.com/demo/try/38c1e99d75754ff7b7c4fe7b1424a087","fares":{"walkon":{"full":{"n":35,"m":30},"half":{"n":22,"m":18}},"hire":{"full":{"n":59,"m":59},"half":{"n":59,"m":59}},"sample":true},"membership":{"price":60,"year":"12 months from the day you join","yearEnd":"12 months on","renewMonth":"the month it runs out","hidden":true,"sample":true,"note":"No membership is published on their site: hidden."},"schedule":{"times":["08:15","","16:30"],"timesSample":false,"lunch":"","regular":{"day":0,"dayName":"Sunday","label":"Game day","detail":"Gates open at 08:15 and we finish by 16:30.","count":4},"breakFrom":"12-24","breakTo":"01-01","cap":60,"hoursText":"","timesFor":[],"timesBy":{},"timesDays":{},"timesSource":"https://www.tachousespartan.com/event-details-registration/the-stan-open-game-day-150","words":"Sundays, on listed dates.","short":"Sundays, on listed dates.","daysSource":"https://www.tachousespartan.com/","weekly":[],"upcoming":[{"date":"2026-12-27","name":"Christmas special","source":"https://www.tachousespartan.com/"},{"date":"2027-01-03","name":"Airsoft game day","source":"https://www.tachousespartan.com/"},{"date":"2027-01-10","name":"Airsoft game day","source":"https://www.tachousespartan.com/"},{"date":"2027-01-17","name":"Airsoft game day","source":"https://www.tachousespartan.com/"},{"date":"2027-01-24","name":"Airsoft game day","source":"https://www.tachousespartan.com/"},{"date":"2027-01-31","name":"Airsoft game day","source":"https://www.tachousespartan.com/"}]},"events":[],"sports":["airsoft"],"packages":[{"key":"own-gunner","activity":"airsoft","name":"Own Gunner","price":39,"unit":"a player","per_player":true,"group_size":null,"includes":"a full day of airsoft with your own kit","ages":"","min_group":null,"group":"","duration":"full day","source":"https://www.tachousespartan.com/event-details-registration/the-stan-open-game-day-150","quote":"Own Gunner £39 ... Full day of airsoft action with your own kit. Pay £19 deposit and balance of £20 to be paid on arrival.","sample":false,"from":false,"unconfirmed":false,"price_text":"£39","days":[],"dates":[],"booking":"game days","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£39 a player, full day","act":"airsoft"},{"key":"open-day-with-hire-package","activity":"airsoft","name":"Open day with hire package","price":59,"unit":"a player","per_player":true,"group_size":null,"includes":"hire gun, face mask and 3,000 BBs","ages":"","min_group":null,"group":"","duration":"full day","source":"https://www.tachousespartan.com/event-details-registration/the-stan-open-game-day-150","quote":"Open day with Hire package £59 ... Full day of airsoft with Hire gun & facemask plus 3,000 bbs. Walk On Price £59 with a £19 Deposit on booking PER player booked. £40 balance due on arrival.","sample":false,"from":false,"unconfirmed":false,"price_text":"£59","days":[],"dates":[],"booking":"game days","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£59 a player, full day","act":"airsoft"},{"key":"cqb-training-days","activity":"airsoft","name":"CQB training days","price":null,"unit":"","per_player":false,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://www.tachousespartan.com/","quote":"we can provide specialist training days for single players or already formed teams to build and hone their CQB skills.","sample":false,"from":false,"unconfirmed":false,"price_text":"Ask for a price","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"Ask for a price","act":"airsoft"}],"usePackages":true,"fareKind":{"walkon.full.n":"sample","walkon.full.m":"sample","walkon.half.n":"sample","walkon.half.m":"sample","hire.full.n":"fact","hire.full.m":"derived","hire.half.n":"derived","hire.half.m":"derived"},"activityGroups":[],"lead":"airsoft","activities":["CQB training days","military simulation games","gift cards","on-site shop"],"mode":"proposal","ref":"TS","copy":{"fareboard":{"sumOwn":"Our prices, on the page.<br>Not behind a button.","sumMember":"A member price<br>is proposed.","lineOwn":"Our prices, as on our ticket page.","lineMember":"Membership is proposed, not on sale: a price we set, taken off every game day, on a card that renews itself."},"breakEven":"At a £5 gap a £60 membership pays back on the twelfth game day; at £10 it is the sixth. The figures are yours to set.","renewToast":"Renewal opens a month before it runs out: one pay link, 12 months from the day it renews, proposed.","todayTake":"a deposit on your Wix ticket page and the balance at the door","band1":"Old skool airsoft values.","band2":"CQB training days, too.","band3":"Gates open at 8.15am.","shop_title":"Our shop, now online","shop_line":"Order online, then collect on the day or have it delivered."},"sample":{"fares":{"price_nonmember_walkon_full":35,"price_member_walkon_full":30,"price_nonmember_walkon_half":22,"price_member_walkon_half":18,"price_nonmember_hire_full":59,"price_member_hire_full":52,"price_nonmember_hire_half":35,"price_member_hire_half":30},"spaces":[24,11,31,18,6,27,14,36,9,22,29,16],"addons":[],"block":{"price":300,"days":10,"dayRate":30,"label":"Ten game day block, proposed"},"products":[],"model":{"days":52,"addAvg":6,"groupAvg":420,"foodPer":0,"depositPct":0.32,"platformFeePct":0},"live":{"day":"Sunday","time":"11:02","game":2,"of":6,"next":"11:30","onSite":41,"inGate":38,"closed":"09:45"},"backend":{"names":["Danny Hallam","Rhys Ackroyd","Callum Broadbent","Sophie Wainwright","Tom Illingworth","Kian Marsden","Lewis Hobson","Jordan Beevers","Amy Whitham","Connor Slack","Ellis Naylor","Nathan Crossley","Liam Shirtcliffe","Harvey Ogden","Owen Bardsley","Olivia Gledhill","Ryan Womack","Tyler Sanderson","Mason Bramall","Zak Hinchliffe","Reece Barraclough","Finlay Hepworth","Alfie Sykes","Charlie Rotherforth","George Fretwell","Kyle Swinden","Lucy Thorpe","Priya Chauhan","Ben Micklethwaite","Joel Dransfield","Isaac Bintcliffe","Louie Shaw","Freddie Bagshaw","Archie Womersley","Chloe Bedford","Dan Hemingway","Ellis Cutts","Max Battye","Rhys Oxley","Molly Tinker","Jake Ramsden","Adam Furniss","Aaron Guest"],"mix":[["walkon","full",true,8],["walkon","full",false,9],["walkon","half",false,3],["hire","full",true,2],["hire","full",false,7],["hire","half",false,2]],"bookings":[["THS-4K7Q","Sam Ridley","next",1,0,"full",true,"paid",0,false],["THS-7H2M","Lewis Armstrong","next",2,0,"full",false,"paid",0,false],["THS-9P1X","Chloe Bainbridge","next",0,1,"full",false,"paid",6,false],["THS-2R8C","Dan Metcalfe","next",0,3,"full",false,"paid",0,false],["THS-5T3L","Priya Nair","next",1,0,"half",false,"waiver",0,false],["THS-8W6B","Josh Tennant",0,1,0,"full",false,"paid",0,false],["THS-3M9K","Ellie Robson",0,1,0,"full",true,"paid",0,false],["THS-6Q4D","Callum Fenwick",2,1,0,"full",true,"paid",0,true],["THS-1Z7N","Kate Harrison",2,2,1,"half",false,"paid",0,false],["THS-0V5S","Tom Applegarth",3,0,1,"full",true,"paid",0,false],["THS-4J2F","Megan Storey",3,4,0,"full",false,"paid",0,false],["THS-7B8H","Ryan Coates",1,1,0,"full",false,"paid",0,false]],"members":[["Callum Fenwick","20 Sep",1,0],["Ellie Robson","14 Sep",2,0],["Tom Applegarth","6 Sep",3,0],["Sam Ridley","1 Mar",4,0],["Amy Proud","1 Mar",11,2],["Kieran Walton","1 Mar",14,0],["Jordan Peart","1 Mar",8,3],["Liam Stobbs","1 Mar",19,1],["Sophie Gill","1 Mar",6,6],["Harvey Blackett","1 Mar",22,0]],"lastYear":905,"lastYearPlayers":38,"noWaiver":[2,7,13,19,26,29,30],"under18":[4,11,17,24,28],"pinName":"Danny Hallam","pre":{"lunch":{"n":6,"p":10,"label":"Rentals held"},"hpa":{"n":7,"p":1,"label":"HPA fills"},"bb":{"n":11,"p":11,"label":"Bags of BBs"}},"joinedToday":2,"walkups":190,"cardFees":71,"chronoTime":"10:30","bracketSize":32,"membersCount":112,"entrants":["Josh Tennant","Ellie Robson","Kieran Walton","Liam Stobbs","Harvey Blackett","Mason Craggs","Zak Elliott","Reece Hutchinson","Finlay Dent","Alfie Marley","Charlie Wearmouth","George Pickering","Kyle Snowdon","Adam Featherstone","Nathan Bell","Owen Hodgson","Isaac Thwaites","Louie Dixon"],"moneyLines":[["Session tickets, own kit","61 players over four sessions, sample",1220],["Rental","42 rentals out, booked ahead",1260],["Memberships","14 joined at the checkout",840],["Pre-orders","HPA, BBs, rentals held",214],["Parties and business events","3 deposits held",270],["Gift vouchers","switched off",0]],"payouts":[["Sun 6 Sep","Wed 9 Sep",1362,"paid"],["Sun 13 Sep","Wed 16 Sep",1527,"paid"],["Sun 20 Sep","Wed 23 Sep",1488,"paid"],["Sun 27 Sep","Wed 30 Sep",0,"pending"]],"annPost":"Members' night. Sunday 15 November. A member price on the door and free game perks, proposed. Book on the site."},"names":null,"blockOff":true},"content":{"jsonld":{"description":"Tac House Spartan Airsoft: airsoft game days. Walk on with your own kit or hire a package; book your place online.","fareLabels":{"walkon":"Own gunner","hire":"Hire package"},"faq":[{"q":"Where is The Stan?","a":"The former Stanley Tools factory, Rutland Road, Sheffield S3 9PP. Phone 07540 955997, email tachousespartan@gmail.com."},{"q":"How big is the site?","a":"One hundred thousand square feet of the former Stanley Tools factory, played over four floors."},{"q":"What does a game day cost?","a":"£59 for a game day with a hire gun, face mask and 3,000 BBs, or £35 if you bring your own kit. Both are booked with a deposit and the balance is paid on arrival."},{"q":"What time does a game day run?","a":"Gates from 08:20, safety brief at 09:45, off at 16:30."},{"q":"What is the FPS limit?","a":"350 fps for AEGs, semi auto only. The limit on site is 1 joule actual with a 1.14 joule max variance, and every weapon is chrono checked before play."},{"q":"How old do you have to be?","a":"Eleven years old if you play with a parent or guardian, sixteen if you do not."},{"q":"Can I use pyro?","a":"No. Pyro is not allowed anywhere within the site, and smoke grenades of any type are not allowed inside buildings."},{"q":"What should I bring?","a":"A torch, because in some areas it is dark or the light is dim, and shoes with adequate ankle support. Eye protection must resist 500 fps at point blank, and players aged 17 and under must wear full face protection."}]},"labels":{"walkon":"Own gunner","hire":"Hire package","half":"half day","_note":"Ticket vocabulary read by days.js, booking.js and backend.js, taken from your own ticket page."}},"cesiumToken":"","faq":[{"key":"what","q":"What can we do at Tac House Spartan Airsoft?","a":"Airsoft; also CQB training days, military simulation games, gift cards, on-site shop."},{"key":"price","q":"How much does it cost?","a":"Own Gunner: £39 a player, full day (a full day of airsoft with your own kit). Open day with hire package: £59 a player, full day (hire gun, face mask and 3,000 BBs). CQB training days: Ask for a price."},{"key":"age","q":"Is there a minimum age?","a":"11 with a parent or guardian, 16 without."},{"key":"days","q":"When are you open?","a":"Sundays, on listed dates."},{"key":"arrive","q":"What time should we arrive?","a":"Gates open at 08:15 and we finish by 16:30; gates close at 09:30 and the safety brief is at 09:45."},{"key":"kit","q":"What is included?","a":"The hire package includes a hire gun, a face mask and 3,000 BBs. You pay a £19 deposit when you book."},{"key":"site","q":"What is the site like?","a":"Indoors, in the former Stanley Tools factory on Rutland Road, Sheffield. Four floors of CQB, semi auto only."},{"key":"where","q":"Where are you?","a":"Former Stanley Tools Factory, Rutland Road, Sheffield, S3 9PP."}]};
 /* ---- part: store.js ----
    The demo's shared state. The site and its console are the same origin, so one localStorage record carries what the
    owner changes and what a visitor books between them: book on the site and it is in the console; publish an event or
@@ -2985,6 +3462,43 @@ const toastEl=$("#bkToast");let toastT;
 function toast(m){toastEl.textContent=m;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove("show"),3400);}
 const root=document.documentElement, reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
+/* ---------- this layout's own, before the shared parts draw: the photographs find their places, and each activity its colours and its prices ---------- */
+(function(){
+  const home=document.querySelector('section[data-screen="home"]');if(!home)return;
+  /* small light letters on your colour need 4.5 to 1: a colour just short of it is set a shade deeper, never another colour */
+  {const root=document.documentElement,cv=document.createElement("canvas");cv.width=cv.height=1;const cx=cv.getContext("2d",{willReadFrequently:true}),t=document.createElement("i");t.style.cssText="position:absolute;color:var(--cb-a);background:var(--cb-on-a)";document.body.append(t);
+   const lum=c=>{cx.fillStyle=c;cx.fillRect(0,0,1,1);const d=[...cx.getImageData(0,0,1,1).data].slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*d[0]+.7152*d[1]+.0722*d[2];};
+   for(let i=1;i<=12;i++){const c=getComputedStyle(t),a=lum(c.color),b=lum(c.backgroundColor);if(b<a||(b+.05)/(a+.05)>=4.55)break;root.style.setProperty("--cb-dim",(i*.012).toFixed(3));}t.remove();}
+  /* the photographs: each one once. The opening takes the first, a full-bleed band only a picture big enough for it, the rest whatever is left */
+  const seen=new Set(),pool=[...home.querySelectorAll(".cbpool img")].filter(im=>{const s=im.getAttribute("src");if(!s||seen.has(s))return false;seen.add(s);return true;});
+  const small=!!document.getElementById("phone-only"),src=im=>im.getAttribute("src"),big=new Set([...home.querySelectorAll(".cbpool [data-big]")].map(i=>i.dataset.big));
+  pool.forEach(im=>{const h=/^hero-/.test(im.dataset.k);im.isHero=h;im.isBig=big.has(src(im))||(h&&!(small&&im.dataset.k==="hero-1"));});
+  /* a picture already standing on an activity's own door or sticker is not used again */
+  const used=new Set([...home.querySelectorAll(":is(.door-pic,.t-pic) img")].map(src)),stage=home.querySelector(".hero .stage"),put=(slot,im)=>{used.add(src(im));im.className="cbimg";slot.prepend(im);};
+  if(stage){const first=stage.querySelector("img.slide");if(first)used.add(src(first));
+    else{const im=pool.find(i=>i.isBig)||pool[0];if(im){used.add(src(im));im.className="slide";im.loading="eager";im.style.setProperty("--at","-1.25s");stage.prepend(im);}}}
+  const free=()=>pool.filter(im=>!used.has(src(im))),slots=[...home.querySelectorAll("[data-fill]")];
+  for(const kind of ["hero","big","any"])slots.filter(s=>s.dataset.fill===kind).forEach(s=>{const F=free();
+    const im=kind==="hero"?F.find(i=>i.isHero)||F.find(i=>i.isBig)||F[0]:kind==="big"?F.find(i=>i.isBig&&!i.isHero)||F.find(i=>i.isBig):F.find(i=>!i.isHero&&!i.isBig)||F.find(i=>!i.isHero)||F[0];
+    if(im){if(kind==="hero")im.loading="eager";put(s,im);}else if(s.matches("figure,.shot")&&s.dataset.keep===undefined)s.remove();});
+  if(stage)[...stage.querySelectorAll("img.slide")].slice(1).forEach(im=>{if(used.has(src(im)))im.remove();});
+  home.querySelectorAll(".mosaic,.prints,.filmrow").forEach(b=>{b.dataset.n=b.querySelectorAll(":scope>figure").length;});
+  home.querySelector(".cbpool")?.remove();
+  /* the drawn mark that goes with each activity, read from its own name */
+  const MARK=[[/low|splat|junior|mini/,"drops"],[/paintball/,"splat"],[/laser|lazer/,"laser"],[/nerf|dart/,"dart"],[/gel/,"gel"],[/quad|segway|kart|buggy|off-?road|4x4|bike|biking/,"wheel"],[/archery|bow/,"archery"],[/axe|knife/,"axe"],[/clay/,"clay"],[/zip/,"zip"],[/tree|rope|climb|aerial/,"tree"],[/part(y|ies)/,"party"],[/airsoft|shoot|range|rifle|target/,"target"]];
+  home.querySelectorAll("[data-kind]").forEach((el,i)=>{const k=el.dataset.kind.toLowerCase(),m=MARK.find(([re])=>re.test(k)),u=el.querySelector("svg.ga use");if(m&&u)u.setAttribute("href","#ga-"+m[1]);
+    el.style.setProperty("--i",[...el.parentElement.children].indexOf(el));});
+  /* the sticker wall always closes its rows: how many of the twelve columns each sticker takes, on a phone (--pc) and wider (--dc) */
+  home.querySelectorAll(".stwall").forEach(w=>{const pic=w.querySelector(".t-photo"),t=[...w.querySelectorAll("button.tile1")],set=(el,p,d)=>{if(p)el.style.setProperty("--pc",p);if(d)el.style.setProperty("--dc",d);};
+    const len=el=>Math.max(...el.querySelector(".t-name").textContent.trim().split(/\s+/).map(x=>x.length));if(!t.length)return;
+    set(t[0],pic?7:12,pic?5:7);if(pic)set(pic,5,4);
+    let r=t.slice(1);if(r.length%2){set(r[0],12);r=r.slice(1);}
+    for(let i=0;i<r.length;i+=2){const a=len(r[i]),b=len(r[i+1]);set(r[i],a>=b?7:5);set(r[i+1],a>=b?5:7);}
+    r=t.slice(1);if(r.length){set(r[0],0,pic?3:5);r=r.slice(1);}
+    const ROWS={1:[12],2:[7,5],3:[4,4,4],4:[3,3,3,3],5:[4,4,4,7,5],6:[4,4,4,4,4,4]}[r.length]||[];r.forEach((el,i)=>set(el,0,ROWS[i]||4));});
+  /* each activity's prices go under its own heading */
+  home.querySelectorAll(".chapstore").forEach(st=>{[...st.querySelectorAll("[data-pkg-act]")].forEach(p=>{const c=home.querySelector('[data-chap="'+p.dataset.pkgAct+'"] .chap-cost');if(c)c.append(p);});st.remove();});
+})();
 /* ---- part: toolbar.js ----
    The prototype toolbar's behaviour: the Site / Back end / Proposal view switch
    (through go() in routing.js), the Placeholders switch, the Notes switch, the
@@ -3605,7 +4119,21 @@ DATES.forEach(d=>{if(d.n!==DLBL.day||DLBL.day!=="Date"||d.none)return;const acts
   /* a day with no package of its own (every package "by booking", messingham) takes the sports of the business's own packages; a sport
      inside another ("low-impact paintball" in "paintball") is that sport */
   let A=acts;if(!A.length){const all=[...new Set(PKGS.filter(p=>!p.addon&&!p.membership).map(p=>String(p.activity||"").trim().toLowerCase()).filter(Boolean))];A=all.filter(a=>!all.some(b=>b!==a&&a.includes(b)));}
-  if(A.length&&A.length<=2){const t=A.join(" and ");d.n=t.charAt(0).toUpperCase()+t.slice(1);}});
+  /* a business of several activities says all that run that day, up to three (24 Dec) */
+  if(A.length&&A.length<=((CONFIG.activityGroups||[]).length>1?3:2)){const t=A.length>1?A.slice(0,-1).join(", ")+" and "+A[A.length-1]:A[0];d.n=t.charAt(0).toUpperCase()+t.slice(1);}});
+/* ---------- several activities (24 Dec) ---------- which of them a date is for, and the next date of each */
+const ACTG=((CONFIG.activityGroups||[]).length>1?CONFIG.activityGroups:[]).filter(a=>!a.ask);
+const actsOn=d=>ACTG.filter(a=>PKGS.some(p=>p.act===a.key&&priceOf(p)&&!p.addon&&(d.none?!pkgDated(p):!d.tba&&runsOn(p,d))));
+/* one card for each activity, lead first: a business that sells paintball and airsoft never opens on one of them alone. An activity
+   with no dates of its own is by booking, and its card says so */
+function actCards(rows){return ACTG.slice(0,8).map((a,i)=>{
+  const r=rows.find(d=>actsOn(d).includes(a)&&!noSale(d)),n=r?null:DATES.find(d=>d.none);if(!r&&!n)return "";
+  const own=r&&r.n!==DLBL.day&&!ACTG.some(x=>r.n.toLowerCase().includes(x.activity))?r.n:"";
+  const when=r?'<b class="dd">'+r.dt.toLocaleDateString("en-GB",{weekday:"long"})+'</b><span class="dm">'+r.dt.getDate()+' '+r.dt.toLocaleDateString("en-GB",{month:"long"})+'</span>':'<b class="dd">Your date</b><span class="dm">Pick it with us</span>';
+  const times=r&&actsOn(r).length===1&&(r.t||SCHED.hoursText)?'<p class="dt">'+(r.t?tShow(r.t).join(' · '):SCHED.hoursText)+'</p>':'';
+  const word=a.name.length<=12?a.name.charAt(0).toLowerCase()+a.name.slice(1):"this";
+  return '<article class="datecard act'+(i===0?" next":"")+(r?'':' anyday')+'"'+(r?' data-iso="'+isoDay(r.dt)+'"':'')+' data-act-card="'+a.key+'"><p class="eyebrow">'+a.name+'</p>'+when+
+    '<p class="dn">'+[own,a.line].filter(Boolean).join(' · ')+'</p>'+times+'<button class="btn primary sm" data-book="'+DATES.indexOf(r||n)+'" data-act="'+a.key+'">Book '+word+'</button></article>';}).join("");}
 /* a day they are open but sell nothing on (groups by arrangement, or past a package's last date) carries no Book button: Book on a date
    opens that date, never another (23 Dec: messingham, ultimate-indoor, s51) */
 /* a date's times are its own sport's (23 Dec: yorkshire's airsoft skirmish showed the paintball times, from a clause "for paintball"):
@@ -3660,11 +4188,11 @@ const fmtShort=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
     '<div class="a">'+(r.tba?'<span class="status tba">Date TBA</span>':busyBand(r)==="full"?'<span class="status tba">Full</span>':noSale(r)?'':'<button class="btn primary sm" data-book="'+DATES.indexOf(r)+'">Book</button>')+'</div>'+
   '</div>').join("");
   /* the next three as cards (TEMPLATES.md 19g: a dates section never opens as a heading and a lone button) */
-  const nc=$("#nextCards");if(nc){const anyWord=rows.slice(0,3).some(r=>busyWord(r));nc.querySelectorAll("article").forEach(a=>a.remove());if(WORDS)nc.insertAdjacentHTML("beforeend",'<article class="datecard next words">'+WORDS+'</article>');
+  const nc=$("#nextCards");if(nc){const anyWord=rows.slice(0,3).some(r=>busyWord(r));nc.querySelectorAll("article").forEach(a=>a.remove());if(WORDS&&ACTG.length>1)nc.insertAdjacentHTML("beforebegin",'<p class="dates-words act-words">'+SHORT+'</p>');else if(WORDS)nc.insertAdjacentHTML("beforeend",'<article class="datecard next words">'+WORDS+'</article>');
     /* their own days (their words, or the dates their booking page lists) are not sample dates: no "Example" label, and one card
        needs no "Swipe for more days" (pass 3) */
     if(SCHED.words){nc.querySelectorAll(":scope>.phtag").forEach(t=>t.remove());nc.removeAttribute("data-ph");nc.removeAttribute("data-ph-kind");}
-    {const hint=nc.parentElement&&nc.parentElement.querySelector(":scope>.swipehint");if(hint)hint.hidden=(WORDS?1:Math.min(3,rows.length))<2;}nc.insertAdjacentHTML("beforeend",rows.slice(0,3).map((r,i)=>'<article class="datecard'+(i===0?" next":"")+'" data-iso="'+isoDay(r.dt)+'">'+
+    {const hint=nc.parentElement&&nc.parentElement.querySelector(":scope>.swipehint");if(hint)hint.hidden=ACTG.length<2&&(WORDS?1:Math.min(3,rows.length))<2;}nc.insertAdjacentHTML("beforeend",ACTG.length>1?actCards(rows):rows.slice(0,3).map((r,i)=>'<article class="datecard'+(i===0?" next":"")+'" data-iso="'+isoDay(r.dt)+'">'+
     '<p class="eyebrow">'+(i===0?DLBL.next:(r.kind||DLBL.day))+'</p><b class="dd">'+r.dt.toLocaleDateString("en-GB",{weekday:"long"})+'</b><span class="dm">'+r.dt.getDate()+' '+r.dt.toLocaleDateString("en-GB",{month:"long"})+'</span>'+
     '<p class="dn">'+r.n+(r.price?' · '+gbp2(r.price):'')+'</p><p class="dt">'+(r.t?tShow(r.t).join(' · '):(SCHED.hoursText||tShow(SCHED.times).join(' · ')))+'</p>'+(anyWord?'<p class="dl">'+(busyWord(r)||"&nbsp;")+'</p>':'')+
     (busyBand(r)==="full"||noSale(r)?'':'<button class="btn primary sm" data-book="'+DATES.indexOf(r)+'">Book this day</button>')+'</article>').join(""));}
@@ -3697,7 +4225,7 @@ function renderDays(){
   /* no date to offer (their days in words, none listed): their words and the way to book, never a "TBA" card */
   if(!DATES.some(d=>!d.none&&!d.tba)){{const fb=document.querySelector('[data-fold="dayFold"]'),fo=$("#dayFold"),fl=$("#dayFilters");if(fo)fo.classList.add("open");if(fb)fb.hidden=true;if(fl)fl.hidden=true;}   /* nothing behind a fold or a lone "All" (23 Dec) */
     $("#dayList").innerHTML='<article class="day"><div class="info"><p>'+(SCHED.short||SCHED.words||"Date to agree with you")+'</p></div><div class="act"><button class="btn primary sm" data-go="book">'+(CONFIG.labels&&CONFIG.labels.book||"Book now")+'</button></div></article>';return;}
-  $("#dayList").innerHTML=DATES.filter(d=>!d.agree&&dateIsHere(d)&&(filter==="all"||d.kind===filter)).map(d=>{
+  $("#dayList").innerHTML=DATES.filter(d=>!d.agree&&dateIsHere(d)&&(filter==="all"||d.kind===filter||(filter.slice(0,4)==="act:"&&actsOn(d).some(a=>a.key===filter.slice(4))))).map(d=>{
     const band=busyBand(d);
     return '<article class="day"'+(d.tba?'':' data-iso="'+isoDay(d.dt)+'"')+'>'+
       '<div class="date"><b>'+(d.none?"TBA":d.tba?d.dt.toLocaleDateString("en-GB",{weekday:"short"}):d.dt.getDate())+'</b><span>'+(d.none?"":d.tba?d.dt.toLocaleDateString("en-GB",{month:"long"}):d.dt.toLocaleDateString("en-GB",{weekday:"short",month:"short"}))+'</span></div>'+
@@ -3712,6 +4240,9 @@ renderDays();
 (function(){const f=$("#dayFilters");if(f){$$("button[data-f]",f).forEach(b=>{const k=b.dataset.f;if(k==="all")return;const real=DATES.filter(d=>!d.tba&&!d.none),hit=real.filter(d=>d.kind===k||(k==="other"&&d.kind!==SCHED.regular.dayName));
       if(!hit.length||hit.length===real.length){b.remove();return;}   /* one that shows every date is "All" again (23 Dec: tactical-warfare, Saturdays only) */
       if(k!=="other"&&/^Other days$/i.test(b.textContent.trim()))b.textContent=k+"s";});if($$("button[data-f]",f).length<2)f.hidden=true;}
+  /* several activities: a chip for each that has dates of its own, in place of the weekday chips (24 Dec) */
+  if(f&&ACTG.length>1){const real=DATES.filter(d=>!d.tba&&!d.none),A=ACTG.filter(a=>real.some(d=>actsOn(d).includes(a)));
+    if(A.length>1){f.innerHTML='<button data-f="all" aria-pressed="true">All</button>'+A.map(a=>'<button data-f="act:'+a.key+'" aria-pressed="false">'+a.name+'</button>').join("");f.hidden=false;}}
   if(REAL_DAYS)["#heroRips","#dayList","#nextCards","#boardRows"].forEach(sel=>{const el=document.querySelector(sel);if(!el)return;const box=el.hasAttribute("data-ph")?el:(el.parentElement&&el.parentElement.hasAttribute("data-ph")?el.parentElement:null);if(!box)return;box.querySelectorAll(":scope>.phtag").forEach(t=>t.remove());box.removeAttribute("data-ph");box.removeAttribute("data-ph-kind");});})();
 $("#dayFilters").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;filter=b.dataset.f;$$("#dayFilters button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderDays();});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(!b)return;const i=+b.dataset.book,d=DATES[i];setDate(noSale(d)?FIRST_SUN:i);draw();go("book");});   /* a date nothing of theirs is sold on opens the booking where something is (23 Dec) */
@@ -4123,6 +4654,89 @@ function drawQR(sel,seed){
   finder(0,0);finder(N-7,0);finder(0,N-7);
 }
 
+/* ---- part: activities.js ----
+   A business that sells more than one activity (24 Dec): the visitor says what they want to do first, then sees that activity's
+   dates and tickets and nothing else.
+   CONFIG.activityGroups (build.mjs, lead activity first): {key,name,from,line,ask}. Fewer than two and this part does nothing.
+   - booking: "What do you want to book?" sits first on step 1; the date and the tickets wait for the answer. A tile on the page
+     ([data-act="<key>"]), a package's Book button and a date's Book button bring their answer with them.
+   - price lists ([data-pkg-act] cards, marked by the build): chips over the list, the lead activity first.
+   - the dates screen: chips beside the day filters, and each day says which activities run.
+   Runs after days.js and booking.js; reads PKG, DATES, state, draw, setDate, runsOn, pkgDated from them. */
+const ACTS=(CONFIG.activityGroups||[]);
+(function(){
+  if(ACTS.length<2||typeof PKG==="undefined"||!PKG.length)return;
+  document.documentElement.classList.add("multi-act");
+  const H=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+  const actOf=k=>ACTS.find(a=>a.key===k), ofAct=(p,k)=>p.act===k;
+  const sells=(k,d)=>d&&(d.none?PKG.some(p=>ofAct(p,k)&&p.price!==null&&!p.addon&&!pkgDated(p)):!d.tba&&PKG.some(p=>ofAct(p,k)&&p.price!==null&&!p.addon&&runsOn(p,d)));
+  const firstDate=k=>{let i=DATES.findIndex(d=>!d.none&&sells(k,d));if(i<0)i=DATES.findIndex(d=>sells(k,d));return i;};
+  /* the next date on every tile that asks for it */
+  $$("[data-act-next]").forEach(el=>{const i=firstDate(el.dataset.actNext),d=DATES[i];
+    el.textContent=!d?"":d.none?"Pick a date with us":"Next: "+d.dt.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});if(!el.textContent)el.remove();});
+
+  /* ---- the booking ---- */
+  const step=document.querySelector('section[data-screen="book"] [data-step="1"]'), dateSel=$("#bkDate"), dateField=dateSel&&dateSel.closest(".field"), list=$("#pkgRows");
+  if(step&&dateField&&list){
+    const ask=document.createElement("div");ask.className="act-ask";ask.id="actAsk";
+    ask.innerHTML='<p class="act-q" id="actQ">What do you want to book?</p><div class="act-opts" role="group" aria-labelledby="actQ">'+ACTS.map(a=>'<button type="button" data-act-pick="'+H(a.key)+'" aria-pressed="false"><b>'+H(a.name)+'</b><small>'+H(a.line||"Ask us")+'</small></button>').join("")+'</div><p class="act-note" id="actNote" hidden></p>';
+    step.insertBefore(ask,dateField);
+    /* their own priced tickets are not samples: no Example tag over the question */
+    if(!PKG.some(p=>p.sample)){const box=step.hasAttribute("data-ph")?step:step.closest("[data-ph]");if(box){box.querySelectorAll(":scope>.phtag").forEach(t=>{t.hidden=true;t.style.display="none";});box.removeAttribute("data-ph");box.removeAttribute("data-ph-kind");box.removeAttribute("data-fare-ph");box.removeAttribute("data-fares-ph");}}   /* the fare markers too: a layout takes a marked box with no sample tag off the page */
+    const note=$("#actNote"), all=[...dateSel.options].map(o=>({v:o.value,t:o.textContent}));
+    const B=CONFIG.business||{};
+    state.act=null;
+    const inner=draw;
+    draw=function(){
+      const ev=DATES[state.date]||{}, a=state.act&&actOf(state.act), own=!ev.dep;
+      inner();
+      $$("#actAsk [data-act-pick]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.actPick===state.act));
+      const has=!!(a&&!a.ask);
+      dateField.hidden=own&&!has;
+      if(own){list.hidden=!has;$$("#pkgRows .ticket.pkg").forEach(r=>{const p=PKG.find(q=>q.key===r.dataset.pkg);if(!p||!ofAct(p,state.act))r.hidden=true;});}
+      note.hidden=!(a&&a.ask);
+      if(a&&a.ask)note.innerHTML="Ask us about "+H(a.name.charAt(0).toLowerCase()+a.name.slice(1))+(B.phone?': <a href="tel:'+String(B.phoneE164||B.phone).replace(/[^+\d]/g,"")+'">'+H(B.phone)+"</a>":B.email?': <a href="mailto:'+H(B.email)+'">'+H(B.email)+"</a>":"")+".";
+      const nb=$("#nextBtn");if(nb&&state.step===1&&own)nb.disabled=!has||players()===0;
+      const sd=$("#sumDate");if(sd&&own&&!has)sd.textContent=a?a.name:"Pick an activity";
+      if(a&&has&&sd&&sd.textContent.indexOf(a.name)<0&&own)sd.textContent=a.name+", "+sd.textContent;
+    };
+    const clear=()=>PKG.forEach(p=>{state.pq[p.key]=0;});
+    /* the first ticket of that activity on that date, and no other activity's */
+    const pick=(k,keep)=>{state.act=k;const a=actOf(k);clear();
+      const opts=a&&!a.ask?all.filter(o=>sells(k,DATES[+o.v])):all;
+      dateSel.innerHTML=(opts.length?opts:all).map(o=>'<option value="'+o.v+'">'+H(o.t)+'</option>').join("");
+      if(a&&!a.ask){let i=keep!=null&&sells(k,DATES[keep])?keep:sells(k,DATES[state.date])&&keep!==undefined?state.date:firstDate(k);if(i<0)i=state.date;setDate(i);
+        draw();clear();const d=DATES[state.date];const runs=p=>d.none?!pkgDated(p):runsOn(p,d);
+        const f=PKG.find(p=>ofAct(p,k)&&p.price!==null&&!p.addon&&!p.members&&runs(p))||PKG.find(p=>ofAct(p,k)&&p.price!==null&&!p.addon&&runs(p));
+        if(f)state.pq[f.key]=f.per_player?(f.min_group||1):1;}
+      draw();};
+    const none=()=>{state.act=null;clear();dateSel.innerHTML=all.map(o=>'<option value="'+o.v+'">'+H(o.t)+'</option>').join("");dateSel.value=state.date;draw();};
+    ask.addEventListener("click",e=>{const b=e.target.closest("[data-act-pick]");if(b)pick(b.dataset.actPick,state.act?null:state.wantDate);});
+    /* where the visitor pressed says what they want: a tile, a package or a date. Set before the booking opens (capture), used when it does */
+    let want=null;
+    document.addEventListener("click",e=>{const t=e.target.closest("[data-act],[data-pkg-i],[data-book],[data-go='book'],#againBtn");if(!t||t.closest("#actAsk"))return;
+      if(t.dataset.pkgI!==undefined){const p=(CONFIG.packages||[])[+t.dataset.pkgI];want={act:p&&p.act,pkg:true};}
+      else if(t.dataset.book!==undefined){const i=+t.dataset.book,d=DATES[i],on=ACTS.filter(a=>!a.ask&&sells(a.key,d));want={date:i,dep:!!(d&&d.dep),act:t.dataset.act||(on.length===1?on[0].key:null)};}
+      else want={act:t.dataset.act||null};
+    },true);
+    const inReset=resetBook;
+    resetBook=function(){inReset();const w=want;want=null;state.wantDate=w&&w.date!=null?w.date:undefined;
+      if(w&&w.pkg){state.act=w.act;const k=w.act;setTimeout(()=>{const opts=all.filter(o=>sells(k,DATES[+o.v]));if(opts.length)dateSel.innerHTML=opts.map(o=>'<option value="'+o.v+'">'+H(o.t)+'</option>').join("");dateSel.value=state.date;draw();},0);draw();return;}
+      if(w&&w.dep){state.act=null;draw();return;}
+      if(w&&w.act)pick(w.act,w.date!=null?w.date:null);else none();};
+    /* a link may name the activity (?screen=book&act=airsoft); one that opens a later step starts on the lead activity, so the step has a booking in it */
+    {const q=new URLSearchParams(location.search),k=q.get("act");if(k&&actOf(k))pick(k,null);else if(q.get("step"))pick((ACTS.find(a=>!a.ask)||ACTS[0]).key,null);else none();}
+  }
+
+  /* ---- the price lists: one activity at a time, the lead first ---- */
+  const lists=[...new Set($$("[data-pkg-act]").map(c=>c.parentElement))].filter(l=>!l.closest('section[data-screen="parties"]')&&!l.closest("footer")&&l.tagName!=="UL");
+  lists.forEach(l=>{const cards=[...l.querySelectorAll(":scope>[data-pkg-act]")],keys=ACTS.map(a=>a.key).filter(k=>cards.some(c=>c.dataset.pkgAct===k));if(keys.length<2)return;
+    const bar=document.createElement("div");bar.className="act-chips";bar.setAttribute("role","group");bar.setAttribute("aria-label","Prices for");
+    bar.innerHTML=keys.map(k=>'<button type="button" data-act-show="'+H(k)+'" aria-pressed="false">'+H(actOf(k).name)+'</button>').join("");
+    const show=k=>{cards.forEach(c=>c.toggleAttribute("data-act-off",c.dataset.pkgAct!==k));bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.actShow===k));l.scrollLeft=0;l.dataset.actCount=cards.filter(c=>c.dataset.pkgAct===k).length;l.dispatchEvent(new CustomEvent("act:show",{bubbles:true,detail:k}));};
+    bar.addEventListener("click",e=>{const b=e.target.closest("[data-act-show]");if(b)show(b.dataset.actShow);});
+    l.parentElement.insertBefore(bar,l);show(keys[0]);});
+})();
 /* ---- part: calculators.js ----
    The three small working calculators the proposal turns on:
      1. the membership sum on the Fares screen (pay on the day against
@@ -5601,7 +6215,7 @@ CONFIG.events.forEach(e=>{
   /* line spacing read from the face itself: every heading's lines sit at least 112% of the face's capital height apart
      (set to 113% when raised, so rounding at any size stays above 112%), so tall faces never touch line to line; a heading
      already spaced 112% or more is left exactly as set */
-  const LEAD="h1,h2,h3,:is(.shot,.shotart) .big,.siteart .big2,footer.site .bigname,.findus .addr,#app .datecard.words .dates-words,.stk,.day .date b";
+  const LEAD="h1,h2,h3,:is(.shot,.shotart) .big,.pw-line,.door-name,.t-name,footer.site .bigname,.herebox .addr,#app .datecard.words .dates-words,.stk,.day .date b";
   const leadCv=document.createElement("canvas").getContext("2d");
   const capOf=(cs)=>{leadCv.font=cs.fontStyle+" "+cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;return leadCv.measureText("H").actualBoundingBoxAscent||0;};
   const leadOne=(el,pseudo)=>{const prop=pseudo?"--cb-lead":"line-height";if(el.dataset.lead!==undefined){el.style.removeProperty(prop);delete el.dataset.lead;}
@@ -5620,7 +6234,7 @@ CONFIG.events.forEach(e=>{
   lead();if(document.fonts){document.fonts.ready.then(lead);document.fonts.addEventListener("loadingdone",lead);}addEventListener("resize",lead);
   new MutationObserver(()=>{if(document.body.dataset.screen)lead();}).observe(document.body,{attributes:true,attributeFilter:["data-screen"]});
   /* a long name in the display face: stepped down until no letter runs past the column, never under 34px */
-  const h1=document.querySelector(".hero h1");
+  const h1=document.querySelector(".hero h1:not([data-fill-words])");
   const fit=()=>{if(!h1)return;h1.style.fontSize="";leadOne(h1);let size=parseFloat(getComputedStyle(h1).fontSize),n=0;
     const past=()=>{const edge=h1.parentElement.getBoundingClientRect().right-parseFloat(getComputedStyle(h1.parentElement).paddingRight)+1,w=document.createTreeWalker(h1,NodeFilter.SHOW_TEXT),r=document.createRange();let t;
       while((t=w.nextNode())){if(!t.textContent.trim()||(t.parentElement&&t.parentElement.closest("em")))continue;r.selectNodeContents(t);for(const b of r.getClientRects()){if(b.width>2&&b.right>edge)return true;}}return false;};
@@ -5629,7 +6243,7 @@ CONFIG.events.forEach(e=>{
       while((t=w.nextNode())){if(!t.textContent.trim()||(t.parentElement&&t.parentElement.closest("em")))continue;r.selectNodeContents(t);for(const b of r.getClientRects())if(b.width>2)tops.add(Math.round(b.top/8));}return tops.size;};
     /* on a wide screen the block keeps clear of the opener's top and bottom edges */
     const crowd=()=>{if(innerWidth<700)return false;const sl=h1.closest(".slab"),he=h1.closest(".hero");return !!(sl&&he)&&sl.getBoundingClientRect().height>he.getBoundingClientRect().height*.82;};
-    while(n++<40&&size>34&&(past()||lines()>4||crowd())){size-=2;h1.style.fontSize=size+"px";}leadOne(h1);};
+    while(n++<40&&size>34&&(past()||lines()>(h1.closest(".hd")?3:4)||crowd())){size-=2;h1.style.fontSize=size+"px";}leadOne(h1);};
   fit();if(document.fonts){document.fonts.ready.then(fit);document.fonts.addEventListener("loadingdone",fit);}
   setTimeout(fit,900);addEventListener("resize",fit);
   /* a label the config does not name takes the layout's own word; prices published by the business lose their Example tags */
@@ -5655,7 +6269,7 @@ CONFIG.events.forEach(e=>{
   const inkLow=(el)=>Math.max(-1e9,...inkBoxes(el).flatMap(b=>b.all.map(q=>q.y+q.h*.75)));
   /* the address in Find us: when a tall face's lower quarter reaches (or all but reaches) the letters of the line below,
      that line moves down clear of it; faces with room to spare are left exactly as set */
-  {const lines=[...document.querySelectorAll(".findus .addr span")];
+  {const lines=[...document.querySelectorAll(".herebox .addr span")];
    const fitA=()=>lines.forEach((sp,i)=>{if(!i)return;sp.style.marginTop="";const prev=inkBoxes(lines[i-1])[0];if(!prev)return;
      const r=document.createRange();r.selectNodeContents(sp);const nb=[...r.getClientRects()].filter(b=>b.width>2);if(!nb.length)return;
      const gap=prev.y+prev.h*.75-Math.min(...nb.map(b=>b.top));if(gap>-3)sp.style.marginTop=Math.ceil(gap+4)+"px";});
@@ -5669,7 +6283,7 @@ CONFIG.events.forEach(e=>{
     new MutationObserver(fitD).observe(dp,{attributes:true,attributeFilter:["hidden"]});addEventListener("resize",fitD);
     if(document.fonts){document.fonts.ready.then(fitD);document.fonts.addEventListener("loadingdone",fitD);}fitD();}}
   /* prices: "From £40" puts "From" small above the figure; "Ask for a price" is set smaller; a figure wider than its card steps down */
-  {const prices=[...document.querySelectorAll("#app .pricecard .price .flap, #app .pkgbuy .price")];
+  {const prices=[...document.querySelectorAll("#app .pricecard .price .flap, #app .pkgbuy .price, #app .pv")];
    prices.forEach(el=>{const t=el.textContent.trim(),m=t.match(/^(from)\s+(\S.*)$/i);
      if(m){el.textContent="";const f=document.createElement("small");f.className="from";f.textContent=m[1];el.append(f,m[2]);}
      else if(!/\d/.test(t))(el.closest(".price")||el).classList.add("ask");});
@@ -5720,39 +6334,61 @@ CONFIG.events.forEach(e=>{
     tr.dataset.t=w.join("   \u25CF   ")+"   \u25CF   ";t.classList.add("on");});
   /* a list of things they run, written as a sentence ("axe throwing, archery and parties"), set as one chip each */
   document.querySelectorAll("[data-split]").forEach(el=>{const parts=el.textContent.split(/\s*[,;]\s*/).map(t=>t.trim().replace(/^and\s+/i,"").replace(/\.$/,"")).filter(Boolean);if(!parts.length)return;el.textContent="";parts.forEach(t=>{const c=document.createElement("span");c.textContent=t.charAt(0).toUpperCase()+t.slice(1);el.appendChild(c);});});
-  /* the game days as a deck on a phone: one card on top, swiped away sideways or moved on by its buttons; wider, a row of cards */
-  document.querySelectorAll("[data-deck]").forEach(deck=>{
-    const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-    const bar=document.createElement("div");bar.className="deckbar";
-    bar.innerHTML='<button type="button" class="btn ghost sm" data-deck-prev aria-label="Previous game day">&larr;</button><span class="deckn" aria-live="polite"></span><button type="button" class="btn primary sm" data-deck-next>Next day &rarr;</button>';
-    deck.after(bar);
-    let i=0,busy=false;
-    const cards=()=>[...deck.children].filter(c=>c.tagName==="ARTICLE");
-    const paint=()=>{const cs=cards(),on=deck.classList.contains("decked")&&cs.length>1;bar.classList.toggle("on",on);if(i>=cs.length)i=0;
-      cs.forEach((c,k)=>{c.classList.toggle("is-top",k===i);c.style.transform="";});bar.querySelector(".deckn").textContent=on?(i+1)+" / "+cs.length:"";};
-    const fit=()=>{deck.classList.toggle("decked",deck.clientWidth>0&&deck.clientWidth<=600&&cards().length>1);paint();};
-    const move=(step,from)=>{const cs=cards();if(busy||cs.length<2)return;const top=cs[i];i=(i+step+cs.length)%cs.length;
-      if(rm||!top.animate){paint();return;}
-      busy=true;const out=step>0?-1:1;
-      top.animate([{transform:from||"none"},{transform:"translateX("+(out*115)+"%) rotate("+(out*14)+"deg)",opacity:0}],{duration:280,easing:"cubic-bezier(.3,.7,.4,1)"}).finished.then(()=>{
-        paint();const n=cs[i];n.animate([{transform:"translateY(14px) scale(.94)",opacity:.4},{transform:"none",opacity:1}],{duration:420,easing:"cubic-bezier(.34,1.56,.64,1)"});busy=false;}).catch(()=>{busy=false;paint();});};
-    bar.querySelector("[data-deck-prev]").addEventListener("click",()=>move(-1));
-    bar.querySelector("[data-deck-next]").addEventListener("click",()=>move(1));
-    /* the drag: a sideways pull of more than a thumb's width moves the deck on; a short one springs back; an up-and-down one scrolls the page */
-    let sx=null,dx=0,drag=false,ate=false;
-    deck.addEventListener("pointerdown",e=>{if(!deck.classList.contains("decked")||e.button)return;sx=e.clientX;dx=0;drag=false;});
-    deck.addEventListener("pointermove",e=>{if(sx===null)return;dx=e.clientX-sx;if(!drag&&Math.abs(dx)>12){drag=true;try{deck.setPointerCapture(e.pointerId);}catch(_){}}
-      if(drag&&!rm){const t=cards()[i];if(t)t.style.transform="translateX("+dx+"px) rotate("+(dx/22)+"deg)";}});
-    const end=()=>{if(sx===null)return;sx=null;if(!drag)return;ate=true;setTimeout(()=>{ate=false;},60);
-      const t=cards()[i];if(Math.abs(dx)>70)move(dx<0?1:-1,t?t.style.transform:"");else if(t){if(!rm&&t.animate)t.animate([{transform:t.style.transform},{transform:"none"}],{duration:300,easing:"cubic-bezier(.34,1.56,.64,1)"});t.style.transform="";}};
-    deck.addEventListener("pointerup",end);deck.addEventListener("pointercancel",end);
-    deck.addEventListener("click",e=>{if(ate){e.preventDefault();e.stopPropagation();}},true);
-    new MutationObserver(()=>{i=0;fit();}).observe(deck,{childList:true});
-    if(window.ResizeObserver)new ResizeObserver(fit).observe(deck);
-    fit();
-  });
+  /* ---------- the dates, in this layout's own shapes: the day's number stands on its own, a strip carries its price, a chapter takes its own dates ---------- */
+  {const nc=document.getElementById("nextCards"),chaps=nc&&nc.classList.contains("chapters"),strips=nc&&nc.classList.contains("strips"),panel=nc&&nc.classList.contains("pickdate");
+   const shape=a=>{if(a.dataset.shaped)return;a.dataset.shaped="1";
+     const dm=a.querySelector(".dm"),m=dm&&dm.textContent.trim().match(/^(\d{1,2})\s+(\S+)$/);
+     if(dm){dm.innerHTML=m?'<b class="num"></b><span class="mon"></span>':'<span class="mon"></span>';if(m)dm.querySelector(".num").textContent=m[1];dm.querySelector(".mon").textContent=m?m[2]:dm.dataset.t||"Pick it with us";}
+     const b=a.querySelector("[data-book]");
+     if(strips&&b){const d=DATES[+b.dataset.book],h=d&&typeof datePriceHtml==="function"?datePriceHtml(d):"";if(h){const p=document.createElement("p");p.className="dp";p.innerHTML=h.replace("From ",'<small class="from">From</small>').replace(/<span>.*?<\/span>/,"");b.before(p);}}
+     const wd=a.querySelector(".dd"),dn=a.querySelector(".dn");if(wd&&dn&&dn.textContent.trim().toLowerCase()===wd.textContent.trim().toLowerCase())dn.textContent="";
+     if(b&&m&&!panel&&!(nc.classList.contains("nextdays")&&a.classList.contains("next"))){b.setAttribute("aria-label",b.textContent.trim()+", "+a.querySelector(".dd").textContent+" "+m[0]);b.textContent="Book";}
+     if(chaps&&b&&!m)b.textContent="Book";};
+   /* up to three more days this activity runs, as buttons */
+   const more=k=>{const act=ACTG.find(x=>x.key===k);if(!act)return null;const L=DATES.map((d,i)=>[d,i]).filter(([d])=>!d.none&&!d.tba&&!noSale(d)&&dateIsHere(d)&&actsOn(d).includes(act)).slice(1,4);if(!L.length)return null;
+     const w=document.createElement("div");w.className="moredays";w.innerHTML=L.map(([d,i])=>'<button type="button" data-book="'+i+'" data-act="'+k+'">'+d.dt.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+'</button>').join("");return w;};
+   const only=()=>{if(!panel)return;const on=document.querySelector('.pickpanel .act-chips [aria-pressed="true"]');nc.querySelectorAll(":scope>article").forEach(a=>a.toggleAttribute("data-act-off",!!on&&a.dataset.actCard!==on.dataset.actShow));};
+   const run=()=>{if(!nc)return;nc.querySelectorAll("article").forEach(shape);
+     if(chaps)nc.querySelectorAll(":scope>article").forEach(a=>{const c=nc.querySelector('[data-chap="'+a.dataset.actCard+'"] .chap-when');if(!c){a.remove();return;}c.textContent="";c.append(a);const w=more(a.dataset.actCard);if(w)c.append(w);});
+     only();};
+   run();if(nc)new MutationObserver(run).observe(nc,{childList:true});
+   if(panel)document.querySelector(".pickpanel")?.addEventListener("act:show",only);}
+  /* a long list opens with its first few and a button for the rest */
+  document.querySelectorAll("[data-more],[data-few]").forEach(l=>{const faq=l.dataset.few!==undefined,N=+(l.dataset.more||l.dataset.few),it=[...l.children].filter(c=>c.matches(".prow,.ptag,details"));
+    const tidy=()=>{const v=it.filter(c=>!c.classList.contains("is-more"));l.dataset.n=v.length;l.classList.toggle("lean",!v.some(c=>c.querySelector(".pd")||(c.querySelector(".pu")||{textContent:""}).textContent.length>16||(c.querySelector("a.btn")||{textContent:""}).textContent.length>12));it.forEach(c=>c.classList.remove("is-last"));if(v.length%2)v[v.length-1]?.classList.add("is-last");};
+    if(it.length>N+1){it.slice(N).forEach(c=>c.classList.add("is-more"));const b=document.createElement("button");b.type="button";b.className="btn ghost more-btn";b.textContent=faq?"More questions":"See all "+it.length+" prices";
+      b.addEventListener("click",()=>{it.forEach(c=>c.classList.remove("is-more"));b.remove();tidy();});l.after(b);if(l.classList.contains("chap-cost"))l.append(b);
+      if(/[?&]fold=open\b/.test(location.search))b.click();}
+    tidy();});
+  document.querySelectorAll(".pickcost").forEach(l=>{const f=e=>{const v=[...l.querySelectorAll(":scope>.prow:not([data-act-off])")];l.classList.toggle("lean",!v.some(r=>r.querySelector(".pd")||(r.querySelector(".pu")||{textContent:""}).textContent.length>16));};f();l.addEventListener("act:show",f);});
+  /* the chips of what else they run leave out what already has a door or a sticker of its own */
+  document.querySelectorAll("[data-less]").forEach(el=>{const root=w=>w.toLowerCase().replace(/[^a-z ]/g," ").split(/\s+/).filter(x=>x.length>2&&!["and","the","day","days","full","for","plus","more"].includes(x)).map(x=>x.replace(/(ing|s)$/,""));
+    const have=(CONFIG.activityGroups||[]).flatMap(a=>[root(a.name),root(a.activity||a.name)]);
+    /* nor what the line beside it already says; on the wall, where groups have a band of their own, only things to do */
+    const lede=[...document.querySelectorAll(".crew .lede,.crowd .lede,.cs-card .lede")].map(p=>root(p.textContent)).flat(),wall=!!el.closest(".also");
+    [...el.children].forEach(c=>{const t=root(c.textContent);if(/^plus more$/i.test(c.textContent.trim())||have.some(h=>h.length&&h.every(x=>t.includes(x))||t.length&&t.every(x=>h.includes(x)))||(lede.length&&(t.length&&t.every(x=>lede.includes(x))||wall&&/\b(party|parties|dos|stag|corporate|team|school|birthday|groups?|scouts)\b/i.test(c.textContent))))c.remove();});});
+  /* the groups band of a site that sells no group days: with nothing left to say it goes */
+  document.querySelectorAll(".crowd").forEach(b=>{if(!b.querySelector("h2")&&!b.querySelector(".actlist>span"))b.remove();});
+  /* a name that fills the screen: its words break where the lines come out biggest, each line set to the full width of its column */
+  document.querySelectorAll("h1[data-fill-words]").forEach(h=>{const em=h.querySelector("em"),words=[...h.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(" ").trim().split(/\s+/).filter(Boolean);if(!words.length)return;
+    [...h.childNodes].forEach(n=>{if(n.nodeType===3)n.remove();});h.querySelectorAll(".w").forEach(n=>n.remove());
+    const cv=document.createElement("canvas").getContext("2d");
+    const lay=()=>{const W=h.clientWidth;if(!W)return;h.querySelectorAll(".w").forEach(n=>n.remove());const cs=getComputedStyle(h),ls=parseFloat(cs.letterSpacing)/parseFloat(cs.fontSize)||0;cv.font=cs.fontWeight+" 100px "+cs.fontFamily;
+      const w1=t=>cv.measureText(t.toUpperCase()).width/100+ls*t.length,cap=cv.measureText("H").actualBoundingBoxAscent/100||.72,lh=cap*1.16,phone=innerWidth<=640,H=phone?Math.min(innerHeight*.4,330):Math.min(innerHeight*.6,520),max=phone?W*.42:240;
+      let best=null;const n=Math.min(words.length,7);
+      for(let m=0;m<1<<(n-1);m++){const L=[];let c=words[0];for(let i=1;i<words.length;i++){if(m>>(i-1)&1){L.push(c);c=words[i];}else c+=" "+words[i];}L.push(c);
+        const f=L.map(t=>Math.min(max,W*.985/w1(t)));let tot=f.reduce((a,b)=>a+b*lh,0),k=tot>H?H/tot:1;const score=L.reduce((a,t,i)=>a+w1(t)*(f[i]*k)**2,0)*(L.some(t=>t.replace(/\W/g,"").length<3)?.6:1);if(!best||score>best.s)best={s:score,L,f:f.map(x=>x*k)};}
+      best.L.slice().reverse().forEach((t,j)=>{const i=best.L.length-1-j,s=document.createElement("span");s.className="w";s.style.setProperty("--i",i);if(lay.done)s.style.animation="none";s.style.fontSize=Math.floor(best.f[i])+"px";s.style.lineHeight=lh;s.textContent=t+" ";h.prepend(s);});lay.done=true;};
+    lay();if(document.fonts){document.fonts.ready.then(lay);document.fonts.addEventListener("loadingdone",lay);}let lw=innerWidth;addEventListener("resize",()=>{if(innerWidth!==lw){lw=innerWidth;lay();}});});
+  /* the big names on doors, stickers and chapters, and every price: a word wider than its block steps down until it fits */
+  {const els=[...document.querySelectorAll(".door-name,.t-name,.chap-head h2,.ptag .pv,.prow .pv,.datecard .num,.datecard .dd")];
+   const fitN=()=>els.forEach(el=>{el.style.fontSize="";const cs=getComputedStyle(el),box=el.parentElement;let room=Math.min(el.clientWidth||1e4,(getComputedStyle(box).display==="contents"?1e4:box.clientWidth)-(el.matches(".t-name,.ptag .pv")?parseFloat(getComputedStyle(box).paddingLeft)*2:0));if(room<=0)return;
+     const cv=fitN.cv||(fitN.cv=document.createElement("canvas").getContext("2d")),fs=parseFloat(cs.fontSize);cv.font=cs.fontWeight+" "+fs+"px "+cs.fontFamily;
+     const t=el.classList.contains("pv")?[(el.lastChild&&el.lastChild.textContent)||el.textContent]:el.textContent.trim().split(/\s+/);if(el.classList.contains("ask"))return;
+     const w=Math.max(...t.map(x=>cv.measureText(cs.textTransform==="uppercase"?x.toUpperCase():x).width));if(w>room)el.style.fontSize=Math.max(15,Math.floor(fs*room/w*.97))+"px";leadOne(el);});
+   fitN();if(document.fonts){document.fonts.ready.then(fitN);document.fonts.addEventListener("loadingdone",fitN);}addEventListener("resize",fitN);}
   /* the Book bar: on a phone, once the opener's own button is off the screen; on the other screens a visitor reads, at once */
-  const bar=document.getElementById("bookbar"),cta=document.querySelector(".hero .go");if(!bar)return;
+  const bar=document.getElementById("bookbar"),cta=document.querySelector(".hero .go,[data-wallcta]");if(!bar)return;
   let ctaGone=false;
   const show=()=>{const s=document.body.dataset.screen||"home";bar.classList.toggle("on",s==="home"?ctaGone:true);};
   if(cta&&"IntersectionObserver" in window)new IntersectionObserver(es=>{es.forEach(e=>{ctaGone=!e.isIntersecting&&e.boundingClientRect.top<0;});show();},{threshold:0}).observe(cta);

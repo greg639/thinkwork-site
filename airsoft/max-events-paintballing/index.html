@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html data-arrange="multi-a" lang="en-GB">
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
@@ -491,8 +491,8 @@ body.grade #app img:not(.brandmark):not(.foot-mark):not([class*=mark]):not(.hero
 #app .datecard.words .btn{align-self:flex-start}
 
 /* ---------- the opener: your pictures full screen, the story bars of a reel, your name as a title card ---------- */
-.hero{position:relative;isolation:isolate;overflow:clip;margin-top:calc(-1 * var(--hh));height:calc(100svh - var(--bar-h,0px) - var(--above,0px));min-height:600px;max-height:1240px;background:var(--sunk);color:#fff;display:flex;flex-direction:column;cursor:default}
-.hero .photo{position:absolute;inset:0;z-index:-1;overflow:clip}
+.shot{position:relative;isolation:isolate;overflow:clip;margin-top:calc(-1 * var(--hh));height:calc(100svh - var(--bar-h,0px) - var(--above,0px));min-height:600px;max-height:1240px;background:var(--sunk);color:#fff;display:flex;flex-direction:column;cursor:default}
+.shot .photo{position:absolute;inset:0;z-index:-1;overflow:clip}
 .hero .stage{position:absolute;inset:-2% 0;will-change:transform}
 .hero .stage img.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 35%);opacity:0;transition:opacity 1.2s ease}
 .hero .stage img.slide.on{opacity:1}
@@ -503,46 +503,45 @@ body.grade #app img:not(.brandmark):not(.foot-mark):not([class*=mark]):not(.hero
 .hero .stage video.film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s linear;z-index:1;filter:var(--film-grade,none)}
 .hero .stage video.film.on{opacity:1}
 /* a scrim only where the words are: clear in the middle, a fall to the foot under the title */
-.hero .stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.34) 11%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 38%,rgba(0,0,0,.36) 50%,rgba(0,0,0,.6) 66%,rgba(0,0,0,.72) 100%)}
+.shot .stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.34) 11%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 38%,rgba(0,0,0,.36) 50%,rgba(0,0,0,.6) 66%,rgba(0,0,0,.72) 100%)}
 /* the reel: one bar per picture under the header, the count and the credit beneath */
-.hero .reel{position:absolute;left:0;right:0;top:calc(var(--hh) + 6px);z-index:3;display:grid;grid-template-columns:1fr auto;gap:8px 12px;pointer-events:none}
-.hero .bars{grid-column:1/-1;display:flex;gap:5px;height:3px}
-.hero .bars i{flex:1;background:rgba(255,255,255,.32);border-radius:2px;overflow:hidden}
-.hero .bars b{display:block;height:100%;width:0;background:#fff;border-radius:inherit}
-.hero .bars i.done b{width:100%}
-.cs-motion .hero .bars i.on b{animation:cs-fill var(--hold,6.5s) linear forwards}
+.shot .reel{position:absolute;left:0;right:0;top:calc(var(--hh) + 6px);z-index:3;display:grid;grid-template-columns:1fr auto;gap:8px 12px;pointer-events:none}
+.shot .bars{grid-column:1/-1;display:flex;gap:5px;height:3px}
+.shot .bars i{flex:1;background:rgba(255,255,255,.32);border-radius:2px;overflow:hidden}
+.shot .bars b{display:block;height:100%;width:0;background:#fff;border-radius:inherit}
+.shot .bars i.done b{width:100%}
+.cs-motion .shot .bars i.on b{animation:cs-fill var(--hold,6.5s) linear forwards}
 .cs-motion .hero.paused .bars i.on b{animation-play-state:paused}
-:root:not(.cs-motion) .hero .bars i:first-child b{width:100%}
+:root:not(.cs-motion) .shot .bars i:first-child b{width:100%}
 @keyframes cs-fill{from{width:0}to{width:100%}}
-.hero .count,.hero .credit{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5)}
-.hero .credit{justify-self:end;text-align:right;background:rgba(0,0,0,.5);padding:3px 7px}
-.hero .credit:empty{display:none}
-.hero h1,.finale h2{position:relative}
-.hero h1::before,.finale h2::before{content:"";position:absolute;inset:-6px -14px;z-index:-1;pointer-events:none;background:rgba(0,0,0,.3);filter:blur(18px);border-radius:24px}
-.finale h2::before{background:rgba(0,0,0,.4)}
-.hero .copy{position:relative;z-index:3;display:flex;flex-direction:column;align-items:flex-start;margin-top:auto;padding-top:calc(var(--hh) + 60px);padding-bottom:clamp(20px,4.5vh,56px)}
-.hero h1{font-size:clamp(56px,30cqi,128px);line-height:.86;color:#fff;max-width:100%;width:100%;margin:0;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.25)}
-.hero h1 .w{display:inline-block;overflow:clip;vertical-align:top;padding-top:.1em;margin-top:-.1em}
-.hero h1 .w>i{display:inline-block;font-style:normal}
-.cs-motion .hero h1 .w>i{transform:translateY(108%);animation:cs-rise 1s cubic-bezier(.16,.84,.2,1) forwards;animation-delay:calc(.2s + var(--k,0) * .11s)}
+.shot .count,.shot .credit{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.shot .credit{justify-self:end;text-align:right;background:rgba(0,0,0,.5);padding:3px 7px}
+.shot .credit:empty{display:none}
+.shot h1{position:relative}
+.shot h1::before{content:"";position:absolute;inset:-6px -14px;z-index:-1;pointer-events:none;background:rgba(0,0,0,.3);filter:blur(18px);border-radius:24px}
+.shot .copy{position:relative;z-index:3;display:flex;flex-direction:column;align-items:flex-start;margin-top:auto;padding-top:calc(var(--hh) + 60px);padding-bottom:clamp(20px,4.5vh,56px)}
+.shot h1{font-size:clamp(56px,30cqi,128px);line-height:.86;color:#fff;max-width:100%;width:100%;margin:0;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.shot h1 .w{display:inline-block;overflow:clip;vertical-align:top;padding-top:.1em;margin-top:-.1em}
+.shot h1 .w>i{display:inline-block;font-style:normal}
+.cs-motion .shot h1 .w>i{transform:translateY(108%);animation:cs-rise 1s cubic-bezier(.16,.84,.2,1) forwards;animation-delay:calc(.2s + var(--k,0) * .11s)}
 @keyframes cs-rise{to{transform:none}}
-.hero .kicker{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin:16px 0 0;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#fff}
-.hero .kicker>span:not(.pip)+span::before{content:"";display:inline-block;width:5px;height:5px;margin:0 12px 2px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--glow);vertical-align:middle}
-.hero .kicker .pip{width:22px;height:2px;margin-right:12px;background:var(--red);box-shadow:0 0 12px var(--glow)}
-.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;width:100%}
-.cs-motion .hero :is(.kicker,.cta){animation:cs-up .9s cubic-bezier(.16,.84,.2,1) both;animation-delay:.75s}
-.cs-motion .hero .cta{animation-delay:.9s}
-.cs-motion .hero .reel{animation:cs-fade 1s ease both .1s}
+.shot .kicker{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin:16px 0 0;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#fff}
+.shot .kicker>span:not(.pip)+span::before{content:"";display:inline-block;width:5px;height:5px;margin:0 12px 2px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--glow);vertical-align:middle}
+.shot .kicker .pip{width:22px;height:2px;margin-right:12px;background:var(--red);box-shadow:0 0 12px var(--glow)}
+.shot .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;width:100%}
+.cs-motion .shot :is(.kicker,.cta){animation:cs-up .9s cubic-bezier(.16,.84,.2,1) both;animation-delay:.75s}
+.cs-motion .shot .cta{animation-delay:.9s}
+.cs-motion .shot .reel{animation:cs-fade 1s ease both .1s}
 @keyframes cs-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes cs-fade{from{opacity:0}to{opacity:1}}
-.hero .btn.primary.lg{position:relative}
-.cs-motion .hero .btn.primary.lg::after{content:"";position:absolute;inset:-2px;border-radius:inherit;box-shadow:0 0 0 0 var(--glow);animation:cs-ring 2.8s ease-out 2s infinite;pointer-events:none}
+.shot .btn.primary.lg{position:relative}
+.cs-motion .shot .btn.primary.lg::after{content:"";position:absolute;inset:-2px;border-radius:inherit;box-shadow:0 0 0 0 var(--glow);animation:cs-ring 2.8s ease-out 2s infinite;pointer-events:none}
 @keyframes cs-ring{0%{box-shadow:0 0 0 0 var(--glow)}70%,100%{box-shadow:0 0 0 14px transparent}}
-.hero .cue{position:absolute;right:clamp(16px,4vw,40px);bottom:28px;z-index:3;display:none;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#fff}
-.hero .cue i{display:block;width:1px;height:44px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);transform-origin:top}
-.cs-motion .hero .cue i{animation:cs-cue 2.2s ease-in-out infinite}
+.shot .cue{position:absolute;right:clamp(16px,4vw,40px);bottom:28px;z-index:3;display:none;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.shot .cue i{display:block;width:1px;height:44px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);transform-origin:top}
+.cs-motion .shot .cue i{animation:cs-cue 2.2s ease-in-out infinite}
 @keyframes cs-cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-.hero .note{position:relative;z-index:3}
+.shot .note{position:relative;z-index:3}
 
 /* ---------- the ticker: your own facts running across in your accent ---------- */
 .tagband{background:var(--red);color:var(--on-red);border:0;padding:0;text-align:left;overflow:clip}
@@ -560,7 +559,7 @@ body.grade #app img:not(.brandmark):not(.foot-mark):not([class*=mark]):not(.hero
 
 :root:not(.cs-motion) .tagband .track{width:auto;flex-wrap:wrap;justify-content:center;padding-inline:20px}
 :root:not(.cs-motion) .tagband .track p{flex:1 1 100%;min-width:0;flex-wrap:wrap;justify-content:center;white-space:normal;row-gap:8px;line-height:1.1;text-align:center}
-:root:not(.cs-motion) .hero :is(.bars,.count){visibility:hidden}
+:root:not(.cs-motion) .shot :is(.bars,.count){visibility:hidden}
 :root:not(.cs-motion) .tagband .track p>:is(span,em):last-child::after{display:none}
 :root:not(.cs-motion) .tagband .track p.dup{display:none}
 .tagband p.note{display:none}
@@ -568,7 +567,6 @@ body.grade #app img:not(.brandmark):not(.foot-mark):not([class*=mark]):not(.hero
 .tagband .track.still p{flex:1 1 100%;min-width:0}
 .tagband .track.still p{white-space:normal;text-wrap:balance;text-align:center;justify-content:center;line-height:1.15}
 .tagband .track.still p>em::after{display:none}
-.finale .eyebrow{color:#fff;display:inline-block;background:rgba(0,0,0,.82);padding:6px 10px 5px}
 #app :is(h1,h2,.dm,.footname){overflow-wrap:normal;word-break:normal;hyphens:manual}
 #app :is(h1,h2,.price,.bigfig,.evkick,.evsub,.evprice b,.evrows b,.ticket h4,.ticket .pr,.upsell h4,.rip span,.dm,.footname,.snum b,.nxfacts b,.tier .price,.day .date b,.fare tbody th,.fare td.p,.board .r .d,.tagband p,.bookbar b){font-synthesis:none}
 .notes-on .tagband p.note{display:flex;color:var(--text-2);background:var(--bg);margin:0;max-width:none}
@@ -656,44 +654,6 @@ body.grade #app img:not(.brandmark):not(.foot-mark):not([class*=mark]):not(.hero
 .pricecard .foot{margin-top:auto}
 .pricecard[data-lead]{border-color:color-mix(in srgb,var(--red) 70%,transparent);box-shadow:0 30px 60px -36px var(--glow)}
 
-/* ---------- the deck: full-height cards of your pictures that stack and slide over each other ---------- */
-.deck{position:relative;padding:12px clamp(8px,2.4vw,28px) 4px;counter-reset:scard}
-#app .deck+.band{padding-top:36px}
-.scard{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;height:calc(100svh - var(--bar-h,0px) - var(--hh) - 72px);min-height:520px;max-height:980px;margin:0 auto 14px;max-width:1440px;border-radius:calc(var(--card-radius,12px) + 10px);overflow:clip;background:radial-gradient(120% 80% at 80% 0%,var(--glow-soft),transparent 60%),var(--sunk);color:#fff;counter-increment:scard;transform-origin:50% 0;box-shadow:0 -18px 40px -24px rgba(0,0,0,.6)}
-.cs-motion .scard{position:sticky;top:calc(var(--bar-h,0px) + var(--hh) + 12px + var(--i,0) * 9px);transform:scale(calc(1 - var(--p,0) * .07))}
-.scard .sph{position:absolute;inset:0;margin:0;z-index:-1;overflow:clip}
-.scard .sph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 40%)}
-.cs-motion .scard:not(:last-of-type){margin-bottom:34svh}
-.cs-motion .scard .sph img{height:116%;top:-8%;transform:translate3d(0,var(--par,0%),0)}
-.scard .sph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 14%)}
-/* the shade sits just behind the words and rises a little above them; the rest of the picture stays in full colour */
-.scard .sbody::before{content:"";position:absolute;left:0;right:0;top:-84px;bottom:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,.52) 84px,rgba(0,0,0,.66) calc(84px + 45%),rgba(0,0,0,.74) 100%)}
-:root[data-paper="light"] .scard .sbody::before{display:none}
-.scard .credit{position:absolute;top:14px;right:14px;z-index:2;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.72);padding:4px 8px}
-.scard .sbody{position:relative;z-index:0;padding:22px 20px 24px;max-width:620px;opacity:calc(1 - var(--p,0) * 1.4)}
-.scard .snum{display:flex;align-items:flex-end;gap:12px;margin:0 0 12px}
-.scard .snum b{font-family:var(--display);font-weight:400;font-size:44px;line-height:.8;color:#fff}
-.scard .snum b::before{content:counter(scard,decimal-leading-zero)}
-.scard .snum span{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#fff;padding-bottom:3px;display:inline-flex;align-items:center;gap:10px}
-.scard .snum span::before{content:"";width:20px;height:2px;background:var(--red);box-shadow:0 0 10px var(--glow)}
-.scard h2{font-size:clamp(50px,15cqi,104px);line-height:.88;color:#fff;margin:0;text-wrap:balance}
-.scard .sline{margin-top:14px;font-size:16.5px;line-height:1.5;color:#fff;max-width:34ch;text-shadow:0 1px 14px rgba(0,0,0,.35)}
-.scard .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;list-style:none;padding:0}
-.scard .sline.quote{font-family:var(--display);font-size:clamp(28px,7cqi,44px);line-height:1;text-transform:uppercase;max-width:20ch}
-.scard .chips.big li{font-size:12.5px;padding:8px 13px}
-.scard .chips li{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.42);padding:6px 10px;border-radius:var(--btn-radius,999px)}
-.scard .sact{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.scard .note{max-width:560px}
-/* a light brand: the words on a card of your ground over the picture, the picture left clear */
-:root[data-paper="light"] .scard{color:var(--text)}
-:root[data-paper="light"] .scard .sph::after{background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,0) 22%)}
-:root[data-paper="light"] .scard .sbody{margin:0 12px 12px;background:var(--bg);border-radius:calc(var(--card-radius,12px) + 4px);box-shadow:0 20px 50px -20px rgba(0,0,0,.45);padding:20px 20px 22px}
-:root[data-paper="light"] .scard :is(h2,.snum b,.snum span,.sline){color:var(--text);text-shadow:none}
-:root[data-paper="light"] .scard .sline.quote{font-family:var(--display);font-size:clamp(28px,7cqi,44px);line-height:1;text-transform:uppercase;max-width:20ch}
-.scard .chips.big li{font-size:12.5px;padding:8px 13px}
-.scard .chips li{color:var(--text);border-color:var(--line-strong);background:var(--surface)}
-:root[data-paper="light"] .scard .btn.glass{color:var(--text);border-color:var(--line-strong);background:transparent;backdrop-filter:none}
-
 /* ---------- the next event, when there is one: a poster band ---------- */
 .nextev .nxgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4cqi,56px);align-items:center}
 .nextev h2{color:var(--title)}
@@ -703,18 +663,6 @@ body.grade #app img:not(.brandmark):not(.foot-mark):not([class*=mark]):not(.hero
 .nxfacts span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);margin-top:4px}
 .nxctas{margin-top:20px}
 .nxposter{margin:0}.nxposter img{display:block;width:100%;height:auto;border-radius:var(--card-radius,12px);box-shadow:var(--shadow)}
-
-/* ---------- the finale: one more picture edge to edge and the one action ---------- */
-.finale{position:relative;isolation:isolate;overflow:clip;min-height:min(86svh,820px);display:flex;align-items:flex-end;color:#fff;background:var(--sunk)}
-.finale .fph{position:absolute;inset:0;margin:0;z-index:-1}
-.finale .fph img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 45%)}
-.finale .fph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 48%,rgba(0,0,0,.52) 64%,rgba(0,0,0,.74) 100%)}
-.finale .wrap{padding-block:48px}
-.finale .row.stacked .btn{flex:1 1 100%;justify-content:space-between}
-.finale h2{color:#fff;font-size:clamp(64px,18cqi,170px);line-height:.86;max-width:12ch}
-.finale .lede{color:#fff;margin-top:14px;max-width:34ch}
-.finale .row{margin-top:22px;gap:10px}
-.finale .credit{position:absolute;top:14px;right:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.72);padding:4px 8px}
 
 /* ---------- the sticky book control on a phone ---------- */
 .bookbar{position:fixed;left:0;right:0;bottom:0;z-index:35;display:none;font-family:var(--ui);color:var(--text);align-items:center;gap:12px;padding:10px clamp(12px,4vw,20px) calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line-soft);transition:transform .45s cubic-bezier(.16,.84,.2,1),visibility .45s}
@@ -877,6 +825,24 @@ body[data-screen="book"] .bookbar{display:none!important}
   #app #pkgRows .ticket .pr{text-align:left}
   #app #pkgRows .ticket>.row>.stepper,#app #pkgRows .ticket>.row>.btn{justify-self:end}
 }
+/* ---- part: activities.css ----
+   The activity chooser (24 Dec): the booking's first question, the chips over a price list and over the dates.
+   Drawn by activities.js; only on a page whose business sells more than one activity. Colours are the template's own tokens. */
+.act-ask{margin:0 0 20px}
+.act-ask>.act-q{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.1;margin:0 0 12px;color:var(--text)}
+.act-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.act-opts button{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:76px;padding:13px 14px;text-align:left;border:2px solid var(--line-strong);border-radius:var(--btn-radius,8px);background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
+.act-opts button b{font-family:var(--display);font-weight:700;font-size:18px;line-height:1.1;overflow-wrap:anywhere}
+.act-opts button small{font-size:13px;line-height:1.3;color:var(--text-2)}
+.act-opts button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.act-opts button[aria-pressed="true"] small{color:var(--bg)}
+.act-opts button:focus-visible,.act-chips button:focus-visible{outline:3px solid var(--red-ink);outline-offset:2px}
+.act-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.act-chips button{min-height:44px;padding:9px 16px;border:2px solid currentColor;border-radius:var(--btn-radius,999px);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:15px;line-height:1.2;cursor:pointer}
+.act-chips button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.act-note{font-size:15px;color:var(--text-2);margin:14px 0 0}
+[data-act-off]{display:none!important}
+@container page (max-width:460px){.act-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ticket h4{font-weight:400;font-size:28px;color:var(--title)}
 .ticket .pr{font-weight:400;font-size:34px;color:var(--red-ink)}
 /* package rows: the price sits in one right-aligned column and the stepper in the next, so every row lines up */
@@ -951,19 +917,12 @@ section[data-screen]:not([data-screen="home"])>.band:first-child{background:radi
 @container page (min-width:641px){
   .railnote{display:none!important}
   .cs-motion .tagband .track:not(.still) p{font-size:clamp(30px,3.2cqi,46px);padding-block:22px}
-  .hero .cue{display:flex}
+  .shot .cue{display:flex}
 }
 @container page (min-width:900px){
-  .hero h1{font-size:min(15cqi,210px);max-width:16ch}
-  .hero .kicker{font-size:13px;margin-top:20px}
-  .hero .cta{width:auto;margin-top:26px}
-  .scard{height:calc(100svh - var(--bar-h,0px) - var(--hh) - 36px)}
-  .scard .sbody{padding:40px 48px 48px}
-  .scard .sph::after{background:linear-gradient(90deg,rgba(0,0,0,.76) 0%,rgba(0,0,0,.64) 32%,rgba(0,0,0,.22) 56%,rgba(0,0,0,0) 72%),linear-gradient(180deg,rgba(0,0,0,.16) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 55%,rgba(0,0,0,.5) 100%)}
-  .finale .fph::after{background:linear-gradient(90deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.5) 36%,rgba(0,0,0,0) 66%),linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%)}
-  .scard .sline{font-size:19px}
-  .scard h2{font-size:clamp(72px,8.6cqi,132px)}
-  .deck{padding-top:24px}
+  .shot h1{font-size:min(15cqi,210px);max-width:16ch}
+  .shot .kicker{font-size:13px;margin-top:20px}
+  .shot .cta{width:auto;margin-top:26px}
 }
 /* ---------- responsive (container queries drive the device toggle too) ---------- */
 @container page (max-width:960px){
@@ -1013,12 +972,12 @@ section[data-screen]:not([data-screen="home"])>.band:first-child{background:radi
   .kv[data-ph]{margin-top:12px}
   .tiles{grid-template-columns:1fr}
   /* the opener */
-  .hero .cta .btn{flex:1 1 auto}
-  .hero .cta .btn.primary{flex:1 1 100%}
-  .hero .copy{padding-bottom:22px}
-  .hero .cta{margin-top:16px;gap:8px}
-  .hero .cta .btn.glass{min-height:50px;padding-block:12px}
-  .hero .kicker{font-size:11.5px;letter-spacing:.16em}
+  .shot .cta .btn{flex:1 1 auto}
+  .shot .cta .btn.primary{flex:1 1 100%}
+  .shot .copy{padding-bottom:22px}
+  .shot .cta{margin-top:16px;gap:8px}
+  .shot .cta .btn.glass{min-height:50px;padding-block:12px}
+  .shot .kicker{font-size:11.5px;letter-spacing:.16em}
   /* the rhythm */
   #app .band{padding-block:56px}
   #app .band.tight{padding-block:40px}
@@ -1032,11 +991,6 @@ section[data-screen]:not([data-screen="home"])>.band:first-child{background:radi
   .footname{font-size:clamp(52px,17cqi,72px);margin-bottom:28px}
   .hero-meta .mrow{gap:10px 22px}
   footer.site{padding-bottom:110px}
-  .scard{height:calc(100svh - var(--bar-h,0px) - var(--hh) - 150px);min-height:480px}
-  .scard .sbody{padding:20px 18px 22px}
-  .scard .sact .btn{flex:1 1 auto}
-  .finale h2{font-size:clamp(60px,19cqi,84px)}
-  .finale .row .btn{flex:1 1 auto}
   .tagband .track p{font-size:24px;padding:13px 0}
 }
 @media (max-width:640px){
@@ -1047,6 +1001,415 @@ section[data-screen]:not([data-screen="home"])>.band:first-child{background:radi
   #phLegend .phlead-more{display:none}
   .ribbon{padding:5px 12px;font-size:9.5px;letter-spacing:.1em}
 }
+/* ---------- the grounds: a band stands on your colour (hue), on paper (lit) or on black (ink). Each sets the same tokens, so everything in it reads ---------- */
+:root{--hue:var(--red);--hue-ink:var(--on-red);--lit:var(--paper);--lit-ink:var(--print);--lit-btn:var(--red);--lit-btn-fg:var(--on-red);
+  --ink:#0B0B0D;--print:#141312;--paper:#F7F5F1;--paper-2:#ECE9E3;--paper-line:#D8D3CA;--paper-soft:#E6E2DA;--paper-strong:#A39D93;--print-2:#3B3937;--print-3:#5A5754;--print-go:#1C6B3A;--print-ph:#8A5200;--ink-2:#1A1A1E;--ink-3:#26262B;--ink-text-2:#DADADF;--ink-text-3:#B5B5BD;--ink-line:#33333A;--ink-soft:#232328;--ink-strong:#55555F;--ink-edge:#3A3A42;--ink-ghost:#8A8A94;--ink-accent:#FF7A55;--slate:#33343A;--slate-2:#3F4047;--slate-3:#4A4B53;--slate-line:#5B5C66;--slate-strong:#8B8C98;--slate-text:#ECECEF;--bulb-lit:#FFF6D8}
+:is(.hue,.t-hue){--bg:var(--hue);--surface:color-mix(in srgb,var(--hue) 90%,var(--hue-ink));--surface-2:color-mix(in srgb,var(--hue) 84%,var(--hue-ink));--sunk:var(--hue);--text:var(--hue-ink);--text-2:var(--hue-ink);--text-3:var(--hue-ink);--title:var(--hue-ink);--red-ink:var(--hue-ink);--red-hi:var(--hue-ink);--line:color-mix(in srgb,var(--hue-ink) 34%,transparent);--line-soft:color-mix(in srgb,var(--hue-ink) 22%,transparent);--line-strong:color-mix(in srgb,var(--hue-ink) 70%,transparent);--card-bg:transparent;--card-border:var(--line-strong);--btn-primary-bg:var(--ink);--btn-primary-fg:#fff;--btn-primary-border:var(--ink);--btn-ghost-border:var(--hue-ink);--glow:transparent;--glow-soft:transparent;background:var(--hue);color:var(--hue-ink)}
+:is(.lit,.t-lit){--bg:var(--lit);--surface:#fff;--surface-2:var(--paper-2);--sunk:var(--paper-2);--text:var(--print);--text-2:var(--print-2);--text-3:var(--print-3);--title:var(--print);--red-ink:var(--lit-ink);--red-hi:var(--lit-ink);--red-ghost:#fff;--go:var(--print-go);--ph:var(--print-ph);--line:var(--paper-line);--line-soft:var(--paper-soft);--line-strong:var(--paper-strong);--card-bg:#fff;--card-border:var(--paper-line);--btn-primary-bg:var(--lit-btn);--btn-primary-fg:var(--lit-btn-fg);--btn-primary-border:var(--lit-btn);--btn-ghost-border:var(--print);--glow:transparent;--glow-soft:transparent;background:var(--lit);color:var(--print)}
+:is(.ink,.t-ink){--bg:var(--ink);--surface:var(--ink-2);--surface-2:var(--ink-3);--sunk:var(--ink);--text:#fff;--text-2:var(--ink-text-2);--text-3:var(--ink-text-3);--title:#fff;--red-ink:var(--brand-ink,var(--ink-accent));--line:var(--ink-line);--line-soft:var(--ink-soft);--line-strong:var(--ink-strong);--card-bg:var(--ink-2);--card-border:var(--ink-edge);--btn-primary-bg:var(--hue);--btn-primary-fg:var(--hue-ink);--btn-primary-border:var(--hue);--btn-ghost-border:var(--ink-ghost);--glow:transparent;--glow-soft:transparent;background:var(--ink);color:#fff}
+:is(.slate,.t-slate){--bg:var(--slate);--surface:var(--slate-2);--surface-2:var(--slate-3);--sunk:var(--slate);--text:#fff;--text-2:var(--slate-text);--text-3:var(--ink-text-2);--title:#fff;--red-ink:#fff;--line:var(--slate-line);--line-soft:var(--slate-3);--line-strong:var(--slate-strong);--card-bg:var(--slate-2);--card-border:var(--slate-line);--btn-primary-bg:#fff;--btn-primary-fg:var(--print);--btn-primary-border:#fff;--btn-ghost-border:#fff;background:var(--slate);color:#fff}
+#app .band:is(.lit,.hue,.ink,.filmband){border-top:0}
+#app .band.ink+.band.ink{padding-top:0}
+:is(.hue,.lit) .btn.primary{box-shadow:none}
+:is(.hue,.lit) .btn.primary:hover{box-shadow:none;background:color-mix(in srgb,var(--btn-primary-bg) 86%,var(--btn-primary-fg))}
+.btn.ghost{min-height:44px}
+.lit ::selection{background:var(--red);color:var(--on-red)}
+.act-chips button{border-color:var(--line-strong)}
+.act-ask>.act-q{font-size:30px;font-weight:var(--display-weight,400);text-transform:uppercase}
+.act-opts button b{font-weight:var(--display-weight,400);font-size:22px;text-transform:uppercase}
+#app .bookbar.hue,.bookbar.hue{background:var(--hue);border-top:0;color:var(--hue-ink)}
+.bookbar.hue .bbt :is(small,b){color:var(--hue-ink)}
+.bookbar.hue{border-top:2px solid var(--hue-ink)!important}
+.bookbar .btn{border-radius:var(--btn-radius,12px)}
+[data-even]>.fill{grid-column:1/-1!important}
+
+#app .foldbtn{margin-top:22px}
+#app .film+.wrap .foldbtn{margin-top:18px}
+/* pictures and poster art */
+.pic{position:relative;display:block;overflow:clip;background:var(--bg);color:var(--text)}
+.lit>.pic.isart,.ink>.pic.isart,.slate>.pic.isart{background:var(--hue);color:var(--hue-ink)}.ascene.lit>.pic.isart,.dpanel.lit>.pic.isart{background:var(--ink);color:var(--hue)}html[data-hue="white"] .ink>.pic.isart{background:var(--ink-3);color:#fff}.hue>.pic.isart{background:var(--ink);color:var(--hue)}
+.pic>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 40%)}
+.pic>svg.art{position:absolute;inset:0;width:100%;height:100%;opacity:.92}
+.pic.wideart>svg.art{inset:auto;left:50%;top:50%;width:auto;height:112%;aspect-ratio:1;transform:translate(-50%,-50%)}
+.cs-motion .pic>img{animation:cs-drift 14s ease-in-out infinite alternate}
+@keyframes cs-drift{from{transform:scale(1)}to{transform:scale(1.07)}}
+.billing{display:flex;flex-wrap:wrap;margin:0;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
+.billing>span+span::before{content:"/";margin:0 .7em}
+
+/* the name's own soft shade: only behind the letters, deep enough to read over pale rock or sky, the rest of the picture as shot */
+.shot h1::before{inset:-12px -18px;background:rgba(0,0,0,.42)}
+/* the opening shot's booking bar */
+.shot .stage::after{background:linear-gradient(180deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,.24) 10%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 44%,rgba(0,0,0,.42) 62%,rgba(0,0,0,.5) 100%)}
+.dock{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 18px;width:100%;margin-top:18px;padding:16px 18px 18px;border-radius:calc(var(--card-radius,12px) + 4px);align-items:end}
+.dock p,.wdock p{margin:0}
+[data-dock] small{display:block;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.35;margin-bottom:5px}
+[data-dock] b{display:block;font-family:var(--display);font-weight:var(--display-weight,400);font-size:32px;line-height:1;text-transform:uppercase;text-wrap:balance}
+.dkprice{text-align:right;white-space:nowrap}
+[data-dock] b.long{font-family:var(--ui);font-weight:700;font-size:18px;line-height:1.25;text-transform:none}
+[data-dock] .btn{grid-column:1/-1;width:100%;justify-content:space-between}
+.cs-motion .shot .dock{animation:cs-up .8s cubic-bezier(.16,.84,.2,1) both .55s}
+
+/* the listing: one date to a line */
+#app .listing .datecards{grid-template-columns:minmax(0,1fr)!important;gap:0;border-top:3px solid var(--text)}
+#app .listing .datecard:not(.words){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;gap:2px 16px;align-items:center;min-height:0;padding:16px 0;background:none;border:0;border-bottom:1px solid var(--line-strong);border-radius:0;overflow:visible}
+.listing .datecard:not(.words)::before,.listing .datecard:not(.words)::after{display:none!important}
+.listing .datecard:not(.words) .eyebrow{display:none}
+.listing .datecard .dd{grid-area:1/1;margin:0;font-size:12.5px;color:var(--text-2)}
+.listing .datecard .dm{grid-area:2/1;font-size:42px;margin:5px 0 3px;white-space:nowrap}
+.listing .datecard .dn{display:none}
+.listing .datecard .dt{grid-area:3/1;font-size:13px}
+.listing .datecard .dt::after{display:none}
+.listing .datecard .dt:empty{display:none}
+.listing .datecard .dl{grid-area:4/1}
+#app .listing .datecard:not(.words) .btn{grid-area:1/2/4/3;margin:0!important;min-height:48px;padding-inline:20px;align-self:center}
+#app .datecard.words{background:none;border:0;padding:20px 0 4px;border-radius:0}
+.datecard.words::before{display:none}
+#app .datecard.words .dates-words{font-family:var(--display);font-weight:var(--display-weight,400);text-transform:uppercase;font-size:clamp(30px,8cqi,54px);line-height:1.08;max-width:20ch;color:var(--title)}
+#app .datecard.words .btn{margin-top:18px!important;min-height:48px;padding-inline:26px}
+
+/* the scenes: the picture stays, the card of words slides up over it */
+.cut{position:relative;isolation:isolate;overflow:clip}
+.cutph{overflow:clip;position:sticky;top:calc(var(--bar-h,0px) + var(--hh));margin:0;height:min(56svh,560px);z-index:-1;background:var(--hue)}
+.cutph img,.ecph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 40%)}
+.cut .credit,.ecph .credit{position:absolute;top:12px;right:12px;font-family:var(--mono);font-size:11px;color:#fff;background:rgba(0,0,0,.8);padding:3px 8px}
+.credit:empty{display:none}
+.slab{position:relative;margin:-56px 20px 0 0;padding:26px 20px 30px}
+.cut.right .slab{margin:-56px 0 0 20px}
+.cut:not(:has(img)) .cutph{display:none}
+.cut:not(:has(img)) .slab{margin:0}
+.slab h2{max-width:14ch}
+.slab .lede{margin-top:14px;max-width:36ch;font-size:17px}
+.slab .first{margin-top:14px;font-size:16px;line-height:1.55;max-width:38ch}
+.slab .actions{margin:20px 0 0}
+
+/* widescreen */
+.hero.wide{position:relative;display:flex;flex-direction:column;min-height:calc(100svh - var(--bar-h,0px) - var(--above,0px) - var(--hh))}
+.screenbox{position:relative;flex:100 1 auto;min-height:230px;max-height:calc(53.5svh - var(--hh) - 22px);background:#000;padding-block:18px}
+.screenbox .photo{position:absolute;inset:18px 0;overflow:clip}
+.hero.wide .stage::after{display:none}
+.hero.wide .copy{display:flex;flex-direction:column;align-items:stretch;flex:1 0 auto;padding-block:22px 24px;gap:12px}
+.hero.wide h1{font-size:clamp(70px,33cqi,168px);line-height:.84;color:var(--hue-ink);margin:0;letter-spacing:-.005em}
+.wdock{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 18px;align-items:end;padding-top:14px;border-top:3px solid var(--hue-ink)}
+
+.wide .billing{margin-bottom:auto}
+/* the film strip */
+.filmband{--bg:var(--ink);--perf:#fff;background:var(--ink);color:#fff;--text:#fff;--text-2:var(--ink-text-2);--title:#fff;--card-bg:var(--ink-2);--btn-ghost-border:var(--ink-ghost)}
+.film{position:relative;padding-block:34px;background:var(--ink)}
+.film::before,.film::after{content:"";position:absolute;left:0;right:0;height:14px;background:linear-gradient(90deg,var(--lit) 50%,transparent 50%) 0 0/36px 14px repeat-x}
+.film::before{top:8px}.film::after{bottom:8px}
+#app .film .datecards{display:flex!important;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:16px;padding-inline:16px;scrollbar-width:none}
+.film .datecards::-webkit-scrollbar{display:none}
+#app .film .datecard{flex:0 0 76%;min-width:0;background:var(--bg);min-height:270px;scroll-snap-align:start;border:0;border-radius:var(--card-radius,4px);padding:18px 18px 18px;overflow:clip}
+#app .film .datecard:only-child{flex-basis:100%}
+.film .datecard::before{display:none}
+.film .datecard .dm{font-size:62px}
+.film .datecard .dd{font-size:13px}
+.film .datecard .dn{border-top-color:currentColor}
+#app .film .datecard.words{padding:26px 20px 22px;min-height:0}
+
+/* plain price lines, on any ground */
+.pkglist.plain{display:block;border-top:3px solid var(--text)}
+.plain .pkgrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line-strong)}
+.plain .pkgrow h3{font-size:19px;line-height:1.25;color:var(--title)}
+.plain .pmeta{display:block;text-wrap:pretty;margin:5px 0 0;font-size:14px;line-height:1.45;color:var(--text-2)}
+.plain .pmeta:empty{display:none}
+.plain .pmeta>span+span::before{content:"\00B7";margin:0 .5em}
+.plain .pkgbuy{display:grid;grid-template-columns:auto 72px;gap:14px;align-items:center}
+.plain .price{display:block;text-align:right;font-size:0;line-height:1;margin:0;max-width:118px}
+.plain .price b>i,.pfig b>i,[data-dock] b>i{display:block;font-family:var(--ui);font-style:normal;font-weight:600;font-size:13px;line-height:1.2;letter-spacing:0;text-transform:none}
+[data-dock] b>i{display:inline;font-size:15px;margin-right:6px}
+.plain .askrow .pkgbuy{grid-template-columns:auto}
+.plain .askrow .btn{padding-inline:16px;white-space:nowrap}
+.plain .txtrow .pkgbuy{grid-template-columns:auto}
+.plain .txtrow .price b{font-family:var(--ui);font-weight:700;font-size:16px}
+.plain .askrow .price{display:none}
+.plain .price b{display:block;font-family:var(--display);font-weight:var(--display-weight,400);font-size:36px;line-height:1.25;color:var(--red-ink);white-space:nowrap}
+.plain .price small{display:block;margin-top:4px;font-family:var(--ui);font-size:12.5px;line-height:1.3;color:var(--text-2);text-wrap:balance}
+.plain .pkgbuy .btn{min-height:46px;width:100%;padding-inline:8px;justify-content:center}
+.plain .pkgrow .thumb{display:none}
+.plain:not([data-box])>.pkgrow:nth-child(n+7){display:none}
+.morebtn{display:none}
+.plain:has(>.pkgrow:nth-child(7))+.morebtn{display:block}
+
+/* the storyboard */
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;counter-reset:fr}
+.fr{display:flex;flex-direction:column;counter-increment:fr;min-width:0}
+.fr.big{grid-column:1/-1}
+.fph{position:relative;margin:0;aspect-ratio:4/3;overflow:clip;background:var(--hue);border:3px solid var(--print);color:var(--hue-ink)}
+.fr.big .fph{aspect-ratio:16/10}
+.fph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 40%)}
+.fph::after{content:counter(fr);position:absolute;left:0;top:0;min-width:38px;padding:6px 8px 5px;text-align:center;font-family:var(--display);font-size:24px;line-height:1;background:var(--print);color:#fff}
+.fph:not(:has(img))::before{content:counter(fr);position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:120px;line-height:1}
+.fcap{display:flex;flex-direction:column;align-items:flex-start;flex:1;gap:8px;padding-top:12px}
+.fcap h3{font-size:19px}
+.fcap p{margin:0;font-size:16px;line-height:1.5;color:var(--text-2);max-width:44ch}
+.fcap .btn{margin-top:auto}
+
+#app .storyband+.faqband{padding-top:0}
+/* the double feature */
+.double{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-auto-rows:minmax(min-content,1fr);min-height:calc(100svh - var(--bar-h,0px) - var(--above,0px) - var(--hh))}
+.dtitle{grid-row:1;grid-column:1/-1}
+.dtitle .copy{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.dtitle h1{flex:1 1 0;min-width:0;white-space:nowrap;font-size:30px;line-height:1.05;color:#fff}
+.dtitle .billing{flex:none;font-size:11.5px}
+.dpanel{position:relative;grid-row:calc(var(--k,0) + 2);grid-column:1;display:block;width:100%;height:100%;text-align:left;background:var(--bg);cursor:pointer;overflow:clip}
+.dpanel>.pic{position:absolute;top:0;bottom:0;left:0;width:47%;clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+.double>.act-words{grid-row:1;display:none}
+.double>.datecards{display:contents}
+#app .double .datecard{grid-row:calc(var(--k,0) + 2);grid-column:1;position:relative;z-index:1;justify-self:end;width:54%;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:0;padding:14px 16px 16px 6px;background:none;border:0;border-radius:0;cursor:pointer;overflow:visible}
+.double .datecard::before,.double .datecard::after{display:none!important}
+.double .datecard .eyebrow{margin:0 0 8px;font-family:var(--display);font-weight:var(--display-weight,400);font-size:44px;line-height:.94;letter-spacing:0;text-transform:uppercase;color:var(--title);overflow-wrap:normal}
+.double .datecard .dn{order:1;margin:0;padding:0;border:0;font-size:15px;line-height:1.35;font-weight:700;color:var(--text)}
+.double .datecard .dd{order:2;margin-top:8px;font-family:var(--ui);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--text-2)}
+.double .datecard .dm{order:3;font-family:var(--ui);font-size:14px;font-weight:500;line-height:1.35;text-transform:none;color:var(--text-2);letter-spacing:0}
+.double .datecard .dt{display:none}
+#app .double .datecard .btn{order:6;align-self:flex-start;margin-top:12px!important;min-height:46px;padding-inline:20px}
+.double[data-n="3"] .datecard .eyebrow{font-size:36px}
+
+/* each activity's own scene */
+.ascene{position:relative;background:var(--bg);color:var(--text)}
+.ascene>.pic{height:58cqi;max-height:420px}
+.asbody{padding:26px clamp(16px,4vw,40px) 44px}
+.asline{margin:8px 0 0;font-size:16px;line-height:1.5}
+.asline>span[data-u]::before{content:" "}
+.asline>span[data-a]::before{content:"\00B7";margin:0 .5em}
+.nextdays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+.nextdays[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}.nextdays[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.nextdays[data-n="1"],.nextdays[data-n="0"]{grid-template-columns:minmax(0,1fr)}
+.nday{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:96px;padding:10px 4px;border:2px solid var(--text);border-radius:var(--card-radius,12px);background:transparent;color:var(--text);cursor:pointer}
+.nday small{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
+.nday b{font-family:var(--display);font-weight:var(--display-weight,400);font-size:38px;line-height:1}
+.nday:hover,.nday:focus-visible{background:var(--text);color:var(--bg)}
+.nday.any{flex-direction:row;justify-content:space-between;min-height:64px;padding:10px 18px;text-align:left}
+.nday.any b{font-family:var(--ui);font-weight:800;font-size:17px}
+.ascene .pkglist{margin-top:26px}
+#app .alldates.band{padding-block:26px}
+.alldates .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center}
+.alldates .sechead{margin:0}
+#app .alldates .sechead h2{margin:0!important;font-size:clamp(34px,4.4cqi,60px)}
+#app .alldates .foldbtn{margin:0}
+.alldates .fold{grid-column:1/-1}
+
+/* the foyer */
+.marquee{padding:9px 14px}
+.bulbs{display:block;height:12px;background:radial-gradient(circle at 50% 50%,var(--bulb,var(--bulb-lit)) 0 4px,transparent 4.7px) 0 0/20px 12px round no-repeat;background-repeat:round no-repeat}
+.cs-motion .bulbs{animation:cs-bulb 1.4s steps(2,jump-none) infinite}
+@keyframes cs-bulb{from{opacity:1}to{opacity:.55}}
+.letters{margin:7px 0;padding:9px 16px 8px;background:#fff;color:var(--print);text-align:center;border-radius:var(--card-radius,4px)}
+.letters h1{font-size:14cqi;line-height:1;color:var(--print);padding:8px 0 4px;white-space:nowrap}
+.letters h1.two{white-space:normal;font-size:11.5cqi}
+.letters .now{position:relative;z-index:1;display:flex;justify-content:space-between;gap:16px;margin:0;padding-bottom:7px;border-bottom:2px solid var(--paper-line);font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.4}
+.foyer>.wrap{padding-block:16px 44px}
+.foyerh{white-space:nowrap;margin:0 0 12px!important;font-size:clamp(38px,10.4cqi,92px)}
+.posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.poster{display:flex;flex-direction:column;min-width:0;text-align:left;background:var(--bg);color:var(--text);border-radius:var(--card-radius,6px);overflow:clip;cursor:pointer;transition:transform .35s cubic-bezier(.16,.84,.2,1);outline:1px solid var(--line);outline-offset:-1px}
+.poster:hover{transform:translateY(-4px)}
+.poster>.pic{flex:1 1 auto;min-height:150px;aspect-ratio:1/1}
+.poster:first-child{grid-column:1/-1}
+.poster:first-child>.pic{aspect-ratio:16/8.6}.poster.fill>.pic{aspect-ratio:16/8}
+.pcap{display:flex;flex-direction:column;gap:12px;padding:14px 14px 14px}
+.pname{display:block;font-family:var(--display);font-weight:var(--display-weight,400);font-size:30px;line-height:.98;text-transform:uppercase}
+.poster:first-child .pname,.poster.fill .pname{font-size:46px}
+.pfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto}
+.pcap{flex:0 0 auto}
+.pfig b{display:block;font-size:17px;font-weight:800;line-height:1.2}
+.pfig small{display:block;font-size:13px;line-height:1.3}
+.poster .go{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:var(--btn-radius,12px);background:var(--btn-primary-bg,var(--red));color:var(--btn-primary-fg,var(--on-red));font-weight:800;font-size:14px;letter-spacing:.03em;text-transform:uppercase}
+.poster:is(:first-child,.fill) .go{min-height:52px;padding-inline:26px;font-size:16px}
+.poster:is(:first-child,.fill) .pfig b{font-size:22px}
+.poster:is(:first-child,.fill) .pfig small{font-size:15px}
+
+.letters .cta{display:none}
+/* the box office */
+.dates-words.act-words{margin:0 0 14px;font-size:17px;line-height:1.5;max-width:44ch}
+.boxoffice .datecard.anyday .dm{text-wrap:balance;font-size:40px;line-height:1}
+.boxoffice .datecards{grid-template-columns:minmax(0,1fr)!important}
+.boxoffice .datecard[data-off]{display:none!important}
+#app .boxoffice .datecard{background:var(--bg);min-height:0;border:0;border-radius:var(--card-radius,6px);padding:18px 20px 20px;gap:0;-webkit-mask:radial-gradient(circle at 0 50%,transparent 11px,#000 11.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 11px,#000 11.5px) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,transparent 11px,#000 11.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 11px,#000 11.5px) right/51% 100% no-repeat}
+.boxoffice .datecard::before{display:none}
+.boxoffice .datecard .eyebrow{font-size:12.5px;font-weight:600}
+.boxoffice .datecard .dn{border-top-color:currentColor}
+#app .boxoffice .datecard .btn{margin-top:18px!important}
+.boxprices{margin-top:20px}
+.boxoffice .act-chips{margin-bottom:20px}
+
+/* groups */
+.trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:26px}
+.trio figure{position:relative;margin:0;aspect-ratio:1/1;overflow:clip}
+.trio figure:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.trio figure:not(:has(img)){display:none}
+.trio:not(:has(img)){display:none}
+.trio img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 40%)}
+.partyband .lede{margin-top:14px}
+.partyband .actions{margin:20px 0 0}
+
+/* the finish */
+.finish h2,.endcard h2{font-size:clamp(64px,18cqi,150px)}
+.fadd{margin:14px 0 0;font-size:17px;line-height:1.5}
+:is(.finish,.endcard) .row{margin-top:22px;gap:10px}
+.ecph{position:relative;margin:0;height:62cqi;max-height:560px;overflow:clip}
+.ecph:not(:has(img)){display:none}
+.endcard .wrap{padding-block:30px 44px}
+
+@container page (max-width:640px){
+  #app .band:is(.finish,.listing){padding-block:44px}
+  :is(.finish,.endcard) .row .btn{flex:1 1 100%;justify-content:space-between}
+  footer.site .footgrid{grid-template-columns:1fr 1fr;gap:26px 18px}
+  footer.site .footgrid>div:is(:first-child,:nth-child(3):nth-last-child(2):has(li:nth-child(5))){grid-column:1/-1}
+  .foot-mark{width:130px}
+}
+@container page (max-width:374px){
+  .plain .pkgbuy{gap:10px}.plain .price b{font-size:31px}
+  .poster .go{padding-inline:10px}
+}
+@container page (min-width:641px){
+  .plain .pkgrow{padding:20px 0;gap:4px 32px}
+  .plain .pkgrow h3{font-size:22px}
+  .plain .pkgbuy{gap:28px;grid-template-columns:auto 110px}
+  .plain .price{max-width:190px}
+  .plain .price b{font-size:52px}
+  .nextdays:not([data-n="0"]){max-width:620px}
+  .pricecards:not(.deckd):has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .posters{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .poster:first-child{grid-column:1/-1;flex-direction:row}
+  .poster>.pic,.poster.fill>.pic{aspect-ratio:auto;height:26cqi;max-height:330px;flex:1 1 auto}
+  .poster:first-child>.pic{flex:0 0 60%;aspect-ratio:auto;height:auto;min-height:36cqi;max-height:none}
+  .poster:first-child .pcap{flex:1 1 0;min-width:0;padding:32px;justify-content:space-between}
+  .poster:first-child .pname{font-size:clamp(56px,8cqi,116px)}
+  .poster:first-child .pfoot{flex-direction:column;align-items:flex-start;gap:18px}
+  .poster .pname{font-size:36px}
+  .poster.fill{grid-column:auto!important}
+  .story{gap:30px 20px}
+  .trio{grid-template-columns:1.5fr 1fr 1fr}
+  .trio figure,.trio figure:first-child{grid-column:auto;aspect-ratio:auto;height:34cqi;max-height:420px}
+  .cut:has(img){display:grid;grid-template-columns:minmax(0,1fr)}
+  .cut:has(img)>*{grid-area:1/1}
+  .cutph{position:relative;top:0;height:min(82svh,820px)}
+  .cut:has(img) .slab{align-self:end;justify-self:start;width:min(560px,56%);margin:0 0 6svh clamp(16px,4vw,56px)!important;padding:40px 40px 44px}
+  .cut.right:has(img) .slab{justify-self:end;margin:0 clamp(16px,4vw,56px) 6svh 0!important}
+}
+@container page (min-width:900px){
+  .dock{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;align-items:center;gap:32px;padding:20px 22px 20px 28px;margin-top:26px}
+  .dkprice{text-align:left}
+  [data-dock] b{font-size:46px}
+  [data-dock] .btn{grid-column:auto;width:auto;gap:22px;min-height:64px;padding-inline:30px}
+  .listing .wrap,.billband .wrap,.storyband .wrap{max-width:1320px}
+  #app .listing .datecard:not(.words){grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;padding:22px 0}
+  .listing .datecard .dm{grid-area:1/1/3/2;font-size:72px}
+  .listing .datecard .dd{grid-area:1/2;font-size:15px}
+  .listing .datecard .dt{grid-area:2/2;font-size:16px}
+  #app .listing .datecard:not(.words) .btn{grid-area:1/3/3/4;min-width:200px;justify-content:center}
+  .screenbox{padding-block:0;flex:100 1 27svh;min-height:min(300px,27svh)}
+  .screenbox .photo{inset:28px 0}
+  .hero.wide h1{font-size:min(17cqi,25svh);white-space:nowrap}
+  .hero.wide .copy{padding-block:22px 30px}
+  .wdock{grid-template-columns:auto auto minmax(0,1fr);gap:56px;align-items:center}
+  .wdock .btn{justify-self:end}
+  .hero.wide .billing{font-size:14px}
+  #app .film .datecards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;overflow:visible;padding-inline:clamp(16px,4vw,40px)}
+  #app .film .datecard{min-height:300px;padding:26px 26px 24px}
+  .film .datecard .dm{font-size:84px}
+  .film{padding-block:44px}
+  .story{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .fr.big{grid-column:span 2}
+  .fr .fph,.fr.big .fph{aspect-ratio:auto;height:27cqi;max-height:380px}
+  .double{grid-template-columns:repeat(var(--n,2),minmax(0,1fr));grid-template-rows:auto minmax(560px,1fr)}
+  .dtitle h1{font-size:54px}.dtitle .copy{padding-block:18px}
+  .dtitle .billing{font-size:14px}
+  .dpanel{grid-row:2;grid-column:calc(var(--k,0) + 1)}
+  .dpanel>.pic,.dpanel.alt>.pic{left:0;right:0;width:100%;bottom:44%;clip-path:polygon(0 0,100% 0,100% 90%,0 100%)}
+  .dpanel.alt>.pic{clip-path:polygon(0 0,100% 0,100% 100%,0 90%)}
+  #app .double .datecard{grid-row:2;grid-column:calc(var(--k,0) + 1);justify-self:stretch;width:auto;align-self:end;height:44%;justify-content:flex-start;padding:18px 40px 32px}
+  .double .datecard .eyebrow{font-size:clamp(56px,6cqi,96px)}
+  .double[data-n="3"] .datecard .eyebrow{font-size:clamp(44px,4.4cqi,72px)}
+  .double .datecard .dn{font-size:19px}
+  .double .datecard :is(.dd,.dm){font-size:17px}
+  #app .double .datecard .btn{margin-top:auto!important}
+  .ascene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ascene>.pic{height:auto;max-height:none;min-height:640px}
+  .ascene.odd>.pic{order:2}
+  .asbody{padding:64px clamp(32px,5cqi,80px) 72px}
+  .asline{font-size:20px}
+  .marquee{padding:24px clamp(24px,4vw,56px)}
+  .letters{padding:14px 20px 20px}
+  .letters .cta{display:flex;justify-content:center;margin:6px 0 0}
+  .letters .cta .btn{min-height:52px;padding-inline:34px;font-size:15px}
+  .letters h1{font-size:clamp(90px,13cqi,190px)}
+  .foyer>.wrap{padding-block:44px 72px}
+  .posters{gap:22px}
+  .boxgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+  .boxprices{margin-top:0}
+  #app .boxoffice .datecard{background:var(--bg);padding:30px 34px 32px}
+  .endcard{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  .ecph{height:auto;max-height:none;min-height:520px}
+  .endcard .wrap{align-self:center;padding:48px clamp(32px,5cqi,80px)}
+  .endcard h2{font-size:clamp(64px,8cqi,120px)}
+  .finish .row{margin-top:30px}
+  .faqband .faq{columns:2;column-gap:64px}
+  .faqband .faq details{break-inside:avoid}
+}
+[data-rail].deckd .pricecard .pcph:not(.pcword){flex:0 0 auto;aspect-ratio:4/3;min-height:0}
+[data-rail].deckd .pricecard .pcph:not(.pcword) img{position:absolute;inset:0}
+@container page (min-width:900px){
+  .hero.wide .stage img.slide,.dpanel>.pic>img{object-position:var(--wpos,50% 14%)!important}
+  .pricecards:not(.deckd):has(>:nth-child(4):last-child),.pricecards:not(.deckd):has(>:nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pricecards:not(.deckd):has(>:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+  .pricecards:not(.deckd):has(>:nth-child(5):last-child)>*{grid-column:span 2}
+  .pricecards:not(.deckd):has(>:nth-child(5):last-child)>:nth-child(n+4){grid-column:span 3}
+  .pricecards:not(.deckd):has(>:nth-child(7):last-child){grid-template-columns:repeat(12,minmax(0,1fr))}
+  .pricecards:not(.deckd):has(>:nth-child(7):last-child)>*{grid-column:span 3}
+  .pricecards:not(.deckd):has(>:nth-child(7):last-child)>:nth-child(n+5){grid-column:span 4}
+}
+@container page (max-width:1140px){.headcta{margin-left:auto}}
+@container page (min-width:900px){
+  .story[data-tail="2"]>:last-child{flex-direction:row;align-items:center;gap:32px}
+  .story[data-tail="2"]>:last-child .fph{flex:0 0 50%}
+  .story[data-tail="2"]>:last-child .fcap{padding:0;justify-content:center}
+  .story[data-tail="2"]>:last-child h3{font-size:26px}
+  .story[data-tail="2"]>:last-child .btn{margin-top:8px}
+  .listing .datecard:has(.dt:empty) .dd{grid-row:1/3;align-self:center}
+  .letters h1{font-size:min(13cqi,19svh);padding:10px 0 4px}
+}
+@media (min-width:900px) and (max-height:790px){
+  .double{grid-template-rows:auto minmax(430px,1fr)}
+  .dtitle .copy{padding-block:10px}.dtitle h1{font-size:40px}
+  .double .datecard .eyebrow{font-size:46px!important}
+  #app .double .datecard{height:50%;padding:14px 32px 20px}
+  .dpanel>.pic,.dpanel.alt>.pic{bottom:50%}
+}
+.sechead:has(>:only-child){grid-template-columns:minmax(0,1fr)}
+.pricecard .price.words{font-family:var(--ui);font-size:20px;font-weight:700;text-shadow:none}
+.tagband:has(.track.still){background:var(--paper);color:var(--print)}
+.tagband:has(.track.still) p em{color:var(--print)}
+#app{font-variant-numeric:lining-nums}
+.tickets .pricecard .eyebrow{display:none}
+/* the opening offer, when one runs: it stands in the words of each opener, on that opener's own ground */
+.shot[data-offer="takeover"] .dock,.wide[data-offer="takeover"] .wdock{display:none!important}
+.hero:is(.wide,.double,.foyer) .offbackdrop{display:none}
+.wide .offhero,.shot .offhero{width:100%}
+.offhero.off-ribbon{border-radius:var(--card-radius,12px);overflow:clip}
+.dtitle .copy:has(.offhero){flex-wrap:wrap;gap:10px 16px}
+.dtitle .copy>.offhero{flex:1 0 100%;order:3;max-width:none;margin:0 0 6px}
+.dtitle .off-takeover .offkick,.letters .off-takeover .offkick{margin-bottom:10px}
+:is(.dtitle,.letters) .off-takeover .offname{font-size:clamp(36px,10cqi,84px);white-space:normal;color:var(--text);padding:0;letter-spacing:0}
+:is(.dtitle,.letters) .off-takeover .offprice{margin-top:10px}
+:is(.dtitle,.letters) .off-takeover .offprice b{font-size:40px;text-shadow:none}
+:is(.dtitle,.letters) .off-takeover .offcta{margin-top:12px}
+.letters .off-takeover :is(.offkick,.offprice,.offcta){justify-content:center}
+.letters .offhero{margin:12px auto 6px}
+.letters .off-takeover :is(.offline,.offfacts){margin-inline:auto}
+.wide .offhero{--off-tag:var(--ink);--off-on-tag:#fff}
+.shot .offhero{margin-top:16px}
+.wide .off-takeover .offline{margin-top:12px}
+.letters .off-ribbon{text-align:left}
+@container page (max-width:640px){:is(.dtitle,.letters) .off-takeover .offfacts{font-size:12px;letter-spacing:.04em}}
+.trio>figure:nth-child(2):last-child{grid-column:1/-1;aspect-ratio:16/10}
+@container page (min-width:641px){.trio:has(>figure:nth-child(2):last-child){grid-template-columns:1.4fr 1fr}.trio>figure:nth-child(2):last-child{grid-column:auto;aspect-ratio:auto}}
+/* a tall face draws a tall box: the small lines beside a big date sit over it */
+.datecard :is(.eyebrow,.dd,.dn){position:relative;z-index:1}
+@container page (min-width:900px){
+  #app .film .datecards:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
 /* ---- part: motion.css ----
    Reduced motion, globally. This has to be pasted LATE in the sheet: the rules
    that turn off hover transforms are the same specificity as the ones that set
@@ -1511,8 +1874,8 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
 .prop-steps li{margin:0 0 6px}
 .prop-foot{margin-top:26px;opacity:.7}
 .prop .prop-cta{margin:26px 0 0;max-width:none}
-.prop .prop-cta .prop-book{display:block;max-width:460px;padding:16px 20px;border-radius:12px;background:#CF3A30!important;color:#fff!important;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.22)}
-.prop .prop-cta .prop-book b,.prop .prop-cta .prop-book span{display:block;color:#fff!important}
+#app section[data-screen="prop"] .prop-cta a.prop-book{display:block;max-width:460px;padding:16px 20px;border-radius:12px;background:#CF3A30;color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+#app section[data-screen="prop"] .prop-cta a.prop-book :is(b,span){display:block;color:#fff}
 .prop .prop-cta .prop-book b{font-size:19px;line-height:1.25;font-weight:700}
 .prop .prop-cta .prop-book span{font-size:14.5px;line-height:1.4;margin-top:4px}
 .prop .prop-cta .prop-book:focus-visible{outline:3px solid #fff;outline-offset:-6px}
@@ -1528,7 +1891,21 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
 (function(){var r=document.documentElement,cs=getComputedStyle(r),s=(cs.getPropertyValue("--brand-scheme")||"").trim();
   if(s!=="dark"&&s!=="light"){var m=/^#?([0-9a-f]{6})$/i.exec((cs.getPropertyValue("--bg")||"").trim().replace("#",""));
     if(m){var n=parseInt(m[1],16),c=[n>>16&255,n>>8&255,n&255].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});s=(.2126*c[0]+.7152*c[1]+.0722*c[2])>.4?"light":"dark";}else s="dark";}
-  r.setAttribute("data-paper",s);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)r.classList.add("cs-motion");})();
+  r.setAttribute("data-paper",s);
+  /* the brand's own colour as a ground: words on it are white or near black, whichever reads; a colour a shade too light for white words is deepened by that shade and no more */
+  var hx=function(v){var m=/^#?([0-9a-f]{6})$/i.exec(String(v||"").trim());if(!m)return null;var n=parseInt(m[1],16);return [n>>16&255,n>>8&255,n&255];},
+    L=function(c){var q=c.map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*q[0]+.7152*q[1]+.0722*q[2];},
+    R=function(a,b){return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);},H=function(c){return "#"+c.map(function(v){return ("0"+Math.round(v).toString(16)).slice(-2)}).join("");},
+    dk=function(c,t,lt){var k=c.slice(),n=0;while(n++<80&&R(L(k),lt)<t)k=k.map(function(v){return v*.98});return k;},last="";
+  var grounds=function(){var g=getComputedStyle(r),raw=(g.getPropertyValue("--brand-fill")||"").trim()||"#FF5B2E",f=hx(raw);if(!f||raw===last)return;last=raw;
+    var l=L(f),w=R(l,1),hue=f,ink="#0B0B0D",paper=L([247,245,241]);if(w>=3.7){hue=w<4.6?dk(f,4.6,1):f;ink="#FFFFFF";}
+    var set=function(k,v){r.style.setProperty(k,v)};set("--red",H(hue));set("--on-red",ink);set("--hue",H(hue));set("--hue-ink",ink);
+    set("--lit-ink",l>.32?"#141312":H(dk(f,4.7,paper)));
+    if(R(l,paper)<1.7){set("--lit-btn","#141312");set("--lit-btn-fg","#FFFFFF");}else{set("--lit-btn",H(hue));set("--lit-btn-fg",ink);}
+    set("--bulb",l>.5?"#B5520A":"#FFF3C4");
+    r.setAttribute("data-hue",l>.8?"white":"colour");};
+  grounds();new MutationObserver(grounds).observe(r,{attributes:true,attributeFilter:["style"]});
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)r.classList.add("cs-motion");})();
 </script>
 
 <!-- ============ PROTOTYPE TOOLBAR (not part of the site) ============ -->
@@ -1605,7 +1982,7 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
 <symbol id="i-bullet" viewBox="0 0 24 24"><path d="M12 2c3 3 4 6 4 9v10H8V11c0-3 1-6 4-9z"/><path d="M8 15h8M8 18h8"/></symbol>
 <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 3h8v6a4 4 0 0 1-8 0z"/><path d="M8 5H5a3 3 0 0 0 3 4M16 5h3a3 3 0 0 1-3 4M12 13v3M9.5 16h5v3h-5zM7 21h10"/></symbol>
 </defs></svg>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></symbol><symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></symbol><symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="art-splat" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><g fill="currentColor"><path d="M170 88Q187 92 169 96Q151 100 170 113Q190 127 167 121Q144 115 153 132Q163 149 147 138Q132 127 133 142Q133 158 125 144Q116 131 110 151Q104 170 101 151Q99 131 89 141Q78 150 83 135Q87 120 72 126Q58 131 66 120Q74 109 54 109Q34 109 55 100Q76 92 52 83Q27 74 50 74Q73 75 60 60Q48 45 66 54Q85 62 81 47Q78 33 89 45Q101 58 102 37Q104 16 110 36Q116 56 125 41Q133 26 132 43Q131 59 143 51Q156 43 150 56Q144 69 162 65Q180 62 167 72Q153 83 170 88z"/><path d="M59 159Q67 162 60 165Q52 167 56 174Q60 181 53 178Q46 175 44 183Q43 190 39 183Q36 176 29 183Q22 191 24 182Q26 172 17 173Q8 173 15 167Q22 162 17 157Q12 153 20 153Q27 153 26 146Q24 139 30 143Q36 148 39 140Q43 131 44 140Q45 149 54 145Q62 142 57 149Q52 157 59 159z"/><circle cx="219" cy="65" r="2.7"/><circle cx="161" cy="25" r="2.4"/><circle cx="217" cy="92" r="5.4"/><circle cx="135" cy="174" r="6.4"/><circle cx="182" cy="38" r="2.7"/><circle cx="21" cy="108" r="3.6"/><circle cx="222" cy="79" r="3.8"/><circle cx="26" cy="143" r="4.4"/><circle cx="208" cy="136" r="2.6"/><circle cx="35" cy="30" r="3.5"/><circle cx="130" cy="4" r="3.8"/><circle cx="102" cy="172" r="5.5"/><circle cx="186" cy="143" r="4.2"/><circle cx="66" cy="188" r="4.9"/></g></symbol><symbol id="art-target" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><g fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="13"><circle cx="112" cy="96" r="88"/><circle cx="112" cy="96" r="60"/><circle cx="112" cy="96" r="32"/></g><circle cx="112" cy="96" r="10"/></g></symbol><symbol id="art-reticle" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><g fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="7"><circle cx="112" cy="96" r="74"/><path d="M112 0v62M112 130v70M16 96h62M146 96h70" stroke-width="9"/><path d="M96 150h32M100 168h24M104 186h16"/></g><circle cx="112" cy="96" r="6"/></g></symbol><symbol id="art-beams" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><g fill="currentColor"><g stroke="currentColor" fill="none"><path d="M-10 190L210 20" stroke-width="16"/><path d="M-10 120L210 60" stroke-width="7"/><path d="M40 210L150 -10" stroke-width="7"/><path d="M-10 40L210 170" stroke-width="4"/></g><circle cx="98" cy="102" r="22"/><g stroke="currentColor" stroke-width="5"><path d="M98 60v-22M98 144v22M56 102H34M140 102h22"/></g></g></symbol><symbol id="art-axe" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><g fill="currentColor"><g transform="rotate(32 100 100)"><rect x="92" y="6" width="17" height="190" rx="6"/><path d="M109 22h16c24-4 40-16 48-18 6 26 6 58 0 84-10-4-26-16-48-18h-16zM92 26H70c-6 0-10 6-10 20s4 20 10 20h22z"/></g></g></symbol><symbol id="art-tracks" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><g fill="currentColor"><g stroke="currentColor" stroke-width="13" fill="none" stroke-linejoin="round"><path d="M22 14l22 -16l22 16"/><path d="M22 44l22 -16l22 16"/><path d="M22 74l22 -16l22 16"/><path d="M22 104l22 -16l22 16"/><path d="M22 134l22 -16l22 16"/><path d="M22 164l22 -16l22 16"/><path d="M22 194l22 -16l22 16"/><path d="M22 224l22 -16l22 16"/><path d="M122 14l22 -16l22 16"/><path d="M122 44l22 -16l22 16"/><path d="M122 74l22 -16l22 16"/><path d="M122 104l22 -16l22 16"/><path d="M122 134l22 -16l22 16"/><path d="M122 164l22 -16l22 16"/><path d="M122 194l22 -16l22 16"/><path d="M122 224l22 -16l22 16"/></g></g></symbol><symbol id="art-arcs" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><g fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 20"><path d="M0 190C40 60 110 20 200 50"/><path d="M0 150C50 90 100 70 200 120"/></g><ellipse cx="150" cy="44" rx="42" ry="15" transform="rotate(-14 150 44)"/><ellipse cx="66" cy="100" rx="28" ry="10" transform="rotate(-28 66 100)"/></g></symbol><symbol id="art-dart" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><g fill="currentColor"><g transform="rotate(-24 100 100)"><rect x="24" y="82" width="120" height="36" rx="7"/><path d="M150 78h16a22 22 0 0 1 0 44h-16z"/><path d="M-20 90h34M-34 110h48M-10 70h28M-10 130h28" stroke="currentColor" stroke-width="7"/></g></g></symbol><symbol id="art-pixels" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><g fill="currentColor"><rect x="56" y="12" width="19" height="19"/><rect x="122" y="12" width="19" height="19"/><rect x="78" y="34" width="19" height="19"/><rect x="100" y="34" width="19" height="19"/><rect x="34" y="56" width="19" height="19"/><rect x="56" y="56" width="19" height="19"/><rect x="78" y="56" width="19" height="19"/><rect x="100" y="56" width="19" height="19"/><rect x="122" y="56" width="19" height="19"/><rect x="144" y="56" width="19" height="19"/><rect x="12" y="78" width="19" height="19"/><rect x="34" y="78" width="19" height="19"/><rect x="78" y="78" width="19" height="19"/><rect x="100" y="78" width="19" height="19"/><rect x="144" y="78" width="19" height="19"/><rect x="166" y="78" width="19" height="19"/><rect x="12" y="100" width="19" height="19"/><rect x="34" y="100" width="19" height="19"/><rect x="56" y="100" width="19" height="19"/><rect x="78" y="100" width="19" height="19"/><rect x="100" y="100" width="19" height="19"/><rect x="122" y="100" width="19" height="19"/><rect x="144" y="100" width="19" height="19"/><rect x="166" y="100" width="19" height="19"/><rect x="12" y="122" width="19" height="19"/><rect x="56" y="122" width="19" height="19"/><rect x="78" y="122" width="19" height="19"/><rect x="100" y="122" width="19" height="19"/><rect x="122" y="122" width="19" height="19"/><rect x="166" y="122" width="19" height="19"/><rect x="12" y="144" width="19" height="19"/><rect x="56" y="144" width="19" height="19"/><rect x="122" y="144" width="19" height="19"/><rect x="166" y="144" width="19" height="19"/><rect x="78" y="166" width="19" height="19"/><rect x="100" y="166" width="19" height="19"/></g></symbol><symbol id="art-spot" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><g fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="12"><circle cx="200" cy="0" r="40"/><circle cx="200" cy="0" r="74"/><circle cx="200" cy="0" r="108"/><circle cx="200" cy="0" r="142"/><circle cx="200" cy="0" r="176"/><circle cx="200" cy="0" r="210"/><circle cx="200" cy="0" r="244"/><circle cx="200" cy="0" r="278"/></g></g></symbol></defs></svg>
 <!-- part: ribbon.html
      The concept ribbon: this is a design proposal, not the live site, and the
      sample content is labelled. Every build carries it. On a phone the toolbar's
@@ -1638,49 +2015,88 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
 <!-- ============ HOME ============ -->
 <section data-screen="home">
 
-  <!-- the opener: your own pictures full screen, one after another like a reel, your name rising out of the dark -->
-  <div class="hero plate">
-    <div class="photo" aria-hidden="true">
-      <div class="stage" data-reel aria-hidden="true">
-        <img class="slide on" src="assets/img-31.jpg" alt="" fetchpriority="high" decoding="async" data-focus="50% 50%" style="--pos:38% 40%" data-credit="Your photograph">
-        <img class="slide" src="assets/img-32.jpg" alt="" decoding="async" loading="lazy" data-focus="55% 50%" style="object-position:55% 50%;--pos:46% 40%" data-credit="Your photograph">
-        <img class="slide" src="assets/img-33.jpg" alt="" decoding="async" loading="lazy" data-focus="55% 50%" style="object-position:55% 50%;--pos:50% 40%" data-credit="Your photograph">
-        
-        
-        
+  <!-- the foyer: the marquee with your name, then a poster for everything there is to do -->
+  <div class="hero foyer lit" data-opener>
+    <div class="marquee hue">
+      <span class="bulbs" aria-hidden="true"></span>
+      <div class="letters copy t-lit">
+        <p class="now"><span>Now showing</span><span>Bristol</span></p>
+        <h1 class="fitw">Max Events</h1>
+        <p class="row cta"><button class="btn primary" data-go="book">Book now</button></p>
       </div>
+      <span class="bulbs" aria-hidden="true"></span>
     </div>
-    <div class="wrap reel" aria-hidden="true">
-      <div class="bars" data-bars></div>
-      <span class="count" data-count>01 / 01</span>
-      <span class="cr-own credit" data-stage-credit>Your photograph</span>
-    </div>
-    <div class="wrap copy">
-      <h1 data-name>Max Events</h1>
-      <p class="kicker"><span class="pip" aria-hidden="true"></span><span>Off-road buggies and paintball</span><span>Bristol</span><span class="wide-only"></span></p>
-      <div class="row cta">
-        <button class="btn primary lg" data-go="book">Book now <span class="arr" aria-hidden="true"><svg><use href="#i-arr"/></svg></span></button>
-        <button class="btn glass lg" data-go="days">Dates</button>
-        <button class="btn glass lg" data-go="members">Prices</button>
-      </div>
-      <p class="note"><b>Why</b><span>Your opening screen is your own pictures, full screen and in full colour, playing one after another like a reel, with your name rising up over them and one button. A darker wash sits only under the words.</span></p>
-    </div>
-    <span class="cue" aria-hidden="true"><i></i>Scroll</span>
-  </div>
-
-  <div class="tagband">
-    <div class="track"><p><span>Buggies and quads.</span> <em>Clays, crossbows and axes.</em> <span>Paintball from 11.</span></p></div>
-    <p class="note"><b>Why</b><span>Short lines from your own facts, one at a time in your accent, like the title cards in a trailer. They sit still, all at once, for anyone who has asked for less motion.</span></p>
-  </div>
-
-  <!-- showtimes: the next three game days as tickets you swipe -->
-  <div class="band tight glow showtimes">
     <div class="wrap">
-      <div class="sechead"><div><p class="eyebrow red">Showtimes</p><h2>Pick a date</h2></div></div>
-      <div class="railwrap" data-ph="1" data-ph-kind="unconfirmed"><span class="phtag">Sample dates: which days run and what they cost come from your booking platform</span>
-        <div class="datecards" id="nextCards" data-rail></div>
+      <h2 class="foyerh">Pick your activity</h2>
+      <div class="posters" data-even>
+        
+        <button type="button" class="poster" data-go="book" data-act="off-road-buggies" data-poster="off-road-buggies">
+          <span class="pic" data-actpic="off-road-buggies" data-slot="0"><img style="object-position:55% 50%" src="assets/img-32.jpg" alt="" decoding="async"></span>
+          <span class="pcap"><b class="pname">Off-road buggies</b><span class="pfoot"><span class="pfig"><b>From £65</b><small>a person</small></span><span class="go">Book</span></span></span>
+        </button>
+        
+        <button type="button" class="poster" data-go="book" data-act="paintball" data-poster="paintball">
+          <span class="pic" data-actpic="paintball" data-slot="0"><img style="object-position:52% 50%" src="assets/img-44.jpg" alt="" decoding="async"></span>
+          <span class="pcap"><b class="pname">Paintball</b><span class="pfoot"><span class="pfig"><b>From £10</b><small>a person</small></span><span class="go">Book</span></span></span>
+        </button>
+        
+        <button type="button" class="poster" data-go="book" data-act="quad-biking" data-poster="quad-biking">
+          <span class="pic" data-actpic="quad-biking" data-slot="0"><img src="assets/img-31.jpg" alt="" decoding="async"></span>
+          <span class="pcap"><b class="pname">Quad biking</b><span class="pfoot"><span class="pfig"><b>From £50</b><small>a person</small></span><span class="go">Book</span></span></span>
+        </button>
+        
+        <button type="button" class="poster" data-go="book" data-act="clay-pigeon-shooting" data-poster="clay-pigeon-shooting">
+          <span class="pic" data-actpic="clay-pigeon-shooting" data-slot="0"><img style="object-position:55% 50%" src="assets/img-33.jpg" alt="" decoding="async"></span>
+          <span class="pcap"><b class="pname">Clay pigeon shooting</b><span class="pfoot"><span class="pfig"><b>From £45</b><small>a person</small></span><span class="go">Book</span></span></span>
+        </button>
+        
+        <button type="button" class="poster" data-go="book" data-act="archery" data-poster="archery">
+          <span class="pic" data-actpic="archery" data-slot="0"><img style="object-position:35% 50%" src="assets/img-35.jpg" alt="" decoding="async"></span>
+          <span class="pcap"><b class="pname">Archery</b><span class="pfoot"><span class="pfig"><b>£32</b><small>a person</small></span><span class="go">Book</span></span></span>
+        </button>
+        
+        <button type="button" class="poster" data-go="book" data-act="axe-throwing" data-poster="axe-throwing">
+          <span class="pic" data-actpic="axe-throwing" data-slot="0"></span>
+          <span class="pcap"><b class="pname">Axe throwing</b><span class="pfoot"><span class="pfig"><b>£32</b><small>a person</small></span><span class="go">Book</span></span></span>
+        </button>
+        
       </div>
-      <div class="railnote"><button type="button" class="railbtn" data-rail-step="-1" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="railcount" aria-live="polite">01 / 01</span><span class="track"><i data-railbar></i></span><button type="button" class="railbtn" data-rail-step="1" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+  </div>
+
+  <!-- the box office: one activity at a time, its next date and its prices together -->
+  <div class="band ink boxoffice">
+    <div class="wrap">
+      <div class="sechead"><div><h2>Dates and prices</h2></div></div>
+      <div class="boxgrid">
+        <div class="stubs" data-ph="1" data-ph-kind="unconfirmed"><span class="phtag">Sample dates: which days run and what they cost come from your booking platform</span>
+          <div class="datecards" id="nextCards"></div>
+        </div>
+        <div class="boxprices"><div class="pkglist plain" data-box>
+          
+          <div data-pkg-act="off-road-buggies" class="pkgrow"><div><h3>Off-road buggies</h3><p class="pmeta"></p></div>
+            <div class="pkgbuy"><p class="price"><b>From £65</b><small>a person</small></p><button class="btn primary sm" data-go="book" data-pkg-i="0">Book</button></div></div>
+          
+          <div data-pkg-act="paintball" class="pkgrow"><div><h3>Paintball, entry only</h3><p class="pmeta"><span>Ages 11 and over</span><span class="inc">All safety equipment and overalls</span></p></div>
+            <div class="pkgbuy"><p class="price"><b>£10</b><small>a person</small></p><button class="btn primary sm" data-go="book" data-pkg-i="1">Book</button></div></div>
+          
+          <div data-pkg-act="paintball" class="pkgrow"><div><h3>Paintball, entry and 300 paintballs</h3><p class="pmeta"><span>Ages 11 and over</span><span class="inc">All safety equipment and overalls</span></p></div>
+            <div class="pkgbuy"><p class="price"><b>£30</b><small>a person</small></p><button class="btn primary sm" data-go="book" data-pkg-i="2">Book</button></div></div>
+          
+          <div data-pkg-act="quad-biking" class="pkgrow"><div><h3>Quad biking</h3><p class="pmeta"></p></div>
+            <div class="pkgbuy"><p class="price"><b>From £50</b><small>a person</small></p><button class="btn primary sm" data-go="book" data-pkg-i="3">Book</button></div></div>
+          
+          <div data-pkg-act="clay-pigeon-shooting" class="pkgrow"><div><h3>Clay pigeon shooting</h3><p class="pmeta"></p></div>
+            <div class="pkgbuy"><p class="price"><b>From £45</b><small>a person</small></p><button class="btn primary sm" data-go="book" data-pkg-i="4">Book</button></div></div>
+          
+          <div data-pkg-act="archery" class="pkgrow"><div><h3>Archery</h3><p class="pmeta"></p></div>
+            <div class="pkgbuy"><p class="price"><b>£32</b><small>a person</small></p><button class="btn primary sm" data-go="book" data-pkg-i="5">Book</button></div></div>
+          
+          <div data-pkg-act="axe-throwing" class="pkgrow"><div><h3>Axe throwing</h3><p class="pmeta"></p></div>
+            <div class="pkgbuy"><p class="price"><b>£32</b><small>a person</small></p><button class="btn primary sm" data-go="book" data-pkg-i="6">Book</button></div></div>
+          
+        </div></div>
+      </div>
       <p class="actions foldbtn"><button class="btn ghost" data-fold="boardFold" data-show="See all dates" data-hide="Hide the full list" aria-expanded="false">See all dates</button></p>
       <div class="fold" id="boardFold"><div class="board" id="board" data-ph="1" data-ph-kind="unconfirmed" style="margin-top:18px"><span class="phtag">Sample calendar: your booking platform's availability replaces every row</span>
         <div class="hd"><span>Day</span><span>Running</span><span>Opens</span><span>Starts</span><span>Finish</span><span></span></div>
@@ -1690,7 +2106,7 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
   </div>
 
   <!-- the next event, read off the calendar: with nothing in the diary the band is not shown -->
-  <div class="band tight nextev" data-evband hidden>
+  <div class="band tight ink nextev" data-evband hidden>
     <div class="wrap">
       <div class="nxgrid">
         <div>
@@ -1705,128 +2121,26 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
     </div>
   </div>
 
-  <!-- the deck: one idea to a card, each card a full screen of your own picture, the next sliding up over the last -->
-  <div class="deck" data-deck>
-    <article class="scard" style="--i:0">
-      <figure class="sph"><img src="assets/img-36.jpg" alt="" loading="lazy" decoding="async" data-focus="50% 50%" style="--pos:40% 40%"><span class="cr-own credit">Your photograph</span></figure>
-      <div class="sbody">
-        <p class="snum"><b></b><span>The game</span></p>
-        <h2>Pick a date.<br></h2>
-        <ul class="chips" data-split data-and><li>off-road buggies and paintball</li></ul>
-        
-        <div class="sact"><button class="btn primary" data-go="book">Book now</button></div>
-      </div>
-    </article>
-    <article class="scard" style="--i:1">
-      <figure class="sph"><img src="assets/img-38.jpg" alt="" loading="lazy" decoding="async" data-focus="55% 50%" style="object-position:55% 50%;--pos:42% 45%"><span class="cr-own credit">Your photograph</span></figure>
-      <div class="sbody">
-        <p class="snum"><b></b><span>More to do</span></p>
-        <h2>More ways<br>to play.</h2>
-        <ul class="chips big" data-split><li>stag and hen parties, corporate days, off-road buggies, quad biking, blindfold driving, clay pigeon shooting, crossbows, archery, plus more</li></ul>
-        <div class="sact"><button class="btn primary" data-go="parties">Groups and parties</button></div>
-      </div>
-    </article>
-    
-    <article class="scard" style="--i:3">
-      <figure class="sph"><img src="assets/img-34.jpg" alt="" loading="lazy" decoding="async" data-focus="68% 50%" style="object-position:68% 50%;--pos:76% 40%"><span class="cr-own credit">Your photograph</span></figure>
-      <div class="sbody">
-        <p class="snum"><b></b><span>Groups and parties</span></p>
-        <h2>Bring your group.</h2>
-        
-        
-        <div class="sact"><button class="btn primary" data-go="parties">Price your group</button></div>
-      </div>
-    </article>
-    <article class="scard" style="--i:4">
-      <figure class="sph"><img src="assets/img-35.jpg" alt="" loading="lazy" decoding="async" data-focus="35% 50%" style="object-position:35% 50%;--pos:40% 50%"><span class="cr-own credit">Your photograph</span></figure>
-      <div class="sbody">
-        <p class="snum"><b></b><span>The ground</span></p>
-        <h2>Bristol</h2>
-        
-        <ul class="chips"><li>Berwick Lodge Farm, Off Station Road, Henbury</li><li>BS10 7TD</li></ul>
-        <div class="sact"><a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=BS10+7TD" target="_blank" rel="noopener">Directions</a></div>
-      </div>
-    </article>
-    <article class="scard" style="--i:5" data-shopcard>
-      <figure class="sph"><img src="assets/img-41.jpg" alt="" loading="lazy" decoding="async" data-focus="42% 50%" style="object-position:42% 50%;--pos:50% 35%"><span class="cr-own credit">Your photograph</span></figure>
-      <div class="sbody">
-        <p class="snum"><b></b><span>The shop</span></p>
-        <h2>Kit, ready<br>when you are.</h2>
-        <p class="sline">Consumables, kit and clothing: collect at the shop, on game day, or have it delivered.</p>
-        <div class="sact"><button class="btn primary" data-go="onsite">Open the shop</button></div>
-      </div>
-    </article>
-    <p class="note"><b>Why</b><span>One idea to a card, each a full screen of your own picture: the game, a first visit, groups, the ground and the shop. On a phone each card slides up over the last as you scroll, so the site reads like a film rather than a long page.</span></p>
-  </div>
-
-  <!-- the tickets -->
-  <div class="band glow tickets">
+  <!-- groups: three of your pictures side by side and the one button -->
+  <div class="band hue partyband">
     <div class="wrap">
-      <div class="sechead"><div><p class="eyebrow red">Tickets</p><h2>Pick your ticket</h2></div><p class="lede">What it costs, one card at a time.</p></div>
-      <div class="pkgwrap">
-      <div class="railwrap" data-pkgdeck>
-      <div class="pricecards" data-rail>
-        
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">off-road buggies</p><h3>Off-road buggies</h3><p class="price"><span class="flap">From £65</span><small>a person</small></p></div>
-          <ul></ul>
-          <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="0">Book this</button></div>
-        </article>
-        
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">paintball</p><h3>Paintball, entry only</h3><p class="price"><span class="flap">£10</span><small>a person</small></p></div>
-          <ul><li>All safety equipment and overalls</li><li>Ages 11 and over</li></ul>
-          <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="1">Book this</button></div>
-        </article>
-        
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">paintball</p><h3>Paintball, entry and 300 paintballs</h3><p class="price"><span class="flap">£30</span><small>a person</small></p></div>
-          <ul><li>All safety equipment and overalls</li><li>Ages 11 and over</li></ul>
-          <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="2">Book this</button></div>
-        </article>
-        
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">quad biking</p><h3>Quad biking</h3><p class="price"><span class="flap">From £50</span><small>a person</small></p></div>
-          <ul></ul>
-          <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="3">Book this</button></div>
-        </article>
-        
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">clay pigeon shooting</p><h3>Clay pigeon shooting</h3><p class="price"><span class="flap">From £45</span><small>a person</small></p></div>
-          <ul></ul>
-          <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="4">Book this</button></div>
-        </article>
-        
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">archery</p><h3>Archery</h3><p class="price"><span class="flap">£32</span><small>a person</small></p></div>
-          <ul></ul>
-          <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="5">Book this</button></div>
-        </article>
-        
-        <article class="pricecard pkg">
-          <div class="top"><p class="eyebrow">axe throwing</p><h3>Axe throwing</h3><p class="price"><span class="flap">£32</span><small>a person</small></p></div>
-          <ul></ul>
-          <div class="foot"><button class="btn primary sm" data-go="book" data-pkg-i="6">Book this</button></div>
-        </article>
-        
+      <div class="trio" data-trio>
+        <figure><img style="object-position:68% 50%" src="assets/img-34.jpg" alt="" loading="lazy" decoding="async" data-focus="68% 50%"></figure>
+        <figure><img src="assets/img-36.jpg" alt="" loading="lazy" decoding="async" data-focus="50% 50%"></figure>
+        <figure><img src="assets/img-39.jpg" alt="" loading="lazy" decoding="async" data-focus="50% 50%"></figure>
       </div>
-      </div>
-      <div class="railnote"><button type="button" class="railbtn" data-rail-step="-1" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="railcount" aria-live="polite">01 / 01</span><span class="track"><i data-railbar></i></span><button type="button" class="railbtn" data-rail-step="1" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-      </div>
+      <h2>Bring your group</h2>
       
-      <p class="actions foldbtn" data-mem-only data-ladder><button class="btn ghost" data-fold="sumFold" data-show="Member or not: do the sum" data-hide="Hide the sum" aria-expanded="false">Member or not: do the sum</button></p>
-      
-      <p class="note"><b>&pound;</b><span>The three ways in, each with a picture and the price large enough to read across a room, swiped on a phone like a row of tickets. The figures are sample and outlined amber; drop in yours and the cards, the checkout and the structured data all follow.</span></p>
+      <p class="actions"><button class="btn primary lg" data-go="parties">Groups and parties</button></p>
     </div>
   </div>
 
   <!-- reviews -->
   
 
-  <!-- FAQ -->
-  <div class="band">
+  <div class="band lit faqband">
     <div class="wrap">
-      <div class="sechead"><div><p class="eyebrow red">Straight answers</p><h2>Before you come</h2></div></div>
+      <div class="sechead"><div><h2>Before you come</h2></div></div>
       <div class="faq" id="faq">
         
         <details><summary>What can we do at Max Events?</summary>
@@ -1858,16 +2172,34 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
     </div>
   </div>
 
-  <!-- the closing shot -->
-  <div class="finale">
-    <figure class="fph"><img data-focus="50% 50%" src="assets/img-39.jpg" alt="" loading="lazy" decoding="async"></figure>
-    <span class="cr-own credit">Your photograph</span>
+  <!-- the end card: one more picture, left clear, and the way there -->
+  <div class="endcard ink">
+    <figure class="ecph"><img data-focus="50% 50%" src="assets/img-39.jpg" alt="" loading="lazy" decoding="async"><span class="cr-own credit">Your photograph</span></figure>
     <div class="wrap">
-      <p class="eyebrow">Bristol &middot; BS10 7TD</p>
-      <h2 style="margin-top:14px">See you soon.</h2>
-      <div class="row"><button class="btn primary lg" data-go="book">Book now <span class="arr" aria-hidden="true"><svg><use href="#i-arr"/></svg></span></button><button class="btn glass lg" data-go="parties">Groups</button></div>
+      <h2>See you soon.</h2>
+      <p class="fadd">Berwick Lodge Farm, Off Station Road, Henbury, Bristol, BS10 7TD</p>
+      <div class="row"><button class="btn primary lg" data-go="book">Book now <span class="arr" aria-hidden="true"><svg><use href="#i-arr"/></svg></span></button><a class="btn ghost lg" href="https://www.google.com/maps/dir/?api=1&amp;destination=BS10+7TD" target="_blank" rel="noopener">Directions</a></div>
     </div>
   </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </section>
 <!-- ============ GAME DAYS ============ -->
 <section data-screen="days" hidden>
@@ -2044,37 +2376,37 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
       <div class="sechead"><div><p class="eyebrow">Prices</p><h2>What it costs</h2></div><p class="lede"><span>Every package, what it includes and what it costs.</span></p></div>
       <div class="pkglist">
         
-        <div class="card pad pkgrow">
+        <div data-pkg-act="off-road-buggies" class="card pad pkgrow">
           <div><p class="eyebrow">off-road buggies</p><h3 style="margin-top:6px">Off-road buggies</h3><p class="small muted" style="margin-top:6px">A person</p></div>
           <div class="pkgbuy"><p class="price">From £65</p><button class="btn primary sm" data-go="book" data-pkg-i="0">Book</button></div>
         </div>
         
-        <div class="card pad pkgrow">
+        <div data-pkg-act="paintball" class="card pad pkgrow">
           <div><p class="eyebrow">paintball</p><h3 style="margin-top:6px">Paintball, entry only</h3><p class="small muted" style="margin-top:6px">A person</p><p class="small muted" style="margin-top:4px">All safety equipment and overalls</p></div>
           <div class="pkgbuy"><p class="price">£10</p><button class="btn primary sm" data-go="book" data-pkg-i="1">Book</button></div>
         </div>
         
-        <div class="card pad pkgrow">
+        <div data-pkg-act="paintball" class="card pad pkgrow">
           <div><p class="eyebrow">paintball</p><h3 style="margin-top:6px">Paintball, entry and 300 paintballs</h3><p class="small muted" style="margin-top:6px">A person</p><p class="small muted" style="margin-top:4px">All safety equipment and overalls</p></div>
           <div class="pkgbuy"><p class="price">£30</p><button class="btn primary sm" data-go="book" data-pkg-i="2">Book</button></div>
         </div>
         
-        <div class="card pad pkgrow">
+        <div data-pkg-act="quad-biking" class="card pad pkgrow">
           <div><p class="eyebrow">quad biking</p><h3 style="margin-top:6px">Quad biking</h3><p class="small muted" style="margin-top:6px">A person</p></div>
           <div class="pkgbuy"><p class="price">From £50</p><button class="btn primary sm" data-go="book" data-pkg-i="3">Book</button></div>
         </div>
         
-        <div class="card pad pkgrow">
+        <div data-pkg-act="clay-pigeon-shooting" class="card pad pkgrow">
           <div><p class="eyebrow">clay pigeon shooting</p><h3 style="margin-top:6px">Clay pigeon shooting</h3><p class="small muted" style="margin-top:6px">A person</p></div>
           <div class="pkgbuy"><p class="price">From £45</p><button class="btn primary sm" data-go="book" data-pkg-i="4">Book</button></div>
         </div>
         
-        <div class="card pad pkgrow">
+        <div data-pkg-act="archery" class="card pad pkgrow">
           <div><p class="eyebrow">archery</p><h3 style="margin-top:6px">Archery</h3><p class="small muted" style="margin-top:6px">A person</p></div>
           <div class="pkgbuy"><p class="price">£32</p><button class="btn primary sm" data-go="book" data-pkg-i="5">Book</button></div>
         </div>
         
-        <div class="card pad pkgrow">
+        <div data-pkg-act="axe-throwing" class="card pad pkgrow">
           <div><p class="eyebrow">axe throwing</p><h3 style="margin-top:6px">Axe throwing</h3><p class="small muted" style="margin-top:6px">A person</p></div>
           <div class="pkgbuy"><p class="price">£32</p><button class="btn primary sm" data-go="book" data-pkg-i="6">Book</button></div>
         </div>
@@ -2096,37 +2428,37 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
       <p class="note" style="margin:-10px 0 20px"><b>Why</b><span>Your site invites groups and asks them to get in touch to check availability. This is what "get in touch" becomes: a price on screen, at your published per-head rates, and a day held with a deposit.</span></p>
       <div class="pkglist" style="margin-bottom:22px">
         
-        <div class="card pad pkgrow">
+        <div data-pkg-act="off-road-buggies" class="card pad pkgrow">
           <div><p class="eyebrow">off-road buggies</p><h3 style="margin-top:6px">Off-road buggies</h3><p class="small muted" style="margin-top:6px">A person</p></div>
           <div class="pkgbuy"><p class="price">From £65</p><button class="btn primary sm" data-go="book" data-pkg-i="0">Book</button></div>
         </div>
         
-        <div class="card pad pkgrow">
+        <div data-pkg-act="paintball" class="card pad pkgrow">
           <div><p class="eyebrow">paintball</p><h3 style="margin-top:6px">Paintball, entry only</h3><p class="small muted" style="margin-top:6px">A person</p><p class="small muted" style="margin-top:4px">All safety equipment and overalls</p></div>
           <div class="pkgbuy"><p class="price">£10</p><button class="btn primary sm" data-go="book" data-pkg-i="1">Book</button></div>
         </div>
         
-        <div class="card pad pkgrow">
+        <div data-pkg-act="paintball" class="card pad pkgrow">
           <div><p class="eyebrow">paintball</p><h3 style="margin-top:6px">Paintball, entry and 300 paintballs</h3><p class="small muted" style="margin-top:6px">A person</p><p class="small muted" style="margin-top:4px">All safety equipment and overalls</p></div>
           <div class="pkgbuy"><p class="price">£30</p><button class="btn primary sm" data-go="book" data-pkg-i="2">Book</button></div>
         </div>
         
-        <div class="card pad pkgrow">
+        <div data-pkg-act="quad-biking" class="card pad pkgrow">
           <div><p class="eyebrow">quad biking</p><h3 style="margin-top:6px">Quad biking</h3><p class="small muted" style="margin-top:6px">A person</p></div>
           <div class="pkgbuy"><p class="price">From £50</p><button class="btn primary sm" data-go="book" data-pkg-i="3">Book</button></div>
         </div>
         
-        <div class="card pad pkgrow">
+        <div data-pkg-act="clay-pigeon-shooting" class="card pad pkgrow">
           <div><p class="eyebrow">clay pigeon shooting</p><h3 style="margin-top:6px">Clay pigeon shooting</h3><p class="small muted" style="margin-top:6px">A person</p></div>
           <div class="pkgbuy"><p class="price">From £45</p><button class="btn primary sm" data-go="book" data-pkg-i="4">Book</button></div>
         </div>
         
-        <div class="card pad pkgrow">
+        <div data-pkg-act="archery" class="card pad pkgrow">
           <div><p class="eyebrow">archery</p><h3 style="margin-top:6px">Archery</h3><p class="small muted" style="margin-top:6px">A person</p></div>
           <div class="pkgbuy"><p class="price">£32</p><button class="btn primary sm" data-go="book" data-pkg-i="5">Book</button></div>
         </div>
         
-        <div class="card pad pkgrow">
+        <div data-pkg-act="axe-throwing" class="card pad pkgrow">
           <div><p class="eyebrow">axe throwing</p><h3 style="margin-top:6px">Axe throwing</h3><p class="small muted" style="margin-top:6px">A person</p></div>
           <div class="pkgbuy"><p class="price">£32</p><button class="btn primary sm" data-go="book" data-pkg-i="6">Book</button></div>
         </div>
@@ -2290,7 +2622,7 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
 </div><!-- /#app -->
 
 <!-- the phone book bar sits outside the page column so it stays put on the screen -->
-<div class="bookbar" id="bookBar" aria-hidden="true">
+<div class="bookbar hue" id="bookBar" aria-hidden="true">
   <div class="bbt"><small data-bb-when>Next date</small><b data-bb-name>Max Events</b></div>
   <button class="btn primary" data-go="book" tabindex="-1">Book</button>
 </div>
@@ -2330,7 +2662,7 @@ section[data-screen="account"] .split>.stack>.card:last-child>#acctPass{order:1}
 /* One object, written by engine/build.mjs out of businesses/<slug>.json. Every
    engine part reads its business-specific values from here, so no part carries
    a client's name, price, date, copy or file name. */
-const CONFIG = {"groupDeposit":null,"labels":{"next":"Next date","day":"Date","book":"Book now"},"slug":"max-events-paintballing","layout":"cinematic-stack","business":{"name":"Max Events","short":"Max Events","legalName":"Max Events","kind":"Motorised, shooting and paintball activity centre","site":"https://maxevents.co.uk","domain":"maxevents.co.uk","phone":"0117 950 8080","phoneE164":"+441179508080","street":"Berwick Lodge Farm, Off Station Road, Henbury","town":"Bristol","county":"","postcode":"BS10 7TD","address":"Berwick Lodge Farm, Off Station Road, Henbury, Bristol, BS10 7TD","address_short":"Berwick Lodge Farm, Off Station Road, Henbury &middot; Bristol &middot; BS10 7TD","address_lines":"Berwick Lodge Farm, Off Station Road, Henbury<br>Bristol<br>BS10 7TD","place":"Berwick Lodge Farm, Off Station Road, Henbury, Bristol","facebook":"https://www.facebook.com/MaxEvents1/","email":"info@maxevents.co.uk","rating":"","reviews":"","geo":{"lat":"51.5240","lng":"-2.6351"},"addressLine":"Berwick Lodge Farm, Off Station Road, Henbury, Bristol, BS10 7TD","postcodeUrl":"BS10+7TD"},"design":{"hero":"photograph","map":{"spots":{"gate":{"x":46,"y":82},"safe":{"x":38,"y":64},"field":{"x":30,"y":44},"wood":{"x":56,"y":32},"trench":{"x":70,"y":58},"village":{"x":20,"y":50},"street":{"x":52,"y":46},"unit":{"x":50,"y":50}}},"accent":"#CC3366","notes":"Accent #CC3366 from the site's own colours; the template's own palette otherwise.","package_photos":{"Off-road buggies":"img-42.jpg","Paintball, entry only":"none","Paintball, entry and 300 paintballs":"img-44.jpg","Quad biking":"img-31.jpg","Clay pigeon shooting":"img-41.jpg","Archery":"img-35.jpg","Axe throwing":"none"}},"brand":{"palette":{"paper":"#000000","ink":"#FFFFFF","accent":"#FD1610","accent_2":"#00A1C7","accent_ink":"#FD1610","muted":"#949494"},"type":{"display":"Open Sans","body":null,"source":"https://maxevents.co.uk","as_painted":{"display":"Open Sans","body":"-apple-system"},"display_spec":"Open Sans:wght@400;700;800"},"image":{"treatment":"as shot","grade":"colour","scrim":"left","source":"the template"},"shape":{"buttons":"rounded","source":"https://maxevents.co.uk: buttons painted 3px round at 26px high"},"icons":"solid","composition":null,"spacing":null,"mark":null,"source":"https://maxevents.co.uk: Their full-colour logo runs from navy #0D268D through teal #00A1C7 to red #FD1610. The current site shows a white version of it on black, with white text and full-width photos and no other colour.","reviewed":"brand89, 2026-12-23","checked":{"ink_on_paper":21,"accent_ink_on_paper":5.3,"muted_on_paper":6.92,"scheme":"dark"},"tone":"dark ground, one accent, a sans for the headlines"},"assets":{"hero-1":"assets/img-31.jpg","hero-2":"assets/img-32.jpg","hero-3":"assets/img-33.jpg","photo-3":"assets/img-34.jpg","photo-4":"assets/img-35.jpg","photo-1":"assets/img-36.jpg","photo-2":"assets/img-37.jpg","photo-13":"assets/img-38.jpg","photo-8":"assets/img-39.jpg","photo-6":"assets/img-41.jpg","photo-11":"assets/img-42.jpg","photo-12":"assets/img-44.jpg","logo":"assets/img-45.png","logo-2":"assets/img-45.png","logo-3":"assets/img-45.png","img-46":"assets/img-46.png","img-46.png":"assets/img-46.png","img-31":"assets/img-31.jpg","img-31.jpg":"assets/img-31.jpg","img-32":"assets/img-32.jpg","img-32.jpg":"assets/img-32.jpg","img-33":"assets/img-33.jpg","img-33.jpg":"assets/img-33.jpg","img-34":"assets/img-34.jpg","img-34.jpg":"assets/img-34.jpg","img-35":"assets/img-35.jpg","img-35.jpg":"assets/img-35.jpg","img-36":"assets/img-36.jpg","img-36.jpg":"assets/img-36.jpg","img-37":"assets/img-37.jpg","img-37.jpg":"assets/img-37.jpg","img-38":"assets/img-38.jpg","img-38.jpg":"assets/img-38.jpg","img-39":"assets/img-39.jpg","img-39.jpg":"assets/img-39.jpg","img-40":"assets/img-40.jpg","img-40.jpg":"assets/img-40.jpg","img-41":"assets/img-41.jpg","img-41.jpg":"assets/img-41.jpg","img-42":"assets/img-42.jpg","img-42.jpg":"assets/img-42.jpg","img-43":"assets/img-43.jpg","img-43.jpg":"assets/img-43.jpg","img-44":"assets/img-44.jpg","img-44.jpg":"assets/img-44.jpg","img-45":"assets/img-45.png","img-45.png":"assets/img-45.png","img-13":"assets/img-13.svg","img-13.svg":"assets/img-13.svg","img-14":"assets/img-14.svg","img-14.svg":"assets/img-14.svg","img-15":"assets/img-15.svg","img-15.svg":"assets/img-15.svg","img-30":"assets/img-30.svg","img-30.svg":"assets/img-30.svg"},"siteUrl":"https://thinkwork.info/airsoft/max-events-paintballing/","aocUrl":"","consoleUrl":"https://app.tryampd.com/demo/try/9416e071d1654cd3b12b60cc28d2644b","fares":{"walkon":{"full":{"n":25,"m":20},"half":{"n":15,"m":12}},"hire":{"full":{"n":45,"m":40},"half":{"n":30,"m":25}},"sample":true},"membership":{"price":40,"year":"January to December","yearEnd":"end of December","renewMonth":1,"note":"No membership is published on their site: hidden.","hidden":true,"sample":true},"schedule":{"times":[],"lunch":"","regular":{"day":0,"dayName":"Sunday","label":"Game day","detail":"","count":12},"cap":60,"timesSample":true,"hoursText":"","words":"All week, but please book ahead. Saturday is our busiest day.","short":"All week, but please book ahead. Saturday is our busiest day.","daysSource":"https://maxevents.co.uk/activity/bristol/paintball/","weekly":[],"upcoming":[]},"events":[],"sports":["paintball"],"packages":[{"key":"off-road-buggies","activity":"off-road buggies","name":"Off-road buggies","price":65,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://maxevents.co.uk/activities/bristol/","quote":"Off Road Buggies £ 65.00 – £ 110.00 Price range: £65.00 through £110.00 per person","sample":false,"from":true,"unconfirmed":false,"price_text":"From £65","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"From £65 a person"},{"key":"paintball-entry-only","activity":"paintball","name":"Paintball, entry only","price":10,"unit":"a person","per_player":true,"group_size":null,"includes":"all safety equipment and overalls","ages":"11 and over","min_group":null,"group":"","duration":"","source":"https://maxevents.co.uk/activity/bristol/paintball/","quote":"Paintball can be booked with entry only for £10 or our most popular package includes entry and 300 balls for £30.","sample":false,"from":false,"unconfirmed":false,"price_text":"£10","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£10 a person"},{"key":"paintball-entry-and-300-paintballs","activity":"paintball","name":"Paintball, entry and 300 paintballs","price":30,"unit":"a person","per_player":true,"group_size":null,"includes":"all safety equipment and overalls","ages":"11 and over","min_group":null,"group":"","duration":"","source":"https://maxevents.co.uk/activity/bristol/paintball/","quote":"our most popular package includes entry and 300 balls for £30. Paintballs can be purchased on the day for £10 per hundred.","sample":false,"from":false,"unconfirmed":false,"price_text":"£30","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£30 a person"},{"key":"quad-biking","activity":"quad biking","name":"Quad biking","price":50,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://maxevents.co.uk/activities/bristol/","quote":"Quad Biking £ 50.00 – £ 65.00 Price range: £50.00 through £65.00 per person","sample":false,"from":true,"unconfirmed":false,"price_text":"From £50","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"From £50 a person"},{"key":"clay-pigeon-shooting","activity":"clay pigeon shooting","name":"Clay pigeon shooting","price":45,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://maxevents.co.uk/activities/bristol/","quote":"Clay Pigeon Shooting £ 45.00 – £ 61.00 Price range: £45.00 through £61.00 per person","sample":false,"from":true,"unconfirmed":false,"price_text":"From £45","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"From £45 a person"},{"key":"archery","activity":"archery","name":"Archery","price":32,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://maxevents.co.uk/activities/bristol/","quote":"Archery £ 32.00 per person","sample":false,"from":false,"unconfirmed":false,"price_text":"£32","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£32 a person"},{"key":"axe-throwing","activity":"axe throwing","name":"Axe throwing","price":32,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://maxevents.co.uk/activities/bristol/","quote":"Axe Throwing £ 32.00 per person","sample":false,"from":false,"unconfirmed":false,"price_text":"£32","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£32 a person"}],"usePackages":true,"fareKind":{"walkon.full.n":"sample","walkon.full.m":"sample","walkon.half.n":"sample","walkon.half.m":"sample","hire.full.n":"sample","hire.full.m":"sample","hire.half.n":"sample","hire.half.m":"sample"},"lead":"off-road buggies","activities":["off-road buggies","quad biking","blindfold driving","clay pigeon shooting","crossbows","archery","axe throwing","knife throwing","laser clays","air rifles","live-fire rifle shooting","Zombie Apocalypse package","stag and hen parties","corporate days","venue hire","glamping in Dorset","woodland learning in Dorset"],"mode":"proposal","ref":"BBA","copy":{"todayTake":"Sample take so far today.","breakEven":"Sample break-even line for a Sunday.","renewToast":"Sample: membership renewal reminder.","sumOwn":"Walk-on","lineOwn":"Your place on the day.","sumMember":"Walk-on, member rate","lineMember":"Members pay less on every game day.","fareboard":{"sumOwn":"Walk-on","lineOwn":"Your place on the day.","sumMember":"Member walk-on","lineMember":"The member rate."},"band1":"Buggies and quads.","band2":"Clays, crossbows and axes.","band3":"Paintball from 11.","shop_title":"Our shop, now online","shop_line":"Consumables, kit and clothing: collect at the shop, on game day, or have it delivered."},"sample":{"spaces":[],"fares":{"price_nonmember_walkon_full":25,"price_member_walkon_full":20,"price_nonmember_hire_full":45,"price_member_hire_full":40,"price_nonmember_walkon_half":15,"price_member_walkon_half":12,"price_nonmember_hire_half":30,"price_member_hire_half":25,"price_walkon_full":25,"price_walkon_day":25,"price_hire":20,"price_rental_full":45,"price_rental_day":45,"price_nerf":15,"price_taster":20},"addons":[],"block":{"price":200,"days":1,"dayRate":200,"label":"Private hire, up to 20 players","note":"Sample private hire price."},"products":[["Extra paintballs",8,"Paintball"],["Buff / snood",12,"Clothing"]],"model":{"days":52,"addAvg":4,"groupAvg":6,"foodPer":6,"depositPct":20},"live":{"time":"11:00","day":"Sunday","game":2,"of":5,"next":"12:00","onSite":38,"inGate":4,"closed":""},"backend":{"names":["Alex Sample","Sam Sample","Jo Sample","Chris Sample","Pat Sample","Robin Sample","Ash Sample","Lee Sample"],"mix":[["walkon","full",false,4],["walkon","full",true,3],["hire","full",false,3]],"noWaiver":[2],"under18":[5],"pinName":"GATE-01","pre":{"lunch":{"n":10,"p":6,"label":"Hot lunch"},"bb":{"n":6,"p":5,"label":"Extra paintballs"}},"joinedToday":2,"lastYear":48,"lastYearPlayers":34,"walkups":3,"cardFees":1.5,"chronoTime":"09:15","bracketSize":8,"membersCount":60,"bookings":[],"members":[],"entrants":[],"moneyLines":[["Walk-on x24","£600"],["Hire x9","£405"],["Nerf x6","£90"]],"payouts":[["Top gun prize","£30"]],"annPost":"Posted to the gate noticeboard after each game day."},"blockOff":true},"content":{"labels":{"walkon":"Walk-on","hire":"Hire","half":"Half day","walkonLine":"Your place on the day.","eventKit":""},"jsonld":{"description":"Max Events: off-road buggies, quad biking, clay shooting, archery, axe throwing and paintball in Henbury, Bristol. Book your place online.","fareLabels":{"walkon":"Walk-on","hire":"Hire"}}},"cesiumToken":"","faq":[{"key":"what","q":"What can we do at Max Events?","a":"Off-road buggies; also paintball, quad biking, blindfold driving, clay pigeon shooting, crossbows, archery, axe throwing, knife throwing, laser clays, air rifles, live-fire rifle shooting, Zombie Apocalypse package, stag and hen parties, corporate days, venue hire, glamping in Dorset, woodland learning in Dorset."},{"key":"price","q":"How much does it cost?","a":"Off-road buggies: From £65 a person. Paintball, entry only: £10 a person (all safety equipment and overalls). Paintball, entry and 300 paintballs: £30 a person (all safety equipment and overalls). Quad biking: From £50 a person. Clay pigeon shooting: From £45 a person."},{"key":"age","q":"Is there a minimum age?","a":"11 for paintball."},{"key":"days","q":"When are you open?","a":"All week, but please book ahead. Saturday is our busiest day."},{"key":"kit","q":"What is included?","a":"Paintball entry includes your marker, overalls and safety kit. Extra paintballs are £10 per 100 on the day."},{"key":"groups","q":"Can we book for a group or a party?","a":"Yes. Paintball is best with 10 or more, and we mix smaller groups together."},{"key":"site","q":"What is the site like?","a":"We have two activity centres: Berwick Lodge Farm in Henbury, Bristol, and Off Waddock Drove near Dorchester, Dorset. Paintball is in Bristol. Paintball is played in woodland zones and open fields, with scenario missions."},{"key":"where","q":"Where are you?","a":"Berwick Lodge Farm, Off Station Road, Henbury, Bristol, BS10 7TD."}]};
+const CONFIG = {"groupDeposit":null,"labels":{"next":"Next date","day":"Date","book":"Book now"},"slug":"max-events-paintballing","layout":"cinematic-stack","business":{"name":"Max Events","short":"Max Events","legalName":"Max Events","kind":"Motorised, shooting and paintball activity centre","site":"https://maxevents.co.uk","domain":"maxevents.co.uk","phone":"0117 950 8080","phoneE164":"+441179508080","street":"Berwick Lodge Farm, Off Station Road, Henbury","town":"Bristol","county":"","postcode":"BS10 7TD","address":"Berwick Lodge Farm, Off Station Road, Henbury, Bristol, BS10 7TD","address_short":"Berwick Lodge Farm, Off Station Road, Henbury &middot; Bristol &middot; BS10 7TD","address_lines":"Berwick Lodge Farm, Off Station Road, Henbury<br>Bristol<br>BS10 7TD","place":"Berwick Lodge Farm, Off Station Road, Henbury, Bristol","facebook":"https://www.facebook.com/MaxEvents1/","email":"info@maxevents.co.uk","rating":"","reviews":"","geo":{"lat":"51.5240","lng":"-2.6351"},"addressLine":"Berwick Lodge Farm, Off Station Road, Henbury, Bristol, BS10 7TD","postcodeUrl":"BS10+7TD"},"design":{"hero":"photograph","map":{"spots":{"gate":{"x":46,"y":82},"safe":{"x":38,"y":64},"field":{"x":30,"y":44},"wood":{"x":56,"y":32},"trench":{"x":70,"y":58},"village":{"x":20,"y":50},"street":{"x":52,"y":46},"unit":{"x":50,"y":50}}},"accent":"#CC3366","notes":"Accent #CC3366 from the site's own colours; the template's own palette otherwise.","package_photos":{"Off-road buggies":"img-42.jpg","Paintball, entry only":"none","Paintball, entry and 300 paintballs":"img-44.jpg","Quad biking":"img-31.jpg","Clay pigeon shooting":"img-41.jpg","Archery":"img-35.jpg","Axe throwing":"none"},"arrange":"multi-a"},"brand":{"palette":{"paper":"#000000","ink":"#FFFFFF","accent":"#FD1610","accent_2":"#00A1C7","accent_ink":"#FD1610","muted":"#949494"},"type":{"display":"Open Sans","body":null,"source":"https://maxevents.co.uk","as_painted":{"display":"Open Sans","body":"-apple-system"},"display_spec":"Open Sans:wght@400;700;800"},"image":{"treatment":"as shot","grade":"colour","scrim":"left","source":"the template"},"shape":{"buttons":"rounded","source":"https://maxevents.co.uk: buttons painted 3px round at 26px high"},"icons":"solid","composition":null,"spacing":null,"mark":null,"source":"https://maxevents.co.uk: Their full-colour logo runs from navy #0D268D through teal #00A1C7 to red #FD1610. The current site shows a white version of it on black, with white text and full-width photos and no other colour.","reviewed":"brand89, 2026-12-23","checked":{"ink_on_paper":21,"accent_ink_on_paper":5.3,"muted_on_paper":6.92,"scheme":"dark"},"tone":"dark ground, one accent, a sans for the headlines"},"assets":{"hero-1":"assets/img-31.jpg","hero-2":"assets/img-32.jpg","hero-3":"assets/img-33.jpg","photo-3":"assets/img-34.jpg","photo-4":"assets/img-35.jpg","photo-1":"assets/img-36.jpg","photo-2":"assets/img-37.jpg","photo-13":"assets/img-38.jpg","photo-8":"assets/img-39.jpg","photo-6":"assets/img-41.jpg","photo-11":"assets/img-42.jpg","photo-12":"assets/img-44.jpg","logo":"assets/img-45.png","logo-2":"assets/img-45.png","logo-3":"assets/img-45.png","img-46":"assets/img-46.png","img-46.png":"assets/img-46.png","img-31":"assets/img-31.jpg","img-31.jpg":"assets/img-31.jpg","img-32":"assets/img-32.jpg","img-32.jpg":"assets/img-32.jpg","img-33":"assets/img-33.jpg","img-33.jpg":"assets/img-33.jpg","img-34":"assets/img-34.jpg","img-34.jpg":"assets/img-34.jpg","img-35":"assets/img-35.jpg","img-35.jpg":"assets/img-35.jpg","img-36":"assets/img-36.jpg","img-36.jpg":"assets/img-36.jpg","img-37":"assets/img-37.jpg","img-37.jpg":"assets/img-37.jpg","img-38":"assets/img-38.jpg","img-38.jpg":"assets/img-38.jpg","img-39":"assets/img-39.jpg","img-39.jpg":"assets/img-39.jpg","img-40":"assets/img-40.jpg","img-40.jpg":"assets/img-40.jpg","img-41":"assets/img-41.jpg","img-41.jpg":"assets/img-41.jpg","img-42":"assets/img-42.jpg","img-42.jpg":"assets/img-42.jpg","img-43":"assets/img-43.jpg","img-43.jpg":"assets/img-43.jpg","img-44":"assets/img-44.jpg","img-44.jpg":"assets/img-44.jpg","img-45":"assets/img-45.png","img-45.png":"assets/img-45.png","img-13":"assets/img-13.svg","img-13.svg":"assets/img-13.svg","img-14":"assets/img-14.svg","img-14.svg":"assets/img-14.svg","img-15":"assets/img-15.svg","img-15.svg":"assets/img-15.svg","img-30":"assets/img-30.svg","img-30.svg":"assets/img-30.svg"},"siteUrl":"https://thinkwork.info/airsoft/max-events-paintballing/","aocUrl":"","consoleUrl":"https://app.tryampd.com/demo/try/9416e071d1654cd3b12b60cc28d2644b","fares":{"walkon":{"full":{"n":25,"m":20},"half":{"n":15,"m":12}},"hire":{"full":{"n":45,"m":40},"half":{"n":30,"m":25}},"sample":true},"membership":{"price":40,"year":"January to December","yearEnd":"end of December","renewMonth":1,"note":"No membership is published on their site: hidden.","hidden":true,"sample":true},"schedule":{"times":[],"lunch":"","regular":{"day":0,"dayName":"Sunday","label":"Game day","detail":"","count":12},"cap":60,"timesSample":true,"hoursText":"","words":"All week, but please book ahead. Saturday is our busiest day.","short":"All week, but please book ahead. Saturday is our busiest day.","daysSource":"https://maxevents.co.uk/activity/bristol/paintball/","weekly":[],"upcoming":[]},"events":[],"sports":["paintball"],"packages":[{"key":"off-road-buggies","activity":"off-road buggies","name":"Off-road buggies","price":65,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://maxevents.co.uk/activities/bristol/","quote":"Off Road Buggies £ 65.00 – £ 110.00 Price range: £65.00 through £110.00 per person","sample":false,"from":true,"unconfirmed":false,"price_text":"From £65","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"From £65 a person","act":"off-road-buggies"},{"key":"paintball-entry-only","activity":"paintball","name":"Paintball, entry only","price":10,"unit":"a person","per_player":true,"group_size":null,"includes":"all safety equipment and overalls","ages":"11 and over","min_group":null,"group":"","duration":"","source":"https://maxevents.co.uk/activity/bristol/paintball/","quote":"Paintball can be booked with entry only for £10 or our most popular package includes entry and 300 balls for £30.","sample":false,"from":false,"unconfirmed":false,"price_text":"£10","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£10 a person","act":"paintball"},{"key":"paintball-entry-and-300-paintballs","activity":"paintball","name":"Paintball, entry and 300 paintballs","price":30,"unit":"a person","per_player":true,"group_size":null,"includes":"all safety equipment and overalls","ages":"11 and over","min_group":null,"group":"","duration":"","source":"https://maxevents.co.uk/activity/bristol/paintball/","quote":"our most popular package includes entry and 300 balls for £30. Paintballs can be purchased on the day for £10 per hundred.","sample":false,"from":false,"unconfirmed":false,"price_text":"£30","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£30 a person","act":"paintball"},{"key":"quad-biking","activity":"quad biking","name":"Quad biking","price":50,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://maxevents.co.uk/activities/bristol/","quote":"Quad Biking £ 50.00 – £ 65.00 Price range: £50.00 through £65.00 per person","sample":false,"from":true,"unconfirmed":false,"price_text":"From £50","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"From £50 a person","act":"quad-biking"},{"key":"clay-pigeon-shooting","activity":"clay pigeon shooting","name":"Clay pigeon shooting","price":45,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://maxevents.co.uk/activities/bristol/","quote":"Clay Pigeon Shooting £ 45.00 – £ 61.00 Price range: £45.00 through £61.00 per person","sample":false,"from":true,"unconfirmed":false,"price_text":"From £45","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"From £45 a person","act":"clay-pigeon-shooting"},{"key":"archery","activity":"archery","name":"Archery","price":32,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://maxevents.co.uk/activities/bristol/","quote":"Archery £ 32.00 per person","sample":false,"from":false,"unconfirmed":false,"price_text":"£32","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£32 a person","act":"archery"},{"key":"axe-throwing","activity":"axe throwing","name":"Axe throwing","price":32,"unit":"a person","per_player":true,"group_size":null,"includes":"","ages":"","min_group":null,"group":"","duration":"","source":"https://maxevents.co.uk/activities/bristol/","quote":"Axe Throwing £ 32.00 per person","sample":false,"from":false,"unconfirmed":false,"price_text":"£32","days":[],"dates":[],"booking":"by booking","times":null,"max_group":null,"membership":false,"addon":false,"members":false,"line":"£32 a person","act":"axe-throwing"}],"usePackages":true,"fareKind":{"walkon.full.n":"sample","walkon.full.m":"sample","walkon.half.n":"sample","walkon.half.m":"sample","hire.full.n":"sample","hire.full.m":"sample","hire.half.n":"sample","hire.half.m":"sample"},"activityGroups":[{"key":"off-road-buggies","activity":"off-road buggies","name":"Off-road buggies","price":"From £65","unit":"a person","line":"From £65 a person","ages":"","count":1,"photo":"assets/img-32.jpg","ask":false},{"key":"paintball","activity":"paintball","name":"Paintball","price":"From £10","unit":"a person","line":"From £10 a person","ages":"11 and over","count":2,"photo":"assets/img-44.jpg","ask":false},{"key":"quad-biking","activity":"quad biking","name":"Quad biking","price":"From £50","unit":"a person","line":"From £50 a person","ages":"","count":1,"photo":"assets/img-31.jpg","ask":false},{"key":"clay-pigeon-shooting","activity":"clay pigeon shooting","name":"Clay pigeon shooting","price":"From £45","unit":"a person","line":"From £45 a person","ages":"","count":1,"photo":"assets/img-33.jpg","ask":false},{"key":"archery","activity":"archery","name":"Archery","price":"£32","unit":"a person","line":"£32 a person","ages":"","count":1,"photo":"assets/img-35.jpg","ask":false},{"key":"axe-throwing","activity":"axe throwing","name":"Axe throwing","price":"£32","unit":"a person","line":"£32 a person","ages":"","count":1,"photo":"","ask":false}],"lead":"off-road buggies","activities":["off-road buggies","quad biking","blindfold driving","clay pigeon shooting","crossbows","archery","axe throwing","knife throwing","laser clays","air rifles","live-fire rifle shooting","Zombie Apocalypse package","stag and hen parties","corporate days","venue hire","glamping in Dorset","woodland learning in Dorset"],"mode":"proposal","ref":"BBA","copy":{"todayTake":"Sample take so far today.","breakEven":"Sample break-even line for a Sunday.","renewToast":"Sample: membership renewal reminder.","sumOwn":"Walk-on","lineOwn":"Your place on the day.","sumMember":"Walk-on, member rate","lineMember":"Members pay less on every game day.","fareboard":{"sumOwn":"Walk-on","lineOwn":"Your place on the day.","sumMember":"Member walk-on","lineMember":"The member rate."},"band1":"Buggies and quads.","band2":"Clays, crossbows and axes.","band3":"Paintball from 11.","shop_title":"Our shop, now online","shop_line":"Consumables, kit and clothing: collect at the shop, on game day, or have it delivered."},"sample":{"spaces":[],"fares":{"price_nonmember_walkon_full":25,"price_member_walkon_full":20,"price_nonmember_hire_full":45,"price_member_hire_full":40,"price_nonmember_walkon_half":15,"price_member_walkon_half":12,"price_nonmember_hire_half":30,"price_member_hire_half":25,"price_walkon_full":25,"price_walkon_day":25,"price_hire":20,"price_rental_full":45,"price_rental_day":45,"price_nerf":15,"price_taster":20},"addons":[],"block":{"price":200,"days":1,"dayRate":200,"label":"Private hire, up to 20 players","note":"Sample private hire price."},"products":[["Extra paintballs",8,"Paintball"],["Buff / snood",12,"Clothing"]],"model":{"days":52,"addAvg":4,"groupAvg":6,"foodPer":6,"depositPct":20},"live":{"time":"11:00","day":"Sunday","game":2,"of":5,"next":"12:00","onSite":38,"inGate":4,"closed":""},"backend":{"names":["Alex Sample","Sam Sample","Jo Sample","Chris Sample","Pat Sample","Robin Sample","Ash Sample","Lee Sample"],"mix":[["walkon","full",false,4],["walkon","full",true,3],["hire","full",false,3]],"noWaiver":[2],"under18":[5],"pinName":"GATE-01","pre":{"lunch":{"n":10,"p":6,"label":"Hot lunch"},"bb":{"n":6,"p":5,"label":"Extra paintballs"}},"joinedToday":2,"lastYear":48,"lastYearPlayers":34,"walkups":3,"cardFees":1.5,"chronoTime":"09:15","bracketSize":8,"membersCount":60,"bookings":[],"members":[],"entrants":[],"moneyLines":[["Walk-on x24","£600"],["Hire x9","£405"],["Nerf x6","£90"]],"payouts":[["Top gun prize","£30"]],"annPost":"Posted to the gate noticeboard after each game day."},"blockOff":true},"content":{"labels":{"walkon":"Walk-on","hire":"Hire","half":"Half day","walkonLine":"Your place on the day.","eventKit":""},"jsonld":{"description":"Max Events: off-road buggies, quad biking, clay shooting, archery, axe throwing and paintball in Henbury, Bristol. Book your place online.","fareLabels":{"walkon":"Walk-on","hire":"Hire"}}},"cesiumToken":"","faq":[{"key":"what","q":"What can we do at Max Events?","a":"Off-road buggies; also paintball, quad biking, blindfold driving, clay pigeon shooting, crossbows, archery, axe throwing, knife throwing, laser clays, air rifles, live-fire rifle shooting, Zombie Apocalypse package, stag and hen parties, corporate days, venue hire, glamping in Dorset, woodland learning in Dorset."},{"key":"price","q":"How much does it cost?","a":"Off-road buggies: From £65 a person. Paintball, entry only: £10 a person (all safety equipment and overalls). Paintball, entry and 300 paintballs: £30 a person (all safety equipment and overalls). Quad biking: From £50 a person. Clay pigeon shooting: From £45 a person."},{"key":"age","q":"Is there a minimum age?","a":"11 for paintball."},{"key":"days","q":"When are you open?","a":"All week, but please book ahead. Saturday is our busiest day."},{"key":"kit","q":"What is included?","a":"Paintball entry includes your marker, overalls and safety kit. Extra paintballs are £10 per 100 on the day."},{"key":"groups","q":"Can we book for a group or a party?","a":"Yes. Paintball is best with 10 or more, and we mix smaller groups together."},{"key":"site","q":"What is the site like?","a":"We have two activity centres: Berwick Lodge Farm in Henbury, Bristol, and Off Waddock Drove near Dorchester, Dorset. Paintball is in Bristol. Paintball is played in woodland zones and open fields, with scenario missions."},{"key":"where","q":"Where are you?","a":"Berwick Lodge Farm, Off Station Road, Henbury, Bristol, BS10 7TD."}]};
 /* ---- part: store.js ----
    The demo's shared state. The site and its console are the same origin, so one localStorage record carries what the
    owner changes and what a visitor books between them: book on the site and it is in the console; publish an event or
@@ -3043,7 +3375,24 @@ if(PKGS.length&&realDates().length&&PKGS.some(p=>priceOf(p)&&!p.addon&&!pkgDated
 /* the booking opens on the first date something can be booked on */
 /* a card titled only "Date" says what is on that day instead: "Paintball", "Paintball and laser tag" (23 Dec: adventures-wales, npf) */
 DATES.forEach(d=>{if(d.n!==DLBL.day||DLBL.day!=="Date"||d.none)return;const acts=[...new Set(pkgsOn(d).filter(p=>!p.addon&&!p.membership).map(p=>String(p.activity||"").trim()).filter(Boolean))];
-  if(acts.length&&acts.length<=2){const t=acts.join(" and ");d.n=t.charAt(0).toUpperCase()+t.slice(1);}});
+  /* a day with no package of its own (every package "by booking", messingham) takes the sports of the business's own packages; a sport
+     inside another ("low-impact paintball" in "paintball") is that sport */
+  let A=acts;if(!A.length){const all=[...new Set(PKGS.filter(p=>!p.addon&&!p.membership).map(p=>String(p.activity||"").trim().toLowerCase()).filter(Boolean))];A=all.filter(a=>!all.some(b=>b!==a&&a.includes(b)));}
+  /* a business of several activities says all that run that day, up to three (24 Dec) */
+  if(A.length&&A.length<=((CONFIG.activityGroups||[]).length>1?3:2)){const t=A.length>1?A.slice(0,-1).join(", ")+" and "+A[A.length-1]:A[0];d.n=t.charAt(0).toUpperCase()+t.slice(1);}});
+/* ---------- several activities (24 Dec) ---------- which of them a date is for, and the next date of each */
+const ACTG=((CONFIG.activityGroups||[]).length>1?CONFIG.activityGroups:[]).filter(a=>!a.ask);
+const actsOn=d=>ACTG.filter(a=>PKGS.some(p=>p.act===a.key&&priceOf(p)&&!p.addon&&(d.none?!pkgDated(p):!d.tba&&runsOn(p,d))));
+/* one card for each activity, lead first: a business that sells paintball and airsoft never opens on one of them alone. An activity
+   with no dates of its own is by booking, and its card says so */
+function actCards(rows){return ACTG.slice(0,8).map((a,i)=>{
+  const r=rows.find(d=>actsOn(d).includes(a)&&!noSale(d)),n=r?null:DATES.find(d=>d.none);if(!r&&!n)return "";
+  const own=r&&r.n!==DLBL.day&&!ACTG.some(x=>r.n.toLowerCase().includes(x.activity))?r.n:"";
+  const when=r?'<b class="dd">'+r.dt.toLocaleDateString("en-GB",{weekday:"long"})+'</b><span class="dm">'+r.dt.getDate()+' '+r.dt.toLocaleDateString("en-GB",{month:"long"})+'</span>':'<b class="dd">Your date</b><span class="dm">Pick it with us</span>';
+  const times=r&&actsOn(r).length===1&&(r.t||SCHED.hoursText)?'<p class="dt">'+(r.t?tShow(r.t).join(' · '):SCHED.hoursText)+'</p>':'';
+  const word=a.name.length<=12?a.name.charAt(0).toLowerCase()+a.name.slice(1):"this";
+  return '<article class="datecard act'+(i===0?" next":"")+(r?'':' anyday')+'"'+(r?' data-iso="'+isoDay(r.dt)+'"':'')+' data-act-card="'+a.key+'"><p class="eyebrow">'+a.name+'</p>'+when+
+    '<p class="dn">'+[own,a.line].filter(Boolean).join(' · ')+'</p>'+times+'<button class="btn primary sm" data-book="'+DATES.indexOf(r||n)+'" data-act="'+a.key+'">Book '+word+'</button></article>';}).join("");}
 /* a day they are open but sell nothing on (groups by arrangement, or past a package's last date) carries no Book button: Book on a date
    opens that date, never another (23 Dec: messingham, ultimate-indoor, s51) */
 /* a date's times are its own sport's (23 Dec: yorkshire's airsoft skirmish showed the paintball times, from a clause "for paintball"):
@@ -3098,11 +3447,11 @@ const fmtShort=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
     '<div class="a">'+(r.tba?'<span class="status tba">Date TBA</span>':busyBand(r)==="full"?'<span class="status tba">Full</span>':noSale(r)?'':'<button class="btn primary sm" data-book="'+DATES.indexOf(r)+'">Book</button>')+'</div>'+
   '</div>').join("");
   /* the next three as cards (TEMPLATES.md 19g: a dates section never opens as a heading and a lone button) */
-  const nc=$("#nextCards");if(nc){const anyWord=rows.slice(0,3).some(r=>busyWord(r));nc.querySelectorAll("article").forEach(a=>a.remove());if(WORDS)nc.insertAdjacentHTML("beforeend",'<article class="datecard next words">'+WORDS+'</article>');
+  const nc=$("#nextCards");if(nc){const anyWord=rows.slice(0,3).some(r=>busyWord(r));nc.querySelectorAll("article").forEach(a=>a.remove());if(WORDS&&ACTG.length>1)nc.insertAdjacentHTML("beforebegin",'<p class="dates-words act-words">'+SHORT+'</p>');else if(WORDS)nc.insertAdjacentHTML("beforeend",'<article class="datecard next words">'+WORDS+'</article>');
     /* their own days (their words, or the dates their booking page lists) are not sample dates: no "Example" label, and one card
        needs no "Swipe for more days" (pass 3) */
     if(SCHED.words){nc.querySelectorAll(":scope>.phtag").forEach(t=>t.remove());nc.removeAttribute("data-ph");nc.removeAttribute("data-ph-kind");}
-    {const hint=nc.parentElement&&nc.parentElement.querySelector(":scope>.swipehint");if(hint)hint.hidden=(WORDS?1:Math.min(3,rows.length))<2;}nc.insertAdjacentHTML("beforeend",rows.slice(0,3).map((r,i)=>'<article class="datecard'+(i===0?" next":"")+'" data-iso="'+isoDay(r.dt)+'">'+
+    {const hint=nc.parentElement&&nc.parentElement.querySelector(":scope>.swipehint");if(hint)hint.hidden=ACTG.length<2&&(WORDS?1:Math.min(3,rows.length))<2;}nc.insertAdjacentHTML("beforeend",ACTG.length>1?actCards(rows):rows.slice(0,3).map((r,i)=>'<article class="datecard'+(i===0?" next":"")+'" data-iso="'+isoDay(r.dt)+'">'+
     '<p class="eyebrow">'+(i===0?DLBL.next:(r.kind||DLBL.day))+'</p><b class="dd">'+r.dt.toLocaleDateString("en-GB",{weekday:"long"})+'</b><span class="dm">'+r.dt.getDate()+' '+r.dt.toLocaleDateString("en-GB",{month:"long"})+'</span>'+
     '<p class="dn">'+r.n+(r.price?' · '+gbp2(r.price):'')+'</p><p class="dt">'+(r.t?tShow(r.t).join(' · '):(SCHED.hoursText||tShow(SCHED.times).join(' · ')))+'</p>'+(anyWord?'<p class="dl">'+(busyWord(r)||"&nbsp;")+'</p>':'')+
     (busyBand(r)==="full"||noSale(r)?'':'<button class="btn primary sm" data-book="'+DATES.indexOf(r)+'">Book this day</button>')+'</article>').join(""));}
@@ -3135,7 +3484,7 @@ function renderDays(){
   /* no date to offer (their days in words, none listed): their words and the way to book, never a "TBA" card */
   if(!DATES.some(d=>!d.none&&!d.tba)){{const fb=document.querySelector('[data-fold="dayFold"]'),fo=$("#dayFold"),fl=$("#dayFilters");if(fo)fo.classList.add("open");if(fb)fb.hidden=true;if(fl)fl.hidden=true;}   /* nothing behind a fold or a lone "All" (23 Dec) */
     $("#dayList").innerHTML='<article class="day"><div class="info"><p>'+(SCHED.short||SCHED.words||"Date to agree with you")+'</p></div><div class="act"><button class="btn primary sm" data-go="book">'+(CONFIG.labels&&CONFIG.labels.book||"Book now")+'</button></div></article>';return;}
-  $("#dayList").innerHTML=DATES.filter(d=>!d.agree&&dateIsHere(d)&&(filter==="all"||d.kind===filter)).map(d=>{
+  $("#dayList").innerHTML=DATES.filter(d=>!d.agree&&dateIsHere(d)&&(filter==="all"||d.kind===filter||(filter.slice(0,4)==="act:"&&actsOn(d).some(a=>a.key===filter.slice(4))))).map(d=>{
     const band=busyBand(d);
     return '<article class="day"'+(d.tba?'':' data-iso="'+isoDay(d.dt)+'"')+'>'+
       '<div class="date"><b>'+(d.none?"TBA":d.tba?d.dt.toLocaleDateString("en-GB",{weekday:"short"}):d.dt.getDate())+'</b><span>'+(d.none?"":d.tba?d.dt.toLocaleDateString("en-GB",{month:"long"}):d.dt.toLocaleDateString("en-GB",{weekday:"short",month:"short"}))+'</span></div>'+
@@ -3150,6 +3499,9 @@ renderDays();
 (function(){const f=$("#dayFilters");if(f){$$("button[data-f]",f).forEach(b=>{const k=b.dataset.f;if(k==="all")return;const real=DATES.filter(d=>!d.tba&&!d.none),hit=real.filter(d=>d.kind===k||(k==="other"&&d.kind!==SCHED.regular.dayName));
       if(!hit.length||hit.length===real.length){b.remove();return;}   /* one that shows every date is "All" again (23 Dec: tactical-warfare, Saturdays only) */
       if(k!=="other"&&/^Other days$/i.test(b.textContent.trim()))b.textContent=k+"s";});if($$("button[data-f]",f).length<2)f.hidden=true;}
+  /* several activities: a chip for each that has dates of its own, in place of the weekday chips (24 Dec) */
+  if(f&&ACTG.length>1){const real=DATES.filter(d=>!d.tba&&!d.none),A=ACTG.filter(a=>real.some(d=>actsOn(d).includes(a)));
+    if(A.length>1){f.innerHTML='<button data-f="all" aria-pressed="true">All</button>'+A.map(a=>'<button data-f="act:'+a.key+'" aria-pressed="false">'+a.name+'</button>').join("");f.hidden=false;}}
   if(REAL_DAYS)["#heroRips","#dayList","#nextCards","#boardRows"].forEach(sel=>{const el=document.querySelector(sel);if(!el)return;const box=el.hasAttribute("data-ph")?el:(el.parentElement&&el.parentElement.hasAttribute("data-ph")?el.parentElement:null);if(!box)return;box.querySelectorAll(":scope>.phtag").forEach(t=>t.remove());box.removeAttribute("data-ph");box.removeAttribute("data-ph-kind");});})();
 $("#dayFilters").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;filter=b.dataset.f;$$("#dayFilters button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderDays();});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(!b)return;const i=+b.dataset.book,d=DATES[i];setDate(noSale(d)?FIRST_SUN:i);draw();go("book");});   /* a date nothing of theirs is sold on opens the booking where something is (23 Dec) */
@@ -3561,6 +3913,89 @@ function drawQR(sel,seed){
   finder(0,0);finder(N-7,0);finder(0,N-7);
 }
 
+/* ---- part: activities.js ----
+   A business that sells more than one activity (24 Dec): the visitor says what they want to do first, then sees that activity's
+   dates and tickets and nothing else.
+   CONFIG.activityGroups (build.mjs, lead activity first): {key,name,from,line,ask}. Fewer than two and this part does nothing.
+   - booking: "What do you want to book?" sits first on step 1; the date and the tickets wait for the answer. A tile on the page
+     ([data-act="<key>"]), a package's Book button and a date's Book button bring their answer with them.
+   - price lists ([data-pkg-act] cards, marked by the build): chips over the list, the lead activity first.
+   - the dates screen: chips beside the day filters, and each day says which activities run.
+   Runs after days.js and booking.js; reads PKG, DATES, state, draw, setDate, runsOn, pkgDated from them. */
+const ACTS=(CONFIG.activityGroups||[]);
+(function(){
+  if(ACTS.length<2||typeof PKG==="undefined"||!PKG.length)return;
+  document.documentElement.classList.add("multi-act");
+  const H=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+  const actOf=k=>ACTS.find(a=>a.key===k), ofAct=(p,k)=>p.act===k;
+  const sells=(k,d)=>d&&(d.none?PKG.some(p=>ofAct(p,k)&&p.price!==null&&!p.addon&&!pkgDated(p)):!d.tba&&PKG.some(p=>ofAct(p,k)&&p.price!==null&&!p.addon&&runsOn(p,d)));
+  const firstDate=k=>{let i=DATES.findIndex(d=>!d.none&&sells(k,d));if(i<0)i=DATES.findIndex(d=>sells(k,d));return i;};
+  /* the next date on every tile that asks for it */
+  $$("[data-act-next]").forEach(el=>{const i=firstDate(el.dataset.actNext),d=DATES[i];
+    el.textContent=!d?"":d.none?"Pick a date with us":"Next: "+d.dt.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});if(!el.textContent)el.remove();});
+
+  /* ---- the booking ---- */
+  const step=document.querySelector('section[data-screen="book"] [data-step="1"]'), dateSel=$("#bkDate"), dateField=dateSel&&dateSel.closest(".field"), list=$("#pkgRows");
+  if(step&&dateField&&list){
+    const ask=document.createElement("div");ask.className="act-ask";ask.id="actAsk";
+    ask.innerHTML='<p class="act-q" id="actQ">What do you want to book?</p><div class="act-opts" role="group" aria-labelledby="actQ">'+ACTS.map(a=>'<button type="button" data-act-pick="'+H(a.key)+'" aria-pressed="false"><b>'+H(a.name)+'</b><small>'+H(a.line||"Ask us")+'</small></button>').join("")+'</div><p class="act-note" id="actNote" hidden></p>';
+    step.insertBefore(ask,dateField);
+    /* their own priced tickets are not samples: no Example tag over the question */
+    if(!PKG.some(p=>p.sample)){const box=step.hasAttribute("data-ph")?step:step.closest("[data-ph]");if(box){box.querySelectorAll(":scope>.phtag").forEach(t=>{t.hidden=true;t.style.display="none";});box.removeAttribute("data-ph");box.removeAttribute("data-ph-kind");box.removeAttribute("data-fare-ph");box.removeAttribute("data-fares-ph");}}   /* the fare markers too: a layout takes a marked box with no sample tag off the page */
+    const note=$("#actNote"), all=[...dateSel.options].map(o=>({v:o.value,t:o.textContent}));
+    const B=CONFIG.business||{};
+    state.act=null;
+    const inner=draw;
+    draw=function(){
+      const ev=DATES[state.date]||{}, a=state.act&&actOf(state.act), own=!ev.dep;
+      inner();
+      $$("#actAsk [data-act-pick]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.actPick===state.act));
+      const has=!!(a&&!a.ask);
+      dateField.hidden=own&&!has;
+      if(own){list.hidden=!has;$$("#pkgRows .ticket.pkg").forEach(r=>{const p=PKG.find(q=>q.key===r.dataset.pkg);if(!p||!ofAct(p,state.act))r.hidden=true;});}
+      note.hidden=!(a&&a.ask);
+      if(a&&a.ask)note.innerHTML="Ask us about "+H(a.name.charAt(0).toLowerCase()+a.name.slice(1))+(B.phone?': <a href="tel:'+String(B.phoneE164||B.phone).replace(/[^+\d]/g,"")+'">'+H(B.phone)+"</a>":B.email?': <a href="mailto:'+H(B.email)+'">'+H(B.email)+"</a>":"")+".";
+      const nb=$("#nextBtn");if(nb&&state.step===1&&own)nb.disabled=!has||players()===0;
+      const sd=$("#sumDate");if(sd&&own&&!has)sd.textContent=a?a.name:"Pick an activity";
+      if(a&&has&&sd&&sd.textContent.indexOf(a.name)<0&&own)sd.textContent=a.name+", "+sd.textContent;
+    };
+    const clear=()=>PKG.forEach(p=>{state.pq[p.key]=0;});
+    /* the first ticket of that activity on that date, and no other activity's */
+    const pick=(k,keep)=>{state.act=k;const a=actOf(k);clear();
+      const opts=a&&!a.ask?all.filter(o=>sells(k,DATES[+o.v])):all;
+      dateSel.innerHTML=(opts.length?opts:all).map(o=>'<option value="'+o.v+'">'+H(o.t)+'</option>').join("");
+      if(a&&!a.ask){let i=keep!=null&&sells(k,DATES[keep])?keep:sells(k,DATES[state.date])&&keep!==undefined?state.date:firstDate(k);if(i<0)i=state.date;setDate(i);
+        draw();clear();const d=DATES[state.date];const runs=p=>d.none?!pkgDated(p):runsOn(p,d);
+        const f=PKG.find(p=>ofAct(p,k)&&p.price!==null&&!p.addon&&!p.members&&runs(p))||PKG.find(p=>ofAct(p,k)&&p.price!==null&&!p.addon&&runs(p));
+        if(f)state.pq[f.key]=f.per_player?(f.min_group||1):1;}
+      draw();};
+    const none=()=>{state.act=null;clear();dateSel.innerHTML=all.map(o=>'<option value="'+o.v+'">'+H(o.t)+'</option>').join("");dateSel.value=state.date;draw();};
+    ask.addEventListener("click",e=>{const b=e.target.closest("[data-act-pick]");if(b)pick(b.dataset.actPick,state.act?null:state.wantDate);});
+    /* where the visitor pressed says what they want: a tile, a package or a date. Set before the booking opens (capture), used when it does */
+    let want=null;
+    document.addEventListener("click",e=>{const t=e.target.closest("[data-act],[data-pkg-i],[data-book],[data-go='book'],#againBtn");if(!t||t.closest("#actAsk"))return;
+      if(t.dataset.pkgI!==undefined){const p=(CONFIG.packages||[])[+t.dataset.pkgI];want={act:p&&p.act,pkg:true};}
+      else if(t.dataset.book!==undefined){const i=+t.dataset.book,d=DATES[i],on=ACTS.filter(a=>!a.ask&&sells(a.key,d));want={date:i,dep:!!(d&&d.dep),act:t.dataset.act||(on.length===1?on[0].key:null)};}
+      else want={act:t.dataset.act||null};
+    },true);
+    const inReset=resetBook;
+    resetBook=function(){inReset();const w=want;want=null;state.wantDate=w&&w.date!=null?w.date:undefined;
+      if(w&&w.pkg){state.act=w.act;const k=w.act;setTimeout(()=>{const opts=all.filter(o=>sells(k,DATES[+o.v]));if(opts.length)dateSel.innerHTML=opts.map(o=>'<option value="'+o.v+'">'+H(o.t)+'</option>').join("");dateSel.value=state.date;draw();},0);draw();return;}
+      if(w&&w.dep){state.act=null;draw();return;}
+      if(w&&w.act)pick(w.act,w.date!=null?w.date:null);else none();};
+    /* a link may name the activity (?screen=book&act=airsoft); one that opens a later step starts on the lead activity, so the step has a booking in it */
+    {const q=new URLSearchParams(location.search),k=q.get("act");if(k&&actOf(k))pick(k,null);else if(q.get("step"))pick((ACTS.find(a=>!a.ask)||ACTS[0]).key,null);else none();}
+  }
+
+  /* ---- the price lists: one activity at a time, the lead first ---- */
+  const lists=[...new Set($$("[data-pkg-act]").map(c=>c.parentElement))].filter(l=>!l.closest('section[data-screen="parties"]')&&!l.closest("footer")&&l.tagName!=="UL");
+  lists.forEach(l=>{const cards=[...l.querySelectorAll(":scope>[data-pkg-act]")],keys=ACTS.map(a=>a.key).filter(k=>cards.some(c=>c.dataset.pkgAct===k));if(keys.length<2)return;
+    const bar=document.createElement("div");bar.className="act-chips";bar.setAttribute("role","group");bar.setAttribute("aria-label","Prices for");
+    bar.innerHTML=keys.map(k=>'<button type="button" data-act-show="'+H(k)+'" aria-pressed="false">'+H(actOf(k).name)+'</button>').join("");
+    const show=k=>{cards.forEach(c=>c.toggleAttribute("data-act-off",c.dataset.pkgAct!==k));bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.actShow===k));l.scrollLeft=0;l.dataset.actCount=cards.filter(c=>c.dataset.pkgAct===k).length;l.dispatchEvent(new CustomEvent("act:show",{bubbles:true,detail:k}));};
+    bar.addEventListener("click",e=>{const b=e.target.closest("[data-act-show]");if(b)show(b.dataset.actShow);});
+    l.parentElement.insertBefore(bar,l);show(keys[0]);});
+})();
 /* ---- part: calculators.js ----
    The three small working calculators the proposal turns on:
      1. the membership sum on the Fares screen (pay on the day against
@@ -4428,14 +4863,102 @@ CONFIG.events.forEach(e=>{
       if(m.fontBoundingBoxAscent&&m.fontBoundingBoxDescent){A=m.fontBoundingBoxAscent;D=m.fontBoundingBoxDescent;const base=(lh-(A+D))/2+A;up=Math.max(0,(m.actualBoundingBoxAscent||A)-base);down=Math.max(0,base+(m.actualBoundingBoxDescent||D)-lh);}}catch(e){}
     const top=(lineTop==null?r.top+parseFloat(cs.paddingTop||0):lineTop)+(lh-(A+D))/2;
     return {left:r.left,right:r.right,top:top-(up>1?up:0),bottom:top+A+D+(down>1?down:0),hit:Math.min(r.top,top)};};
+  /* 0. the arrangements: which ground each activity stands on, its picture or its poster art, its dates, its prices */
+  const CF=(typeof CONFIG!=="undefined"&&CONFIG)||{}, AG=(CF.activityGroups||[]), homeEl=document.querySelector('section[data-screen="home"]');
+  const HE=x=>String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+  {
+    const white=html.dataset.hue==="white", TONES=white?["hue","ink","slate"]:["hue","lit","ink"];
+    const at=k=>Math.max(0,AG.findIndex(a=>a.key===k));
+    /* a picture for an activity: the one named for it, else a photograph of one of its own tickets; with neither, poster art on a flat colour */
+    const PP=CF.design&&CF.design.package_photos&&typeof CF.design.package_photos==="object"?CF.design.package_photos:{}, AS=CF.assets||{};
+    const low=Object.fromEntries(Object.entries(PP).map(([k,v])=>[String(k).trim().toLowerCase(),v]));
+    const srcOf=v=>!v||String(v).toLowerCase()==="none"?"":(AS[v]||AS[String(v).replace(/\.[a-z0-9]+$/i,"")]||"");
+    const own=k=>[...new Set((CF.packages||[]).filter(p=>p.act===k).map(p=>srcOf(low[String(p.name).trim().toLowerCase()])).filter(Boolean))];
+    const base=s=>String(s||"").split("/").pop();
+    const ART=[[/paint|splat/,"splat"],[/laser/,"beams"],[/axe|knife|tomahawk/,"axe"],[/archer|target|rifle|shoot(?!.*clay)|range|crossbow/,"target"],[/clay/,"arcs"],[/quad|buggy|buggies|kart|drive|4x4|bike|segway|tank/,"tracks"],[/nerf|foam/,"dart"],[/gam(?:e|ing)|vr|virtual|arcade/,"pixels"],[/airsoft|combat|battle/,"reticle"]];
+    const artOf=k=>{const a=AG.find(x=>x.key===k)||{},t=(k+" "+(a.name||"")).toLowerCase();const m=ART.find(([re])=>re.test(t));return m?m[1]:"spot";};
+    document.querySelectorAll("[data-actpic]").forEach(p=>{const k=p.dataset.actpic,slot=+p.dataset.slot||0,img=p.querySelector("img"),named=img?img.getAttribute("src"):"";
+      const mine=own(k).filter(s=>base(s)!==base(named));
+      let src=slot===0?(named||mine[0]||""):(named?mine[0]:mine[1])||"";
+      if(img&&slot===0&&src===named)return;   /* the one named for it stays, with the crop its ledger gives */
+      if(img)img.remove();
+      if(src)p.insertAdjacentHTML("afterbegin",'<img src="'+HE(src)+'" alt="" decoding="async"'+(slot?' loading="lazy"':'')+'>');
+      else{p.classList.add("isart");p.insertAdjacentHTML("afterbegin",'<svg class="art" aria-hidden="true"><use href="#art-'+artOf(k)+'"/></svg>');}});
+    document.querySelectorAll("[data-panel],[data-scene]").forEach(e=>{const i=at(e.dataset.panel||e.dataset.scene);e.classList.add(TONES[i%TONES.length]);e.classList.toggle(e.dataset.panel?"alt":"odd",i%2===1);e.style.setProperty("--k",i);});
+    /* posters: a picture's caption and the art take the colours in turn, so no two alike sit side by side */
+    document.querySelectorAll("[data-poster]").forEach((e,i)=>e.classList.add((white?["slate","ink","hue"]:["hue","ink","lit"])[i%3]));
+    /* an activity with no dated card of its own (it is asked for) still has one: its name, its line and the way to ask */
+    const nc=document.getElementById("nextCards"), B=CF.business||{};
+    const ask=a=>{const el=document.createElement("article");el.className="datecard act asks";el.dataset.actCard=a.key;
+      el.innerHTML='<p class="eyebrow">'+HE(a.name)+'</p><p class="dn">'+HE(a.line||a.price||"Ask us")+'</p><button class="btn primary sm" data-go="book" data-act="'+HE(a.key)+'">'+(a.ask?"Ask":"Book")+'</button>';return el;};
+    if(nc&&AG.length>1&&(nc.closest("[data-double]")||nc.closest(".boxoffice"))){
+      AG.forEach((a,i)=>{let c=nc.querySelector('[data-act-card="'+a.key+'"]');if(!c){c=ask(a);nc.appendChild(c);}
+        c.style.setProperty("--k",i);if(nc.closest("[data-double]")){c.classList.add("t-"+TONES[i%TONES.length]);c.dataset.sceneGo=a.key;}});
+      const dbl=nc.closest("[data-double]");if(dbl){dbl.dataset.n=AG.length;dbl.style.setProperty("--n",AG.length);}
+    }
+    /* a name on the first screen or a card's own words for its date */
+    document.querySelectorAll(".double .datecard,.boxoffice .datecard").forEach(c=>{const d=c.querySelector(".dd"),m=c.querySelector(".dm");
+      if(c.classList.contains("anyday")&&m){if(d)d.remove();m.textContent="Pick a date with us";}
+      else if(c.closest(".double")&&d&&m){m.textContent="Next: "+d.textContent.trim().slice(0,3)+" "+m.textContent.trim();d.remove();}});
+    document.querySelectorAll(".double .datecard .dn").forEach(n=>{n.textContent=n.textContent.replace(/^(?:mon|tues|wednes|thurs|fri|satur|sun)day \u00b7 /i,"");});
+    document.querySelectorAll('.listing .datecard:not(.words) .btn').forEach(b=>{b.setAttribute("aria-label",b.textContent.trim());b.textContent="Book";});
+    /* tapping a scene on the first screen goes to that activity's own */
+    document.addEventListener("click",e=>{const b=e.target.closest("[data-scene-go]");if(!b||e.target.closest(".btn"))return;const t=document.querySelector('[data-scene="'+b.dataset.sceneGo+'"]');
+      if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-(document.getElementById("head")||{offsetHeight:0}).offsetHeight-(parseFloat(getComputedStyle(html).getPropertyValue("--bar-h"))||0),behavior:motion?"smooth":"auto"});});
+    /* the next dates of one activity, each a button */
+    document.querySelectorAll("[data-days-of]").forEach(w=>{const k=w.dataset.daysOf,a=AG.find(x=>x.key===k);
+      const rows=typeof DATES!=="undefined"&&typeof actsOn==="function"?DATES.filter(d=>!d.tba&&!d.none&&!noSale(d)&&actsOn(d).some(x=>x.key===k)).slice(0,4):[];
+      w.dataset.n=rows.length;
+      w.innerHTML=rows.length?rows.map(d=>'<button type="button" class="nday" data-book="'+DATES.indexOf(d)+'" data-act="'+HE(k)+'" aria-label="Book '+HE(d.dt.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}))+'"><small>'+d.dt.toLocaleDateString("en-GB",{weekday:"short"})+'</small><b>'+d.dt.getDate()+'</b><small>'+d.dt.toLocaleDateString("en-GB",{month:"short"})+'</small></button>').join("")
+        :'<button type="button" class="nday any" data-go="book" data-act="'+HE(k)+'"><b>'+(a&&a.ask?"Ask about a date":"Pick a date with us")+'</b><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arr"/></svg></button>';});
+    document.querySelectorAll("[data-prices-of]").forEach(l=>{if(!l.children.length)l.remove();});
+    /* a long list of what a ticket includes stays on the Prices screen; a line of prices keeps to what fits */
+    document.querySelectorAll(".plain .inc").forEach(s=>{if(s.textContent.trim().length>64)s.remove();});
+    /* "From" sits small over its figure; a ticket with no price is a line with its way to ask */
+    document.querySelectorAll(".plain .price b,.pfig b").forEach(b=>{const m=/^\s*from\s+(\u00a3.*)$/i.exec(b.textContent);if(m)b.innerHTML="<i>From</i>"+HE(m[1]);
+      else if(!/\u00a3|\d/.test(b.textContent)&&b.closest(".pkgrow"))b.closest(".pkgrow").classList.add(b.closest(".pkgrow").querySelector(".btn")?"askrow":"txtrow");});
+document.querySelectorAll(".plain h3,.pname,.double .eyebrow,.ascene h2").forEach(h=>{const t=h.textContent,hy=w=>/\S-\S/.test(w)&&w.length<15;if(t.split(/\s+/).some(hy))h.innerHTML=t.split(/(\s+)/).map(w=>hy(w)?'<span style="white-space:nowrap">'+HE(w)+"</span>":HE(w)).join("");});   /* a short hyphenated word stays on one line */
+    document.querySelectorAll(".pricecard .price").forEach(p=>{if(!/\d/.test(p.textContent))p.classList.add("words");});
+    document.querySelectorAll(".plain .pmeta").forEach(p=>{if(!p.textContent.trim())p.remove();});
+    /* the box office: the chips sit over both halves, and choose the date and the prices together */
+    const box=document.querySelector("[data-box]");if(box){const grid=box.closest(".boxgrid"),chips=grid.querySelector(".act-chips");if(chips)grid.before(chips);
+      const only=k=>{nc&&nc.querySelectorAll("[data-act-card]").forEach(c=>c.toggleAttribute("data-off",c.dataset.actCard!==k));};
+      box.addEventListener("act:show",e=>only(e.detail));const on=chips&&chips.querySelector('[aria-pressed="true"]');if(on)only(on.dataset.actShow);else if(AG[0])only(AG[0].key);}
+    /* no groups published: no group picture with nothing under it. No date of theirs: no band for a list of dates */
+    if(!document.querySelector("section[data-screen='parties']"))document.querySelectorAll("[data-grp]").forEach(e=>e.remove());
+    if(typeof DATES!=="undefined"&&!DATES.some(d=>!d.tba&&!d.none))document.querySelectorAll(".alldates").forEach(e=>{e.hidden=true;});
+    document.querySelectorAll(".film .datecard").forEach((c,i)=>c.classList.add(i?"lit":"hue"));document.querySelectorAll(".boxoffice .datecard").forEach(c=>c.classList.add("hue"));
+    /* the pictures further down are never one an activity has just shown, while the site has another */
+    {const used=new Set([...document.querySelectorAll(".pic>img")].map(i=>base(i.getAttribute("src"))));if(used.size){const spare=["photo-4","photo-6","photo-1","photo-2","hero-1","hero-2","hero-3","hero-4","photo-8","photo-3"].map(k=>AS[k]).filter(Boolean);
+      const low=[...document.querySelectorAll(".cutph img,.ecph img,.trio img")];low.forEach(i=>{if(!used.has(base(i.getAttribute("src"))))used.add(base(i.getAttribute("src")));else i.dataset.swap=1;});
+      low.filter(i=>i.dataset.swap).forEach(i=>{const s=spare.find(x=>!used.has(base(x)));if(s){i.setAttribute("src",s);i.removeAttribute("data-focus");i.style.removeProperty("object-position");used.add(base(s));}else if(i.closest(".trio"))i.closest("figure").remove();});}}
+    /* the booking bar in the opening shot: the same date and price the calendar has */
+    const dock=()=>document.querySelectorAll("[data-dock]").forEach(d=>{const t=s=>{const e=document.querySelector(s);return e?e.textContent.replace(/\s+/g," ").trim():"";};
+      const real=typeof DATES!=="undefined"&&DATES.length&&!DATES[0].tba&&!DATES[0].none,lb=d.querySelector("[data-dock-label]"),dt=d.querySelector("[data-dock-date]");
+      if(t("#ripDate"))dt.textContent=t("#ripDate");dt.classList.toggle("long",dt.textContent.length>22);lb.textContent=real?((CF.labels||{}).next||"Next game day"):"When";
+      let p=t("#ripPrice");if(!/£/.test(p)){const q=(CF.packages||[]).find(x=>typeof x.price==="number"&&x.price>0&&!x.addon&&!x.membership);p=q?(q.from?"From ":"")+(q.price_text||"£"+q.price)+(q.unit?" "+q.unit:""):"";}
+      const m=/^(from )?(£[\d.,]+)\s*(.*)$/i.exec(p),w=d.querySelector("[data-dock-price]");w.hidden=!m;
+      if(m){d.querySelector("[data-dock-fig]").innerHTML=(m[1]?"<i>From</i>":"")+HE(m[2]);d.querySelector("[data-dock-from]").textContent=m[3].replace(/,.*$/,"").trim()||"Price";}});
+    dock();
+    /* a widescreen strip shows a third of a photograph: it is cut nearer the top, where the faces are, and keeps its own place across */
+    document.querySelectorAll(".wide img.slide,.dpanel>.pic>img").forEach(i=>{const m=/^(\d+)% (\d+)%$/.exec(i.dataset.focus||i.style.objectPosition||"");if(m)i.style.setProperty("--wpos",m[1]+"% "+Math.round(Math.min(50,+m[2])*.36)+"%");});
+    /* rows of tiles: a small one left alone on its line takes the whole line */
+    const wideArt=()=>document.querySelectorAll(".pic.isart").forEach(p=>{if(p.clientHeight)p.classList.toggle("wideart",p.clientWidth/p.clientHeight>1.45);});
+    const even=()=>document.querySelectorAll("[data-even]").forEach(g=>{const T=[...g.children].filter(c=>c.offsetParent);T.forEach(c=>{c.classList.remove("fill");c.style.gridColumn="";});
+      const cols=getComputedStyle(g).gridTemplateColumns.split(" ").length;if(cols<2)return;let col=0;const span=c=>{const s=getComputedStyle(c);if(/^1 \/ -1$/.test(s.gridColumn))return cols;const m=/span (\d+)/.exec(s.gridColumn);return m?Math.min(cols,+m[1]):1;};
+      T.forEach((c,i)=>{const w=span(c);if(col+w>cols&&col){if(col===1&&cols===2)T[i-1].classList.add("fill");col=0;}col=(col+w)%cols;});
+      if(col===1&&cols===2)T[T.length-1].classList.add("fill");
+      g.dataset.tail=col&&cols>2?cols-col:0;if(col&&cols>2&&T.length)T[T.length-1].style.gridColumn="span "+(cols-col+span(T[T.length-1]));else if(T.length)T[T.length-1].style.gridColumn="";});
+    if(homeEl){even();wideArt();addEventListener("load",wideArt);addEventListener("resize",()=>{even();wideArt();});const ap=document.getElementById("app");if(ap)new MutationObserver(even).observe(ap,{attributes:true,attributeFilter:["class"]});
+      new MutationObserver(()=>{even();dock();}).observe(document.body,{attributes:true,attributeFilter:["data-screen"]});}
+  }
   /* photographs crop where their own ledger says, when it says */
   document.querySelectorAll("img[data-focus]").forEach(i=>{const f=i.dataset.focus;if(f&&f!=="50% 50%")i.style.setProperty("--pos",f);});
   /* no published membership: the parts the booking and price scripts still need stay in the page, out of sight */
   if(typeof CONFIG!=="undefined"&&CONFIG.membership&&CONFIG.membership.hidden)html.classList.add("no-mem");
   /* the shop card only where the page has a shop */
   {const nav=document.querySelector('#app [data-go="days"]'),bw=document.querySelector("[data-bb-when]");const LB=(typeof CONFIG!=="undefined"&&CONFIG.labels)||{};if(bw&&LB.next)bw.textContent=LB.next;else if(nav&&bw&&!/game days/i.test(nav.textContent))bw.textContent="Next date";}
-  if(!document.querySelector('section[data-screen="onsite"]'))document.querySelectorAll("[data-shopcard]").forEach(c=>c.remove());
-  /* a business that sells packages is priced by them: the walk-on and hire ladder stays in the page for its scripts, out of sight */
+    /* a business that sells packages is priced by them: the walk-on and hire ladder stays in the page for its scripts, out of sight */
   if(typeof CONFIG!=="undefined"&&CONFIG.usePackages)html.classList.add("pkgs");
   /* published prices are theirs: the price deck loses its Example tag when the fares are not the sample ladder */
   /* an add-on (a package whose "includes" reads "added to a <another package>") is a line on that package, never a card of its own */
@@ -4471,7 +4994,7 @@ CONFIG.events.forEach(e=>{
   document.querySelectorAll("[data-fare-sample]").forEach(w=>{const cs=[...w.querySelectorAll(".pricecard")];if(!cs.length)return;
     w.removeAttribute("data-ph");const t=w.querySelector(":scope>.phtag");if(t)t.remove();
     cs.forEach(c=>{if(c.hasAttribute("data-real")&&c.getAttribute("data-real").trim())return;const p=c.querySelector(".price");if(p&&!p.querySelector(".ex-tag"))p.insertAdjacentHTML("beforeend",'<span class="ex-tag">Example</span>');});});
-  const hero=document.querySelector('section[data-screen="home"] .hero'), head=document.getElementById("head");
+  const hero=document.querySelector('section[data-screen="home"] .hero:has([data-reel])'), shot=document.querySelector('section[data-screen="home"] .shot'), opener=document.querySelector('section[data-screen="home"] [data-opener]'), head=document.getElementById("head");
   const hh=()=>head?head.getBoundingClientRect().height:64;
   /* the opener fills the first screen exactly, whatever sits above the site (a proposal's toolbar, a ribbon) */
   const setHH=()=>{if(head&&head.offsetHeight)html.style.setProperty("--hh",head.offsetHeight+"px");
@@ -4515,7 +5038,7 @@ CONFIG.events.forEach(e=>{
     /* 2. the title card: the name a word at a time out of a mask, sized so its longest word fills the column */
     const h1=hero.querySelector("h1[data-name]");
     if(h1){
-      const words=h1.textContent.trim().split(/\s+/);
+      const words=h1.textContent.trim().replace(/ (\d)(?=\s|$)/g,"\u00a0$1").split(/[ \n\t]+/);   /* a lone number stays with the word before it */
       h1.setAttribute("aria-label",h1.textContent.trim());
       h1.innerHTML=words.map((w,i)=>'<span class="w" aria-hidden="true"><i style="--k:'+i+'">'+w.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+"</i></span>").join(" ");
       const fit=()=>{if(!h1.isConnected||hero.offsetParent===null)return;h1.style.fontSize="";
@@ -4537,8 +5060,8 @@ CONFIG.events.forEach(e=>{
         while(n++<24&&clash()){lh+=.02;h1.style.lineHeight=lh.toFixed(3);}};
       /* and the name starts in the top half of the first screen, however short it is */
       const copy=h1.closest(".copy");
-      const lift=()=>{if(!copy)return;copy.style.paddingBottom="";const rel=h1.getBoundingClientRect().top-hero.getBoundingClientRect().top,vh=innerHeight;
-        if(rel>vh*.54)copy.style.paddingBottom=((parseFloat(getComputedStyle(copy).paddingBottom)||0)+rel-vh*.5)+"px";};
+      const lift=()=>{if(!copy)return;const dk=copy.querySelector(".dock")||copy;dk.style.marginTop="";const rel=h1.getBoundingClientRect().top-hero.getBoundingClientRect().top,vh=innerHeight;
+        if(rel>vh*.54)dk.style.marginTop=((parseFloat(getComputedStyle(dk).marginTop)||0)+rel-vh*.5)+"px";};
       fit();
       if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(fit);document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",fit);}
       addEventListener("load",fit);
@@ -4549,15 +5072,7 @@ CONFIG.events.forEach(e=>{
 
   /* 3. the header: glass over the opener, your ground once past it */
   const setHead=()=>{if(!head)return;const home=!document.body.dataset.screen||document.body.dataset.screen==="home";
-    const past=!hero||!home||hero.getBoundingClientRect().bottom<innerHeight*.5;head.classList.toggle("solid",past);};
-
-  /* 4. the deck: as the next card slides up, the one under it settles back */
-  const cards=[...document.querySelectorAll("[data-deck] .scard")];
-  const deck=()=>{if(!motion||!cards.length)return;const vh=innerHeight;
-    for(let i=0;i<cards.length;i++){const c=cards[i],r=c.getBoundingClientRect(),nx=cards[i+1];
-      let p=0;if(nx){const d=nx.getBoundingClientRect().top-r.top;p=Math.min(1,Math.max(0,1-d/Math.max(1,r.height)));}
-      c.style.setProperty("--p",p.toFixed(3));
-      const par=Math.max(-1,Math.min(1,r.top/vh));c.style.setProperty("--par",(par*-6).toFixed(2)+"%");}};
+    const past=!shot||!home||shot.getBoundingClientRect().bottom<innerHeight*.5;head.classList.toggle("solid",past);};
 
   /* 5. the book bar: only once the opener has gone, and never on the booking screen */
   const bar=document.getElementById("bookBar");
@@ -4566,8 +5081,8 @@ CONFIG.events.forEach(e=>{
     const c=document.querySelector("#nextCards .datecard");if(!bar)return;
     /* no dated card: the bar names the business, never "Next date" over it */
     const w=bar.querySelector("[data-bb-when]"),dd=c&&c.querySelector(".dd"),dm=c&&c.querySelector(".dm"),b=bar.querySelector("[data-bb-name]");
-    const ok=!!(dd&&dm&&dm.textContent.trim()&&b);if(w)w.hidden=!ok;
-    if(ok&&w){w.textContent=w.dataset.label||(w.dataset.label=w.textContent.trim());b.textContent=dd.textContent+" "+dm.textContent;}};
+    const ok=!!(dd&&dm&&dm.textContent.trim()&&b)&&AG.length<2;if(w)w.hidden=!ok;
+    if(ok&&w){w.textContent=w.dataset.label||(w.dataset.label=w.textContent.trim());b.textContent=dd.textContent.trim().slice(0,3)+" "+dm.textContent;}};
   /* it slides away while you read down the page and comes back the moment you scroll up, so it never sits on the words you are reading */
   let lastY=scrollY, dir="", lastScr="";
   const setBar=()=>{if(!bar||getComputedStyle(bar).position!=="fixed")return;   /* it only follows the scroll while it floats; unpinned (printing, a page capture) it keeps the state it had */
@@ -4575,7 +5090,7 @@ CONFIG.events.forEach(e=>{
     if(scr!==lastScr){lastScr=scr;dir="";lastY=scrollY;}
     const dy=scrollY-lastY;if(Math.abs(dy)>6){dir=dy>0?"down":"up";lastY=scrollY;}
     const foot=document.querySelector("footer.site"), footIn=!!foot&&foot.getBoundingClientRect().top<innerHeight-40;
-    const on=scr!=="book"&&dir!=="down"&&!footIn&&(scr!=="home"?scrollY>60:(!!hero&&hero.getBoundingClientRect().bottom<innerHeight*.35));   /* on the other screens it waits for the first scroll, so a screen opens on its own heading */
+    const on=scr!=="book"&&dir!=="down"&&!footIn&&(scr!=="home"?scrollY>60:(!!opener&&opener.getBoundingClientRect().bottom<innerHeight*.35));   /* on the other screens it waits for the first scroll, so a screen opens on its own heading */
     bar.classList.toggle("show",on);bar.setAttribute("aria-hidden",on?"false":"true");const b=bar.querySelector("button");if(b)b.tabIndex=on?0:-1;};
 
   /* 6. the rows on a phone: a deck you flick through, one card in front, arrows and a count underneath */
@@ -4626,14 +5141,14 @@ CONFIG.events.forEach(e=>{
 
   /* 7. section reveals: words fade in as they arrive, only with motion and never on anything already on screen */
   if(motion&&"IntersectionObserver" in window){
-    const els=[...document.querySelectorAll('section[data-screen="home"] .sechead, section[data-screen="home"] .finale .wrap')].filter(e=>e.getBoundingClientRect().top>innerHeight);
+    const els=[...document.querySelectorAll('section[data-screen="home"] .sechead')].filter(e=>e.getBoundingClientRect().top>innerHeight);
     els.forEach(e=>e.classList.add("rv"));
     const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}}),{rootMargin:"0px 0px -8% 0px"});
     els.forEach(e=>io.observe(e));
   }
 
   /* 8. type that fits: a long word in a wide face is sized down to its box, never broken and never off the screen */
-  const fitWide=()=>document.querySelectorAll(".footname,.datecard .dm,#app h2").forEach(el=>{if(!el.clientWidth)return;el.style.fontSize="";
+  const fitWide=()=>document.querySelectorAll(".footname,.datecard .dm,#app h2,.fitw,.double .eyebrow,.pname,[data-dock] b").forEach(el=>{if(!el.clientWidth)return;el.style.fontSize="";
     const over=()=>{const b=el.getBoundingClientRect(),cs=getComputedStyle(el),l=b.left+parseFloat(cs.paddingLeft||0)-1,r=b.right-parseFloat(cs.paddingRight||0)+1;
       return texts(el).some(n=>{const rg=new Range();rg.selectNodeContents(n);return [...rg.getClientRects()].some(x=>x.width&&(x.right>r||x.left<l));});};
     let fs=parseFloat(getComputedStyle(el).fontSize),n=0;while(n++<30&&fs>14&&over()){fs*=.94;el.style.fontSize=fs.toFixed(1)+"px";}});
@@ -4675,17 +5190,24 @@ CONFIG.events.forEach(e=>{
     if(getComputedStyle(h).position!=="static"&&getComputedStyle(nx).position==="static"){const rg=new Range();texts(h).forEach(n=>{rg.selectNodeContents(n);[...rg.getClientRects()].forEach(b=>{if(b.height)bot=Math.max(bot,b.bottom+1);});});}
     const need=bot-hit;if(need>0)nx.style.marginTop=((nb.top-hb.bottom)+need).toFixed(1)+"px";});
   /* every heading keeps its lines at least 112% of a capital apart (the opening name is spaced by its own fit) */
-  const capLines=()=>document.querySelectorAll("#app :is(h1,h2,h3):not([data-name]),.footname,.datecard .dm,.pcword .pw").forEach(h=>{
+  const capLines=()=>document.querySelectorAll("#app :is(h1,h2,h3):not([data-name]),.footname,.datecard .dm,.pcword .pw,.pname,.double .eyebrow").forEach(h=>{
     if(h.dataset.lh==null)h.dataset.lh=h.style.lineHeight;h.style.lineHeight=h.dataset.lh;if(!h.clientWidth)return;
     const fl=capFloor(h);if(fl&&lhOf(h)<fl)h.style.lineHeight=(Math.ceil(fl/1.12*1.13*1000)/1000).toFixed(3);});   /* raised to 113%, so rounding never leaves one at 111.5% */
-  const settle=()=>{capLines();fitWords();fitWide();clearHeads();clearBelow();stackRows();};
+  /* a name in a wide frame: as large as it can be with the whole opener on one screen */
+  const fitRoom=()=>document.querySelectorAll("[data-fitroom]").forEach(h=>{const o=h.closest("[data-opener]");if(!o||!h.clientWidth)return;let fs=parseFloat(getComputedStyle(h).fontSize),n=0;
+    const room=()=>innerHeight-Math.min(innerHeight*.3,hh()+(parseFloat(getComputedStyle(html).getPropertyValue("--bar-h"))||0)+(parseFloat(getComputedStyle(html).getPropertyValue("--above"))||0));
+    while(n++<40&&fs>40&&o.offsetHeight>room()+1){fs-=3;h.style.fontSize=fs+"px";}});
+  /* the name on the marquee is one line; one that would come out small is set on two. It runs before the fit, which has the last word on the size */
+  const marquee=()=>document.querySelectorAll(".letters h1").forEach(h=>{h.classList.remove("two");h.style.fontSize="";if(!h.clientWidth)return;const s=parseFloat(getComputedStyle(h).fontSize),w=h.scrollWidth,room=h.clientWidth;if(w>room&&s*room/w<30)h.classList.add("two");});
+  const settle=()=>{capLines();fitWords();marquee();fitWide();fitRoom();{const L=[...document.querySelectorAll(".listing .dm")].filter(e=>e.clientWidth);if(L.length>1){const m=Math.min(...L.map(e=>parseFloat(getComputedStyle(e).fontSize)));L.forEach(e=>{e.style.fontSize=m+"px";});}}   /* the dates in one list are one size */
+    clearHeads();clearBelow();stackRows();};
   settle();addEventListener("load",settle);if(document.fonts){document.fonts.ready&&document.fonts.ready.then(settle);document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",settle);}
   {let st=0;addEventListener("resize",()=>{clearTimeout(st);st=setTimeout(settle,140);});
    new MutationObserver(()=>{setTimeout(settle,0);setTimeout(settle,350);}).observe(document.body,{attributes:true,attributeFilter:["data-screen"]});
    /* a pane that opens inside a screen (the booking's done pane) is settled when it shows */
    {let ht=0;const app=document.getElementById("app");if(app)new MutationObserver(()=>{clearTimeout(ht);ht=setTimeout(settle,30);}).observe(app,{attributes:true,attributeFilter:["hidden"],subtree:true});}}
 
-  let raf=0;const tick=()=>{raf=0;setHead();deck();setBar();};
+  let raf=0;const tick=()=>{raf=0;setHead();setBar();};
   const onScroll=()=>{if(!raf)raf=requestAnimationFrame(tick);};
   addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);
   new MutationObserver(()=>{onScroll();nextDay();}).observe(document.body,{attributes:true,attributeFilter:["data-screen"]});
